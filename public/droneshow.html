@@ -724,8 +724,13 @@
     let portraitDrones = [];
     let nameDots = [];
     let backgroundStars = [];
+    let skyEmbers = [];
     let fireworks = [];
+    let shootingStars = [];
+    let tapHearts = [];
     let nextFireworkTime = 1.6;
+    let nextShootingStarTime = 2.8;
+    let autoCelebrationDone = false;
 
     let currentImage = null;
     let currentImageIsDefault = true;
@@ -849,6 +854,24 @@
           baseAlpha: 0.14 + Math.random() * 0.38,
           phase: Math.random() * Math.PI * 2,
           speed: 0.6 + Math.random() * 1.4
+        });
+      }
+
+      // 2b. Dreamy warm firefly embers rising gently from behind the skyline
+      skyEmbers = [];
+      const emberCount = 22;
+      for (let i = 0; i < emberCount; i++) {
+        const edgeSide = i % 3 === 0 ? Math.random() * 0.24 : i % 3 === 1 ? 0.76 + Math.random() * 0.24 : 0.12 + Math.random() * 0.76;
+        skyEmbers.push({
+          x: stageW * edgeSide,
+          y: stageH * (0.58 + Math.random() * 0.38),
+          vy: 7 + Math.random() * 11,
+          swayAmp: 6 + Math.random() * 10,
+          swaySpeed: 0.5 + Math.random() * 0.9,
+          phase: Math.random() * Math.PI * 2,
+          size: 2.2 + Math.random() * 2.8,
+          alpha: 0.16 + Math.random() * 0.32,
+          colorIdx: i % glowSprites.length
         });
       }
 
@@ -1177,6 +1200,8 @@
 
     /* =========================================================================
        NAME DOT-LETTERS GENERATOR ("[HER NAME]" MADE OF DELICATE GLOWING DOTS)
+       Uses 2x supersampled block max-alpha scanning so thin horizontal bars
+       like 'H' and 'A' stay crisp and unbroken on narrow mobile screens.
        ========================================================================= */
     function buildNameDots(rawName) {
       const cleanName = (rawName || "VANSHIKA").trim().toUpperCase();
@@ -1190,46 +1215,70 @@
 
       const offW = Math.floor(stageW * 0.88);
       const offH = 72;
+      const ss = 2; // 2x supersampling prevents horizontal bar dropout on mobile
       const off = document.createElement("canvas");
-      off.width = offW;
-      off.height = offH;
+      off.width = offW * ss;
+      off.height = offH * ss;
       const octx = off.getContext("2d");
 
-      // Ultra-thin airy font just like sky drone calligraphy
-      let fontSize = Math.min(34, Math.floor(stageW * 0.072));
+      let fontSize = Math.min(34, Math.floor(stageW * 0.074));
       octx.textAlign = "center";
       octx.textBaseline = "middle";
-      while (fontSize > 12) {
-        octx.font = `200 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-        if (octx.measureText(spacedText).width <= offW * 0.90) break;
-        fontSize -= 2;
+      while (fontSize > 14) {
+        octx.font = `300 ${fontSize * ss}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+        if (octx.measureText(spacedText).width <= offW * ss * 0.91) break;
+        fontSize -= 1;
       }
 
       octx.fillStyle = "#ffffff";
-      octx.fillText(spacedText, offW / 2, offH / 2);
+      octx.fillText(spacedText, (offW * ss) / 2, (offH * ss) / 2);
 
-      const imgData = octx.getImageData(0, 0, offW, offH).data;
+      const scanW = offW * ss;
+      const scanH = offH * ss;
+      const imgData = octx.getImageData(0, 0, scanW, scanH).data;
       const points = [];
-      const step = 2;
+      const cell = stageW < 430 ? 3 : 4; // 1.5px logical pitch on mobile, 2px on desktop
 
-      for (let y = 0; y < offH; y += step) {
-        for (let x = 0; x < offW; x += step) {
-          const alpha = imgData[(y * offW + x) * 4 + 3];
-          if (alpha > 110) {
-            points.push({ x, y, alpha: alpha / 255 });
+      for (let cy = 0; cy < scanH; cy += cell) {
+        for (let cx = 0; cx < scanW; cx += cell) {
+          let maxAlpha = 0;
+          let bestX = cx;
+          let bestY = cy;
+          const yLim = Math.min(scanH, cy + cell);
+          const xLim = Math.min(scanW, cx + cell);
+          for (let py = cy; py < yLim; py++) {
+            for (let px = cx; px < xLim; px++) {
+              const a = imgData[(py * scanW + px) * 4 + 3];
+              if (a > maxAlpha) {
+                maxAlpha = a;
+                bestX = px;
+                bestY = py;
+              }
+            }
+          }
+          if (maxAlpha > 52) {
+            points.push({
+              x: bestX / ss,
+              y: bestY / ss,
+              alpha: Math.min(1, maxAlpha / 215)
+            });
           }
         }
       }
 
       if (points.length > CONFIG.NAME_DOT_BUDGET) {
-        const ratio = CONFIG.NAME_DOT_BUDGET / points.length;
-        const filtered = points.filter(() => Math.random() < ratio);
+        const stride = points.length / CONFIG.NAME_DOT_BUDGET;
+        const filtered = [];
+        for (let i = 0; i < CONFIG.NAME_DOT_BUDGET; i++) {
+          filtered.push(points[Math.floor(i * stride)]);
+        }
         points.length = 0;
         points.push(...filtered);
       }
 
       const startX = (stageW - offW) * 0.5;
       const startY = stageH * 0.652 - offH * 0.5;
+      const mobileScale = stageW < 430 ? 0.88 : 1;
 
       nameDots = points.map((pt) => ({
         tx: startX + pt.x,
@@ -1240,10 +1289,144 @@
         twSpeed: 1.8 + Math.random() * 2.2,
         driftPhaseX: Math.random() * Math.PI * 2,
         driftPhaseY: Math.random() * Math.PI * 2,
-        size: 1.15 + pt.alpha * 0.75,
+        size: (1.12 + pt.alpha * 0.65) * mobileScale,
         colorIdx: Math.random() > 0.45 ? 0 : 1
       }));
     }
+
+    /* =========================================================================
+       EXTRA ROMANTIC ANIMATIONS (Shooting Stars, Warm Sky Embers & Tap Hearts)
+       All rendered via crisp canvas gradients/glow sprites — zero fillText emoji.
+       ========================================================================= */
+    function spawnShootingStar() {
+      const fromLeft = Math.random() > 0.35;
+      const x = fromLeft ? stageW * (0.05 + Math.random() * 0.45) : stageW * (0.55 + Math.random() * 0.4);
+      const y = stageH * (0.05 + Math.random() * 0.17);
+      const vx = (fromLeft ? 1 : -1) * (170 + Math.random() * 110);
+      const vy = 55 + Math.random() * 55;
+      shootingStars.push({
+        x,
+        y,
+        vx,
+        vy,
+        age: 0,
+        life: 0.85 + Math.random() * 0.45,
+        tailLen: 48 + Math.random() * 34
+      });
+    }
+
+    function updateAndDrawShootingStars(dt) {
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        st.age += dt;
+        const p = st.age / st.life;
+        if (p >= 1) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+        st.x += st.vx * dt;
+        st.y += st.vy * dt;
+
+        const alpha = Math.sin(p * Math.PI) * 0.85;
+        const speed = Math.hypot(st.vx, st.vy) || 1;
+        const nx = st.vx / speed;
+        const ny = st.vy / speed;
+        const tx = st.x - nx * st.tailLen * (0.5 + 0.5 * (1 - p));
+        const ty = st.y - ny * st.tailLen * (0.5 + 0.5 * (1 - p));
+
+        const grad = ctx.createLinearGradient(tx, ty, st.x, st.y);
+        grad.addColorStop(0, "rgba(255, 196, 175, 0)");
+        grad.addColorStop(0.65, `rgba(255, 184, 152, ${alpha * 0.35})`);
+        grad.addColorStop(1, `rgba(255, 246, 238, ${alpha})`);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(st.x, st.y);
+        ctx.stroke();
+
+        const sprite = glowSprites[0];
+        if (sprite) {
+          ctx.globalAlpha = alpha * 0.9;
+          ctx.drawImage(sprite, st.x - 5, st.y - 5, 10, 10);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function updateAndDrawSkyEmbers(elapsed, dt) {
+      if (!glowSprites.length) return;
+      for (let i = 0; i < skyEmbers.length; i++) {
+        const em = skyEmbers[i];
+        em.y -= em.vy * dt;
+        if (em.y < stageH * 0.14) {
+          em.y = stageH * (0.9 + Math.random() * 0.08);
+          em.x = stageW * (0.06 + Math.random() * 0.88);
+        }
+        const drawX = em.x + Math.sin(elapsed * em.swaySpeed + em.phase) * em.swayAmp;
+        const pulse = 0.55 + 0.45 * Math.sin(elapsed * 1.4 + em.phase);
+        const fadeEdge = clamp01((em.y - stageH * 0.14) / (stageH * 0.18));
+        ctx.globalAlpha = em.alpha * pulse * fadeEdge;
+        const sprite = glowSprites[em.colorIdx % glowSprites.length];
+        const s = em.size * (0.85 + 0.25 * pulse);
+        ctx.drawImage(sprite, drawX - s, em.y - s, s * 2, s * 2);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function spawnTapHeart(x, y, scaleMult) {
+      const count = 22;
+      const dots = [];
+      const scale = (scaleMult || 1) * (stageW < 430 ? 1.15 : 1.35);
+      for (let i = 0; i < count; i++) {
+        const t = (i / count) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        dots.push({
+          ox: hx * scale,
+          oy: hy * scale,
+          driftX: (Math.random() - 0.5) * 14,
+          driftY: -10 - Math.random() * 14,
+          size: 1.5 + Math.random() * 1.1,
+          colorIdx: i % crispSprites.length
+        });
+      }
+      tapHearts.push({ x, y, age: 0, life: 2.1, dots });
+    }
+
+    function updateAndDrawTapHearts(dt) {
+      if (!crispSprites.length) return;
+      for (let i = tapHearts.length - 1; i >= 0; i--) {
+        const h = tapHearts[i];
+        h.age += dt;
+        const p = h.age / h.life;
+        if (p >= 1) {
+          tapHearts.splice(i, 1);
+          continue;
+        }
+        const formEase = easeOutCubic(clamp01(p / 0.28));
+        const fade = p < 0.2 ? p / 0.2 : clamp01(1 - (p - 0.35) / 0.65);
+        const floatY = -p * 18;
+        for (let j = 0; j < h.dots.length; j++) {
+          const d = h.dots[j];
+          const scatter = Math.max(0, p - 0.55) / 0.45;
+          const dx = h.x + d.ox * formEase + d.driftX * scatter;
+          const dy = h.y + d.oy * formEase + floatY + d.driftY * scatter;
+          const s = d.size * (1.2 + formEase * 0.5);
+          ctx.globalAlpha = fade * 0.92;
+          ctx.drawImage(crispSprites[d.colorIdx], dx - s, dy - s, s * 2, s * 2);
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+      spawnTapHeart(cx, cy, 1.0);
+    });
 
     /* =========================================================================
        SUBTLE BACKGROUND FIREWORKS (Warm Low-Alpha Micro-Bursts)
@@ -1341,12 +1524,33 @@
       }
       ctx.globalAlpha = 1;
 
-      // 3. Occasional subtle background fireworks
+      // Reset replay-scoped effect timers cleanly at show start
+      if (elapsed < 0.4) {
+        autoCelebrationDone = false;
+        if (nextShootingStarTime > 3.5) nextShootingStarTime = 2.8;
+      }
+
+      // 2b. Rising warm firefly embers & upper-sky shooting stars
+      updateAndDrawSkyEmbers(elapsed, dt);
+
+      if (elapsed >= nextShootingStarTime) {
+        spawnShootingStar();
+        nextShootingStarTime = elapsed + 3.4 + Math.random() * 3.0;
+      }
+      updateAndDrawShootingStars(dt);
+
+      // 3. Occasional subtle background fireworks + dot-heart blooms
       if (elapsed >= nextFireworkTime) {
         spawnFirework();
         nextFireworkTime = elapsed + 2.4 + Math.random() * 2.2;
       }
+      if (elapsed >= T.msgStart && !autoCelebrationDone) {
+        autoCelebrationDone = true;
+        spawnTapHeart(stageW * 0.16, stageH * 0.21, 0.85);
+        spawnTapHeart(stageW * 0.84, stageH * 0.23, 0.85);
+      }
       updateAndDrawFireworks(dt);
+      updateAndDrawTapHearts(dt);
 
       // 4. Drone rendering layer:
       //    - Sphere phase uses additive 'lighter' bloom
