@@ -644,8 +644,11 @@
       </button>
     </div>
 
-    <!-- Soft Background Audio -->
+    <!-- Soft Background Audio + Offscreen YouTube Featured Song Player -->
     <audio id="bg-audio" loop preload="auto"></audio>
+    <div style="position:fixed;width:1px;height:1px;left:-9999px;bottom:-9999px;opacity:0;pointer-events:none;overflow:hidden;">
+      <div id="yt-drone-player"></div>
+    </div>
   </main>
 
   <script>
@@ -1514,11 +1517,60 @@
     });
 
     /* =========================================================================
-       OPTIONAL SOFT BACKGROUND MUSIC TOGGLE (MP3 + Web Audio Ambient Fallback)
+       FEATURED JUKEBOX SONG ENGINE (AUTO-PLAYS YOUR YOUTUBE / AUDIO SONG)
        ========================================================================= */
-    let musicOn = false;
+    const FEATURED_SONG_KEY = "love_vault_featured_song";
+    const PLAYLIST_STORAGE_KEY = "love_vault_playlist";
+    const FIREBASE_FEATURED_URL = "https://memory-vault-e88b0-default-rtdb.firebaseio.com/vault_featured_song.json";
+
+    let musicOn = true; // Auto-on by default when Sky Drone Show opens!
+    let activeSong = null;
+    let ytDronePlayer = null;
+    let ytDroneReady = false;
+    let needsGestureToUnmute = false;
     let ambientCtx = null;
     let ambientTimer = null;
+
+    function resolveLocalFeaturedSong() {
+      try {
+        const saved = localStorage.getItem(FEATURED_SONG_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && (parsed.videoId || parsed.url)) return parsed;
+        }
+      } catch (e) {}
+
+      try {
+        const pl = localStorage.getItem(PLAYLIST_STORAGE_KEY);
+        if (pl) {
+          const list = JSON.parse(pl);
+          if (Array.isArray(list) && list.length > 0 && (list[0].videoId || list[0].url)) {
+            return list[0];
+          }
+        }
+      } catch (e) {}
+
+      return {
+        title: "Romantic Love Melody",
+        type: "audio_url",
+        url: CONFIG.MUSIC_URL || "music/keshariyaa.mp3"
+      };
+    }
+
+    function updateMusicPillUI(playingState, waitingGesture = false) {
+      const songTitle = (activeSong && activeSong.title) ? activeSong.title : "Love Song";
+      const shortTitle = songTitle.length > 22 ? songTitle.slice(0, 20) + "…" : songTitle;
+
+      if (musicOn) {
+        btnMusic.classList.add("active");
+        musicIcon.textContent = "♫";
+        musicLabel.textContent = waitingGesture ? "Tap to Hear ♫" : shortTitle;
+      } else {
+        btnMusic.classList.remove("active");
+        musicIcon.textContent = "♪";
+        musicLabel.textContent = "Music Off";
+      }
+    }
 
     function startAmbientFallback() {
       try {
@@ -1561,31 +1613,199 @@
       }
     }
 
-    btnMusic.addEventListener("click", () => {
-      musicOn = !musicOn;
+    function preloadYouTubeIframeAPI() {
+      if (window._ytDroneApiRequested) return;
+      window._ytDroneApiRequested = true;
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    }
 
-      if (musicOn) {
-        btnMusic.classList.add("active");
-        musicIcon.textContent = "♫";
-        musicLabel.textContent = "Music On";
+    function mountAndPlayYouTube(videoId) {
+      if (!videoId) return;
 
-        if (CONFIG.MUSIC_URL) {
-          if (!bgAudio.getAttribute("src")) {
-            bgAudio.src = CONFIG.MUSIC_URL;
+      if (ytDronePlayer && ytDroneReady) {
+        try {
+          const curData = ytDronePlayer.getVideoData && ytDronePlayer.getVideoData();
+          if (!curData || curData.video_id !== videoId) {
+            ytDronePlayer.loadVideoById(videoId);
           }
-          bgAudio.volume = 0.35;
-          bgAudio.play().catch(() => {
-            startAmbientFallback();
-          });
-        } else {
-          startAmbientFallback();
+          ytDronePlayer.unMute();
+          ytDronePlayer.setVolume(65);
+          ytDronePlayer.playVideo();
+          updateMusicPillUI(true, false);
+        } catch (e) {}
+        return;
+      }
+
+      if (!window.YT || !window.YT.Player) {
+        preloadYouTubeIframeAPI();
+        return;
+      }
+
+      try {
+        ytDronePlayer = new YT.Player("yt-drone-player", {
+          height: "1",
+          width: "1",
+          videoId: videoId,
+          playerVars: {
+            autoplay: 1,
+            controls: 0,
+            loop: 1,
+            playlist: videoId,
+            playsinline: 1,
+            origin: window.location.origin
+          },
+          events: {
+            onReady: () => {
+              ytDroneReady = true;
+              try {
+                ytDronePlayer.unMute();
+                ytDronePlayer.setVolume(65);
+                if (musicOn) ytDronePlayer.playVideo();
+              } catch (e) {}
+
+              // Check if browser blocked unmuted autoplay on new tab load
+              setTimeout(() => {
+                if (!musicOn || !ytDronePlayer || !ytDronePlayer.getPlayerState) return;
+                const st = ytDronePlayer.getPlayerState();
+                if (st !== 1) {
+                  needsGestureToUnmute = true;
+                  updateMusicPillUI(true, true);
+                } else {
+                  needsGestureToUnmute = false;
+                  updateMusicPillUI(true, false);
+                }
+              }, 1200);
+            },
+            onStateChange: (ev) => {
+              if (ev.data === YT.PlayerState.PLAYING) {
+                needsGestureToUnmute = false;
+                updateMusicPillUI(true, false);
+              } else if (ev.data === YT.PlayerState.ENDED && musicOn) {
+                try { ytDronePlayer.playVideo(); } catch (e) {}
+              }
+            },
+            onError: () => {
+              // Fallback cleanly to local audio if YouTube track is blocked
+              if (musicOn) playNativeOrFallbackAudio();
+            }
+          }
+        });
+      } catch (e) {}
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      if (musicOn && activeSong && activeSong.type === "youtube" && activeSong.videoId) {
+        mountAndPlayYouTube(activeSong.videoId);
+      }
+    };
+
+    function playNativeOrFallbackAudio() {
+      if (!musicOn) return;
+      const url = (activeSong && activeSong.type !== "youtube" && activeSong.url)
+        ? activeSong.url
+        : (CONFIG.MUSIC_URL || "music/keshariyaa.mp3");
+
+      if (!bgAudio.getAttribute("src") || !bgAudio.getAttribute("src").endsWith(url)) {
+        bgAudio.src = url;
+      }
+      bgAudio.volume = 0.45;
+      bgAudio.muted = false;
+      bgAudio.play().then(() => {
+        needsGestureToUnmute = false;
+        updateMusicPillUI(true, false);
+      }).catch(() => {
+        needsGestureToUnmute = true;
+        updateMusicPillUI(true, true);
+      });
+    }
+
+    function autoStartFeaturedMusic() {
+      activeSong = resolveLocalFeaturedSong();
+      musicOn = true;
+      updateMusicPillUI(true, false);
+
+      if (activeSong && activeSong.type === "youtube" && activeSong.videoId) {
+        preloadYouTubeIframeAPI();
+        mountAndPlayYouTube(activeSong.videoId);
+      } else {
+        playNativeOrFallbackAudio();
+      }
+
+      // Sync latest featured song from Firebase RTDB in case localStorage wasn't updated yet (e.g. mobile first visit)
+      fetch(FIREBASE_FEATURED_URL)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((remoteSong) => {
+          if (!remoteSong || (!remoteSong.videoId && !remoteSong.url)) return;
+          try {
+            localStorage.setItem(FEATURED_SONG_KEY, JSON.stringify(remoteSong));
+          } catch (e) {}
+
+          const changed = !activeSong || activeSong.id !== remoteSong.id || activeSong.videoId !== remoteSong.videoId;
+          if (changed) {
+            activeSong = remoteSong;
+            if (musicOn) {
+              updateMusicPillUI(true, needsGestureToUnmute);
+              if (remoteSong.type === "youtube" && remoteSong.videoId) {
+                try { bgAudio.pause(); } catch (e) {}
+                preloadYouTubeIframeAPI();
+                mountAndPlayYouTube(remoteSong.videoId);
+              } else {
+                if (ytDronePlayer && ytDronePlayer.pauseVideo) {
+                  try { ytDronePlayer.pauseVideo(); } catch (e) {}
+                }
+                playNativeOrFallbackAudio();
+              }
+            }
+          }
+        })
+        .catch(() => {});
+    }
+
+    function unlockAudioOnFirstGesture() {
+      if (!isUnlocked || !musicOn || !needsGestureToUnmute) return;
+      if (activeSong && activeSong.type === "youtube" && activeSong.videoId) {
+        if (ytDronePlayer && ytDroneReady) {
+          try {
+            ytDronePlayer.unMute();
+            ytDronePlayer.setVolume(65);
+            ytDronePlayer.playVideo();
+            needsGestureToUnmute = false;
+            updateMusicPillUI(true, false);
+          } catch (e) {}
         }
       } else {
-        btnMusic.classList.remove("active");
-        musicIcon.textContent = "♪";
-        musicLabel.textContent = "Music Off";
+        playNativeOrFallbackAudio();
+      }
+    }
+
+    ["pointerdown", "touchstart", "click"].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (e.target && e.target.closest && e.target.closest("#btn-music")) return;
+        unlockAudioOnFirstGesture();
+      }, { passive: true });
+    });
+
+    btnMusic.addEventListener("click", () => {
+      if (!isUnlocked) return;
+      if (musicOn && !needsGestureToUnmute) {
+        musicOn = false;
+        updateMusicPillUI(false, false);
+        if (ytDronePlayer && ytDronePlayer.pauseVideo) {
+          try { ytDronePlayer.pauseVideo(); } catch (e) {}
+        }
         try { bgAudio.pause(); } catch (e) {}
         stopAmbientFallback();
+      } else {
+        musicOn = true;
+        needsGestureToUnmute = false;
+        updateMusicPillUI(true, false);
+        if (activeSong && activeSong.type === "youtube" && activeSong.videoId) {
+          mountAndPlayYouTube(activeSong.videoId);
+        } else {
+          playNativeOrFallbackAudio();
+        }
       }
     });
 
@@ -1752,6 +1972,7 @@
       buildGlowSprites();
       resizeStage();
       updateScrollHint();
+      autoStartFeaturedMusic();
 
       window.addEventListener("resize", () => {
         resizeStage();
