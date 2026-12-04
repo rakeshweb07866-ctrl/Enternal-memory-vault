@@ -64,7 +64,7 @@
       height: 100%;
     }
 
-    /* Top subtle corner controls (Music) */
+    /* Top subtle corner controls (Back to World + Music) */
     .top-bar {
       position: absolute;
       top: max(12px, env(safe-area-inset-top, 12px));
@@ -72,9 +72,140 @@
       right: 12px;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       pointer-events: none;
       z-index: 10;
+    }
+
+    /* Security Passcode Gate (Blocks unauthenticated direct URL access) */
+    .auth-gate {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at 50% 30%, #1d1035 0%, #090c1f 55%, #03050d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .auth-gate.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 320px;
+      background: rgba(14, 16, 36, 0.90);
+      border: 1px solid rgba(255, 176, 137, 0.35);
+      border-radius: 24px;
+      padding: 26px 20px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(255, 127, 110, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .auth-emblem {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 176, 137, 0.25), rgba(255, 127, 110, 0.38));
+      border: 1px solid rgba(255, 209, 184, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 24px rgba(255, 127, 110, 0.3);
+    }
+
+    .auth-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--peach-light);
+      margin-bottom: 6px;
+    }
+
+    .auth-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .auth-roles {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .role-btn {
+      flex: 1;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 176, 137, 0.24);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .role-btn.active {
+      background: rgba(255, 127, 110, 0.25);
+      border-color: rgba(255, 176, 137, 0.72);
+      color: #fff2eb;
+    }
+
+    .auth-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 176, 137, 0.34);
+      background: rgba(5, 7, 18, 0.88);
+      color: #fff;
+      text-align: center;
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .auth-input:focus {
+      border-color: var(--peach-mid);
+    }
+
+    .auth-error {
+      font-size: 11px;
+      color: #ff8c8c;
+      margin-bottom: 10px;
+      min-height: 15px;
+    }
+
+    .auth-submit {
+      width: 100%;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ffb089, #ff7f6e);
+      color: #160a14;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 127, 110, 0.36);
+      margin-bottom: 10px;
+    }
+
+    .auth-back {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-decoration: none;
     }
 
     .icon-pill {
@@ -111,30 +242,77 @@
       box-shadow: 0 0 16px rgba(255, 127, 110, 0.25);
     }
 
+    /* Scrollable message zone strictly BELOW VANSHIKA name and ABOVE Replay button */
     .message-overlay {
       position: absolute;
-      left: 7%;
-      right: 7%;
-      bottom: 16%;
+      top: 69.5%;
+      bottom: max(58px, calc(env(safe-area-inset-bottom, 14px) + 46px));
+      left: 5%;
+      right: 5%;
       text-align: center;
       pointer-events: none;
-      z-index: 6;
+      z-index: 8;
       opacity: 0;
       transform: translateY(10px);
       transition: opacity 2.2s ease, transform 2.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .message-overlay.visible {
       opacity: 1;
       transform: translateY(0);
+      pointer-events: auto;
     }
 
     .message-hearts {
-      font-size: 15px;
+      font-size: 14px;
       letter-spacing: 0.36em;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      flex-shrink: 0;
       animation: heartbeatPulse 1.8s ease-in-out infinite;
       filter: drop-shadow(0 0 10px rgba(255, 110, 125, 0.7));
+    }
+
+    .message-scroll-hint {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 212, 189, 0.7);
+      margin-bottom: 4px;
+      flex-shrink: 0;
+      display: none;
+    }
+
+    .message-scroll-hint.show {
+      display: block;
+    }
+
+    .message-scroll-box {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding: 8px 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(10, 12, 28, 0.45) 0%, rgba(14, 11, 32, 0.72) 100%);
+      border: 1px solid rgba(255, 176, 137, 0.16);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 176, 137, 0.35) transparent;
+    }
+
+    .message-scroll-box::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .message-scroll-box::-webkit-scrollbar-thumb {
+      background: rgba(255, 176, 137, 0.35);
+      border-radius: 999px;
     }
 
     @keyframes heartbeatPulse {
@@ -144,15 +322,15 @@
     }
 
     .message-text {
-      font-size: clamp(12.5px, 3.4vw, 15.5px);
+      font-size: clamp(12.5px, 3.3vw, 14.5px);
       font-weight: 300;
-      line-height: 1.55;
-      letter-spacing: 0.05em;
-      color: #ffe6d8;
+      line-height: 1.62;
+      letter-spacing: 0.04em;
+      color: #ffe8db;
       text-shadow:
-        0 0 12px rgba(255, 176, 137, 0.6),
-        0 0 28px rgba(255, 127, 110, 0.4),
-        0 2px 6px rgba(0, 0, 0, 0.8);
+        0 0 10px rgba(255, 176, 137, 0.55),
+        0 0 24px rgba(255, 127, 110, 0.35),
+        0 2px 6px rgba(0, 0, 0, 0.85);
     }
 
     /* Bottom minimal dock (Photo upload, Start / Replay) */
@@ -401,35 +579,61 @@
   <main class="stage-shell" aria-label="Romantic Sky Drone Show">
     <canvas id="drone-canvas"></canvas>
 
+    <!-- Security Gate: Locks direct URL access until logged into Memory Vault -->
+    <div id="vault-security-gate" class="auth-gate">
+      <div class="auth-card">
+        <div class="auth-emblem">💖</div>
+        <h2 class="auth-title">Only For Us ✨</h2>
+        <p class="auth-sub">Enter our secret passcode to unlock your private night sky.</p>
+
+        <div class="auth-roles">
+          <button type="button" id="gate-role-vanshika" class="role-btn active">👸 Vanshika</button>
+          <button type="button" id="gate-role-rakesh" class="role-btn">🤵 Rakesh</button>
+        </div>
+
+        <input type="password" id="gate-pin-input" class="auth-input" placeholder="••••" autocomplete="off" />
+        <div id="gate-error-msg" class="auth-error"></div>
+
+        <button type="button" id="gate-submit-btn" class="auth-submit">Unlock Sky Show 💖</button>
+        <a href="/" class="auth-back">← Back to Our World</a>
+      </div>
+    </div>
+
     <!-- Side-by-side floating romantic heart emojis (Left & Right around portrait) -->
     <div id="side-hearts-layer" class="side-hearts-layer" aria-hidden="true">
       <!-- Left side hearts -->
-      <span class="side-heart" style="left:5%; top:22%; font-size:15px; --dur:6.2s; --delay:0.2s; --sway:7px; --alpha:0.75;">❤️</span>
-      <span class="side-heart" style="left:9%; top:36%; font-size:13px; --dur:7.4s; --delay:1.1s; --sway:-6px; --alpha:0.65;">💖</span>
-      <span class="side-heart" style="left:4%; top:49%; font-size:16px; --dur:6.8s; --delay:2.0s; --sway:8px; --alpha:0.78;">💕</span>
-      <span class="side-heart" style="left:11%; top:60%; font-size:12px; --dur:7.1s; --delay:0.7s; --sway:-5px; --alpha:0.62;">💗</span>
-      <span class="side-heart" style="left:6%; top:71%; font-size:14px; --dur:6.5s; --delay:1.6s; --sway:6px; --alpha:0.70;">❤️</span>
+      <span class="side-heart" style="left:5%; top:18%; font-size:14px; --dur:6.2s; --delay:0.2s; --sway:7px; --alpha:0.75;">❤️</span>
+      <span class="side-heart" style="left:9%; top:31%; font-size:13px; --dur:7.4s; --delay:1.1s; --sway:-6px; --alpha:0.65;">💖</span>
+      <span class="side-heart" style="left:4%; top:44%; font-size:15px; --dur:6.8s; --delay:2.0s; --sway:8px; --alpha:0.78;">💕</span>
+      <span class="side-heart" style="left:10%; top:56%; font-size:12px; --dur:7.1s; --delay:0.7s; --sway:-5px; --alpha:0.62;">💗</span>
+      <span class="side-heart" style="left:5%; top:64%; font-size:13px; --dur:6.5s; --delay:1.6s; --sway:6px; --alpha:0.70;">❤️</span>
 
       <!-- Right side hearts -->
-      <span class="side-heart" style="right:6%; top:24%; font-size:15px; --dur:6.6s; --delay:0.5s; --sway:-7px; --alpha:0.75;">💖</span>
-      <span class="side-heart" style="right:10%; top:38%; font-size:13px; --dur:7.2s; --delay:1.4s; --sway:6px; --alpha:0.65;">❤️</span>
-      <span class="side-heart" style="right:4%; top:50%; font-size:16px; --dur:6.4s; --delay:2.3s; --sway:-8px; --alpha:0.78;">💕</span>
-      <span class="side-heart" style="right:11%; top:62%; font-size:12px; --dur:7.5s; --delay:0.9s; --sway:5px; --alpha:0.62;">❤️</span>
-      <span class="side-heart" style="right:6%; top:72%; font-size:14px; --dur:6.9s; --delay:1.8s; --sway:-6px; --alpha:0.70;">💗</span>
+      <span class="side-heart" style="right:6%; top:20%; font-size:14px; --dur:6.6s; --delay:0.5s; --sway:-7px; --alpha:0.75;">💖</span>
+      <span class="side-heart" style="right:10%; top:33%; font-size:13px; --dur:7.2s; --delay:1.4s; --sway:6px; --alpha:0.65;">❤️</span>
+      <span class="side-heart" style="right:4%; top:45%; font-size:15px; --dur:6.4s; --delay:2.3s; --sway:-8px; --alpha:0.78;">💕</span>
+      <span class="side-heart" style="right:10%; top:57%; font-size:12px; --dur:7.5s; --delay:0.9s; --sway:5px; --alpha:0.62;">❤️</span>
+      <span class="side-heart" style="right:5%; top:65%; font-size:13px; --dur:6.9s; --delay:1.8s; --sway:-6px; --alpha:0.70;">💗</span>
     </div>
 
-    <!-- Top minimal HUD (Music only) -->
+    <!-- Top minimal HUD (Back + Music) -->
     <div class="top-bar">
+      <a href="/" class="icon-pill" title="Back to Our World">
+        <span>←</span>
+      </a>
       <button type="button" id="btn-music" class="icon-pill" title="Toggle Soft Music">
         <span id="music-icon">♪</span>
         <span id="music-label">Music Off</span>
       </button>
     </div>
 
-    <!-- Phase 6: Romantic Message Reveal -->
+    <!-- Phase 6: Scrollable Romantic Message Reveal strictly below VANSHIKA -->
     <div id="message-overlay" class="message-overlay">
       <div class="message-hearts">❤️ 💖 ❤️</div>
-      <p id="message-display" class="message-text"></p>
+      <div id="message-scroll-hint" class="message-scroll-hint">↓ Scroll to read my heart ↓</div>
+      <div id="message-scroll-box" class="message-scroll-box">
+        <p id="message-display" class="message-text"></p>
+      </div>
     </div>
 
     <!-- Bottom minimal dock (Start / Replay only) -->
@@ -1265,6 +1469,7 @@
       }
       if (elapsed >= T.msgStart && !messageOverlay.classList.contains("visible")) {
         messageOverlay.classList.add("visible");
+        updateScrollHint();
       }
 
       // Show completed (~15s) -> Highlight Replay button
@@ -1385,14 +1590,172 @@
     });
 
     /* =========================================================================
-       BOOT & INITIAL PHOTO LOAD
+       SCROLL HINT + STRICT LOGIN SECURITY GATE
+       ========================================================================= */
+    const messageScrollBox = document.getElementById("message-scroll-box");
+    const messageScrollHint = document.getElementById("message-scroll-hint");
+
+    function updateScrollHint() {
+      if (!messageScrollBox || !messageScrollHint) return;
+      const canScroll = messageScrollBox.scrollHeight > messageScrollBox.clientHeight + 4;
+      if (canScroll) {
+        messageScrollHint.classList.add("show");
+      } else {
+        messageScrollHint.classList.remove("show");
+      }
+    }
+
+    if (messageScrollBox) {
+      messageScrollBox.addEventListener("scroll", () => {
+        if (messageScrollBox.scrollTop > 18 && messageScrollHint) {
+          messageScrollHint.classList.remove("show");
+        }
+      });
+    }
+
+    const SESSION_PIN_KEY = "vault_session_pin";
+    const SESSION_NAME_KEY = "vault_session_name";
+
+    let gateSelectedSender = "Vanshika 👸";
+    let isUnlocked = false;
+    let bootStarted = false;
+
+    const gateOverlay = document.getElementById("vault-security-gate");
+    const gateRoleVanshika = document.getElementById("gate-role-vanshika");
+    const gateRoleRakesh = document.getElementById("gate-role-rakesh");
+    const gatePinInput = document.getElementById("gate-pin-input");
+    const gateErrorMsg = document.getElementById("gate-error-msg");
+    const gateSubmitBtn = document.getElementById("gate-submit-btn");
+
+    function getCachedPins() {
+      const base = { vanshika: "1709", rakesh: "1212", admin: "Vanshika170926" };
+      try {
+        const saved = localStorage.getItem("cached_security_pins");
+        if (saved) return { ...base, ...JSON.parse(saved) };
+      } catch (e) {}
+      return base;
+    }
+
+    function isKnownValidPin(rawPin) {
+      const pin = String(rawPin || "").trim();
+      if (!pin) return false;
+      const pins = getCachedPins();
+      return (
+        pin === "1709" ||
+        pin === "1212" ||
+        pin === "Vanshika170926" ||
+        pin === pins.vanshika ||
+        pin === pins.rakesh ||
+        pin === pins.admin
+      );
+    }
+
+    function resolveSenderFromPin(rawPin) {
+      const pin = String(rawPin || "").trim();
+      const pins = getCachedPins();
+      if (pin === "1709" || pin === pins.vanshika) return "Vanshika 👸";
+      if (pin === "1212" || pin === "Vanshika170926" || pin === pins.rakesh || pin === pins.admin) {
+        return "Rakesh 🤵";
+      }
+      return gateSelectedSender;
+    }
+
+    function hasActiveVaultSession() {
+      const savedPin = localStorage.getItem(SESSION_PIN_KEY) || sessionStorage.getItem("chat_user_pin");
+      const savedName = localStorage.getItem(SESSION_NAME_KEY) || sessionStorage.getItem("chat_user_name");
+      return Boolean(savedPin && savedName && isKnownValidPin(savedPin));
+    }
+
+    function unlockSkyShow(senderName, pin) {
+      if (isUnlocked) return;
+      isUnlocked = true;
+
+      if (senderName && pin) {
+        try {
+          localStorage.setItem(SESSION_PIN_KEY, pin);
+          localStorage.setItem(SESSION_NAME_KEY, senderName);
+          localStorage.setItem("chat_user_name", senderName);
+          sessionStorage.setItem("chat_user_name", senderName);
+          sessionStorage.setItem("chat_user_pin", pin);
+        } catch (e) {}
+      }
+
+      if (gateOverlay) gateOverlay.classList.add("unlocked");
+      init();
+    }
+
+    gateRoleVanshika.addEventListener("click", () => {
+      gateSelectedSender = "Vanshika 👸";
+      gateRoleVanshika.classList.add("active");
+      gateRoleRakesh.classList.remove("active");
+    });
+
+    gateRoleRakesh.addEventListener("click", () => {
+      gateSelectedSender = "Rakesh 🤵";
+      gateRoleRakesh.classList.add("active");
+      gateRoleVanshika.classList.remove("active");
+    });
+
+    async function handleGateSubmit() {
+      const pin = gatePinInput.value.trim();
+      if (!pin) {
+        gateErrorMsg.textContent = "Please enter our secret passcode.";
+        gatePinInput.focus();
+        return;
+      }
+
+      if (isKnownValidPin(pin)) {
+        const sender = resolveSenderFromPin(pin);
+        gateErrorMsg.textContent = "";
+        unlockSkyShow(sender, pin);
+        fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sender, pin, failed: false })
+        }).catch(() => {});
+        return;
+      }
+
+      gateSubmitBtn.disabled = true;
+      gateSubmitBtn.textContent = "Verifying...";
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sender: gateSelectedSender, pin, failed: false })
+        });
+        const data = await res.json();
+        if (res.ok && data && data.success) {
+          gateErrorMsg.textContent = "";
+          unlockSkyShow(data.sender || gateSelectedSender, pin);
+          return;
+        }
+      } catch (e) {}
+
+      gateSubmitBtn.disabled = false;
+      gateSubmitBtn.textContent = "Unlock Sky Show 💖";
+      gateErrorMsg.textContent = "Wrong passcode. Only You & Me allowed ❤️";
+    }
+
+    gateSubmitBtn.addEventListener("click", handleGateSubmit);
+    gatePinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleGateSubmit();
+    });
+
+    /* =========================================================================
+       BOOT & INITIAL PHOTO LOAD (ONLY AFTER AUTHENTICATION)
        ========================================================================= */
     function init() {
+      if (bootStarted) return;
+      bootStarted = true;
+
       buildGlowSprites();
       resizeStage();
+      updateScrollHint();
 
       window.addEventListener("resize", () => {
         resizeStage();
+        updateScrollHint();
       });
 
       const defaultImg = new Image();
@@ -1410,7 +1773,16 @@
       defaultImg.src = CONFIG.DEFAULT_PHOTO_URL;
     }
 
-    init();
+    if (hasActiveVaultSession()) {
+      unlockSkyShow(
+        localStorage.getItem(SESSION_NAME_KEY) || sessionStorage.getItem("chat_user_name"),
+        localStorage.getItem(SESSION_PIN_KEY) || sessionStorage.getItem("chat_user_pin")
+      );
+    } else {
+      setTimeout(() => {
+        try { gatePinInput.focus(); } catch (e) {}
+      }, 150);
+    }
   </script>
 </body>
 </html>
