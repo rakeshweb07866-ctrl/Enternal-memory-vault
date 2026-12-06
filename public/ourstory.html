@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>3rd March to Eternity ✦ Our Real Love Story</title>
+  <meta name="theme-color" content="#070412" />
+  <meta property="og:title" content="From 3rd March to Our Last Breath — Rakesh & Vanshika 💖" />
+  <meta property="og:description" content="Every step of our real love story: Gym, Hospital nervousness, 14 visits, April talks, 17 Sept YES, & our forever future." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-deep: #060312;
+      --rose-gold: #ffbe9d;
+      --rose-pink: #ff5e90;
+      --gold: #ffd984;
+      --champagne: #fff4eb;
+      --text-soft: rgba(255, 240, 234, 0.86);
+      --glass-bg: rgba(18, 10, 38, 0.72);
+      --glass-border: rgba(255, 198, 165, 0.28);
+      --font-display: 'Cinzel', serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Sacramento', cursive;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, #1d0c3b 0%, #090418 55%, #04020a 100%);
+      color: var(--champagne);
+      font-family: var(--font-sans);
+      user-select: none;
+    }
+
+    #story-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
+
+    .story-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+    }
+
+    /* Top HUD */
+    .top-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: max(12px, env(safe-area-inset-top)) 16px 8px;
+      z-index: 20;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(18, 10, 38, 0.72);
+      border: 1px solid rgba(255, 198, 165, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--champagne);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .pill-btn:hover { border-color: var(--gold); }
+    .pill-btn:active { transform: scale(0.95); }
+
+    .pill-btn.music-on {
+      border-color: rgba(255, 94, 144, 0.65);
+      background: linear-gradient(135deg, rgba(255, 94, 144, 0.24), rgba(255, 217, 132, 0.14));
+      box-shadow: 0 0 20px rgba(255, 94, 144, 0.3);
+    }
+
+    /* Timeline Progress Bar */
+    .timeline-rail {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 2px 14px 6px;
+      flex-wrap: wrap;
+    }
+
+    .step-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 198, 165, 0.22);
+      background: rgba(14, 8, 30, 0.7);
+      color: rgba(255, 236, 224, 0.62);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .step-chip.active {
+      background: linear-gradient(135deg, rgba(255, 94, 144, 0.38), rgba(255, 217, 132, 0.24));
+      border-color: var(--gold);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(255, 94, 144, 0.35);
+    }
+
+    /* Stages */
+    .stages-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      perspective: 1200px;
+      overflow: hidden;
+    }
+
+    .chapter {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 8px 16px 26px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 22px, -60px) scale(0.96);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 198, 165, 0.35) transparent;
+    }
+
+    .chapter.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .chapter-card {
+      width: min(640px, 100%);
+      margin: auto;
+      padding: 20px 18px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(28, 14, 52, 0.84), rgba(12, 6, 26, 0.92));
+      border: 1px solid rgba(255, 217, 132, 0.35);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .date-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 94, 144, 0.16);
+      border: 1px solid rgba(255, 217, 132, 0.4);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .chap-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 4.4vw, 32px);
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #fff6ec 0%, #ffd984 52%, #ff7da8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .chap-script {
+      font-family: var(--font-script);
+      font-size: clamp(28px, 5.2vw, 40px);
+      color: #ff9cb8;
+      line-height: 1.05;
+      margin: 4px 0 10px;
+    }
+
+    .story-prose {
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 2.7vw, 19px);
+      line-height: 1.56;
+      color: var(--text-soft);
+      margin: 0 auto 14px;
+      max-width: 560px;
+    }
+
+    .funny-thought-bubble {
+      display: none;
+      margin: 10px auto 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 217, 132, 0.11);
+      border: 1px dashed rgba(255, 217, 132, 0.5);
+      color: #fff2d6;
+      font-size: 13.5px;
+      line-height: 1.48;
+      animation: popBubble 0.35s ease;
+    }
+
+    .funny-thought-bubble.show { display: block; }
+
+    @keyframes popBubble {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 224, 178, 0.55);
+      background: linear-gradient(135deg, #ff5e8e 0%, #f43f5e 48%, #f59e0b 100%);
+      color: #fffaf5;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(244, 63, 94, 0.42);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 36px rgba(244, 63, 94, 0.58);
+    }
+
+    .action-btn:active { transform: scale(0.96); }
+
+    /* Interactive Elements Inside Chapters */
+    .spots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .spot-card {
+      padding: 12px 8px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 198, 165, 0.25);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .spot-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .spot-card.revealed {
+      background: linear-gradient(150deg, rgba(255, 94, 144, 0.25), rgba(255, 217, 132, 0.15));
+      border-color: var(--gold);
+    }
+
+    .bpm-meter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(10, 5, 24, 0.72);
+      border: 1px solid rgba(255, 94, 144, 0.35);
+      margin: 10px 0 14px;
+    }
+
+    .bpm-heart {
+      font-size: 34px;
+      animation: beatFast var(--beat-dur, 0.9s) ease-in-out infinite;
+    }
+
+    @keyframes beatFast {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.26); }
+    }
+
+    .bpm-value {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      color: #ff7da8;
+    }
+
+    /* 14 Gym Visits Progress Track */
+    .gym-track {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .gym-dot {
+      padding: 7px 2px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 198, 165, 0.22);
+      color: rgba(255, 240, 232, 0.65);
+      transition: all 0.25s ease;
+    }
+
+    .gym-dot.lit {
+      background: linear-gradient(135deg, #ff5e8e, #f59e0b);
+      border-color: #ffe3a8;
+      color: #fff;
+      transform: scale(1.06);
+      box-shadow: 0 0 14px rgba(255, 94, 144, 0.45);
+    }
+
+    /* April Chat Flip Cards */
+    .chat-bubbles-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0 14px;
+      text-align: left;
+    }
+
+    .chat-line {
+      max-width: 86%;
+      padding: 9px 13px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .chat-line.him {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.35), rgba(190, 24, 93, 0.45));
+      border: 1px solid rgba(255, 140, 175, 0.4);
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-line.her {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 217, 132, 0.3);
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Photos Row in Story */
+    .story-photo-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .story-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 217, 132, 0.4);
+      background: #0c061a;
+      height: 155px;
+    }
+
+    .story-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .promise-badge {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 217, 132, 0.2), rgba(255, 94, 144, 0.22));
+      border: 1.5px solid var(--gold);
+      color: #fff6e0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      animation: popBubble 0.45s ease;
+    }
+
+    .promise-badge.show { display: block; }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Security Gate */
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 30%, #1d0b3a 0%, #05020d 100%);
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    .auth-gate.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .auth-card {
+      width: min(360px, 100%);
+      padding: 24px 20px;
+      border-radius: 24px;
+      background: rgba(18, 10, 36, 0.94);
+      border: 1px solid rgba(255, 217, 132, 0.38);
+      text-align: center;
+    }
+
+    .auth-roles { display: flex; gap: 8px; margin: 14px 0 12px; }
+    .role-btn {
+      flex: 1; height: 38px; border-radius: 12px;
+      border: 1px solid rgba(255, 198, 165, 0.25);
+      background: rgba(255, 255, 255, 0.05); color: #ffe8dc;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .role-btn.active {
+      background: linear-gradient(135deg, rgba(255, 94, 144, 0.35), rgba(255, 217, 132, 0.22));
+      border-color: var(--gold); color: #fff;
+    }
+
+    .auth-input {
+      width: 100%; height: 44px; border-radius: 12px;
+      border: 1px solid rgba(255, 198, 165, 0.32);
+      background: rgba(8, 4, 18, 0.85); color: #fff;
+      font-size: 16px; text-align: center; letter-spacing: 0.25em; outline: none;
+    }
+
+    @media (max-width: 480px) {
+      .spots-grid { grid-template-columns: 1fr; gap: 8px; }
+      .chapter-card { padding: 16px 14px; }
+      .story-frame { height: 132px; }
+    }
+
+    /* Extra Romantic Floating Hearts & Birthday Aura */
+    .bday-crown-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 94, 144, 0.25), rgba(255, 217, 132, 0.2));
+      border: 1px solid rgba(255, 217, 132, 0.55);
+      color: #ffe6a8;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      box-shadow: 0 0 24px rgba(255, 94, 144, 0.3);
+      animation: bdayPulseGlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes bdayPulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(255, 94, 144, 0.25); }
+      50% { transform: scale(1.03); box-shadow: 0 0 30px rgba(255, 217, 132, 0.45); }
+    }
+
+    .petals-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-petal {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0;
+      animation: petalRise var(--dur, 10s) linear var(--del, 0s) infinite;
+      filter: drop-shadow(0 0 8px rgba(255, 100, 145, 0.5));
+    }
+
+    @keyframes petalRise {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(0.7); opacity: 0; }
+      15% { opacity: 0.65; }
+      50% { transform: translate3d(var(--sway, 18px), -50vh, 0) rotate(140deg) scale(1); opacity: 0.72; }
+      85% { opacity: 0.45; }
+      100% { transform: translate3d(calc(var(--sway, 18px) * -0.5), -105vh, 0) rotate(280deg) scale(0.8); opacity: 0; }
+    }
+
+    .chapter-card {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="story-bg-canvas"></canvas>
+  <div class="petals-ambient" aria-hidden="true">
+    <span class="ambient-petal" style="left:6%;font-size:15px;--dur:9s;--del:0s;--sway:16px;">💖</span>
+    <span class="ambient-petal" style="left:18%;font-size:13px;--dur:11s;--del:2s;--sway:-18px;">✨</span>
+    <span class="ambient-petal" style="left:32%;font-size:14px;--dur:10s;--del:4s;--sway:14px;">🌸</span>
+    <span class="ambient-petal" style="left:54%;font-size:16px;--dur:12s;--del:1s;--sway:-20px;">🎂</span>
+    <span class="ambient-petal" style="left:72%;font-size:14px;--dur:9.5s;--del:3s;--sway:18px;">❤️</span>
+    <span class="ambient-petal" style="left:88%;font-size:15px;--dur:10.5s;--del:1.5s;--sway:-14px;">✨</span>
+    <span class="ambient-petal" style="left:94%;font-size:13px;--dur:11.5s;--del:5s;--sway:12px;">💕</span>
+  </div>
+
+  <!-- Private Passcode Gate -->
+  <div id="vault-security-gate" class="auth-gate">
+    <div class="auth-card">
+      <div style="font-size:36px;margin-bottom:6px;">💑✨</div>
+      <h2 style="font-family:var(--font-display);font-size:18px;color:var(--gold);">3rd March to Eternity</h2>
+      <p style="font-size:12px;color:rgba(255,236,226,0.75);margin-top:6px;">Enter our secret passcode to walk through our true love story.</p>
+      <div class="auth-roles">
+        <button type="button" id="gate-role-vanshika" class="role-btn active">👸 Vanshika</button>
+        <button type="button" id="gate-role-rakesh" class="role-btn">🤵 Rakesh</button>
+      </div>
+      <input type="password" id="gate-pin-input" class="auth-input" placeholder="••••" autocomplete="off" />
+      <div id="gate-error-msg" style="min-height:18px;margin:8px 0 10px;font-size:12px;color:#ff8aa8;"></div>
+      <button type="button" id="gate-submit-btn" class="action-btn" style="width:100%;">Open Our Story 💖</button>
+      <a href="/" style="display:inline-block;margin-top:12px;font-size:12px;color:rgba(255,200,180,0.75);text-decoration:none;">← Back to Our World</a>
+    </div>
+  </div>
+
+  <main class="story-shell">
+    <header class="top-hud">
+      <a href="/" id="btn-back-home" class="pill-btn"><span>←</span><span>Back</span></a>
+      <span class="pill-btn" style="color:var(--gold);font-family:var(--font-display);font-size:11px;letter-spacing:0.1em;">12 DEC BIRTHDAY STORY ✦ 3 MAR → ∞</span>
+      <button type="button" id="btn-music" class="pill-btn music-on"><span id="music-icon">♫</span><span id="music-label">Love Song</span></button>
+    </header>
+
+    <div class="timeline-rail" id="timeline-rail">
+      <button type="button" class="step-chip active" onclick="goChapter(0)">1. 3rd March</button>
+      <button type="button" class="step-chip" onclick="goChapter(1)">2. Hospital 😅💓</button>
+      <button type="button" class="step-chip" onclick="goChapter(2)">3. 14 Gym Visits</button>
+      <button type="button" class="step-chip" onclick="goChapter(3)">4. April Talks</button>
+      <button type="button" class="step-chip" onclick="goChapter(4)">5. 17 Sept YES</button>
+      <button type="button" class="step-chip" onclick="goChapter(5)">6. Our Forever 👨‍👩‍👧‍👦</button>
+    </div>
+
+    <div class="stages-wrap">
+      <!-- CHAPTER 1: BIRTHDAY CELEBRATION OPENING + 3RD MARCH AS STRANGERS -->
+      <section class="chapter active" data-chap="0">
+        <div class="chapter-card">
+          <div class="bday-crown-banner">🎂 Happy 12th December Birthday, My Queen Vanshika 👑💖</div>
+          <div class="date-tag">📅 Chapter 1 • How Our Story Began (3rd March)</div>
+          <h1 class="chap-title">Before I Wish You The World Today...</h1>
+          <div class="chap-script">Let's Rewind to Where My Heart Chose You ✨</div>
+          <p class="story-prose">
+            "Today is <strong>12th December</strong> — your birthday, which honestly feels like my own birthday too, because the day you came into this world is the day my life's real story was written. Take a walk with me back to <strong>3rd March</strong>, when I saw you as a complete stranger... yet destiny put you near the gym, More Shop, and the ground again and again — and behind your quiet eyes, my heart even sensed the sadness you hid inside."
+          </p>
+
+          <p style="font-size:11.5px;color:var(--gold);margin-bottom:6px;">👇 Tap all 3 places to reveal what was going on inside my head:</p>
+          <div class="spots-grid">
+            <div class="spot-card" onclick="revealSpot(this, '🏋️ Outside the Gym: Wait... is she here again?! Why am I suddenly pretending to check my phone so I look cool? 😅')">
+              <div style="font-size:24px;">🏋️</div>
+              <div style="font-size:12px;font-weight:700;margin-top:4px;">At The Gym</div>
+            </div>
+            <div class="spot-card" onclick="revealSpot(this, '🛒 At More Shop: Out of every shop in town, destiny kept bringing her right in front of me — and honestly I forgot what I even came to buy! 🥺')">
+              <div style="font-size:24px;">🛒</div>
+              <div style="font-size:12px;font-weight:700;margin-top:4px;">More Shop</div>
+            </div>
+            <div class="spot-card" onclick="revealSpot(this, '🌿 Across The Ground: Seeing you walk past, I silently thought — why does this girl seem sad inside? I wish I could take all her pain away.')">
+              <div style="font-size:24px;">🌿</div>
+              <div style="font-size:12px;font-weight:700;margin-top:4px;">At The Ground</div>
+            </div>
+          </div>
+
+          <div class="funny-thought-bubble" id="spot-thought-box"></div>
+
+          <div class="nav-footer" style="justify-content:center;">
+            <button type="button" class="action-btn" onclick="goChapter(1)">Next: Near The Hospital 😅💓 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2: NEAR THE HOSPITAL - SUPER NERVOUS -->
+      <section class="chapter" data-chap="1">
+        <div class="chapter-card">
+          <div class="date-tag">🏥 Chapter 2 • Our First Meet</div>
+          <h2 class="chap-title">Near The Hospital: System Hang 😅</h2>
+          <div class="chap-script">Heart Racing at 190 BPM!</div>
+          <p class="story-prose">
+            "The very first time we actually met near the hospital, I tried so hard to look confident... and failed miserably! My hands were nervous, my heart was pounding louder than traffic, and half my brain forgot English, Hindi, everything!"
+          </p>
+
+          <div class="bpm-meter">
+            <div class="bpm-heart" id="bpm-heart">💓</div>
+            <div style="text-align:left;">
+              <div style="font-size:11px;color:rgba(255,232,224,0.7);text-transform:uppercase;letter-spacing:0.1em;">Rakesh Heartbeat Scanner</div>
+              <div class="bpm-value" id="bpm-num">78 BPM (Calm)</div>
+            </div>
+          </div>
+
+          <button type="button" class="pill-btn" style="border-color:var(--gold);color:var(--gold);margin-bottom:10px;" onclick="spikeNervousness()">
+            <span>🩺 Tap to See What Happened When Vanshika Walked Up!</span>
+          </button>
+
+          <div class="funny-thought-bubble" id="nervous-thought"></div>
+
+          <div class="nav-footer">
+            <button type="button" class="pill-btn" onclick="goChapter(0)">← Back</button>
+            <button type="button" class="action-btn" onclick="goChapter(2)">Next: The 14 Gym Visits 🚶‍♂️ →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 3: 14 GYM VISITS & WALKING BEHIND TILL THE ROAD -->
+      <section class="chapter" data-chap="2">
+        <div class="chapter-card">
+          <div class="date-tag">🏋️‍♀️ Chapter 3 • 14 Unforgettable Visits</div>
+          <h2 class="chap-title">14 Times You Came to Meet Me</h2>
+          <div class="chap-script">My Secret Bodyguard Walk Till The Road 🛣️</div>
+          <p class="story-prose">
+            "You came to the gym <strong>14 whole times</strong> just to see me! And every single time you left, I walked right behind you all the way up to the road — pretending I was just walking casually, when really I only wanted to make sure you got there safely and steal one more second looking at you."
+          </p>
+
+          <div class="gym-track" id="gym-track"></div>
+
+          <button type="button" class="action-btn" id="btn-walk-gym" onclick="addGymVisit()" style="padding:10px 20px;font-size:13px;">
+            <span>🚶‍♂️ Tap to Walk Behind Her (+1 Visit)</span>
+          </button>
+
+          <div class="funny-thought-bubble" id="gym-funny-msg"></div>
+
+          <div class="nav-footer">
+            <button type="button" class="pill-btn" onclick="goChapter(1)">← Back</button>
+            <button type="button" class="action-btn" onclick="goChapter(3)">Next: April Midnight Chats 💬 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: APRIL ONLINE TALKS & DISCOVERING HER PURE HEART -->
+      <section class="chapter" data-chap="3">
+        <div class="chapter-card">
+          <div class="date-tag">💬 Chapter 4 • April</div>
+          <h2 class="chap-title">When Chats Turned Into My Peace</h2>
+          <div class="chap-script">Falling In Love With Your Soul</div>
+          <p class="story-prose">
+            "In <strong>April</strong>, when we finally started talking online, word by word I began to truly understand you. That's when I realized how breathtakingly pure your heart is — not just on the outside, but the beautiful soul carrying it inside."
+          </p>
+
+          <div class="chat-bubbles-wrap">
+            <div class="chat-line her" onclick="showAprilNote('Every reply from you made my phone screen glow brighter than the sun. ✨')">
+              ✨ <strong>You (April):</strong> Slowly opening up about your heart, your stories, your real smile...
+            </div>
+            <div class="chat-line him" onclick="showAprilNote('Honestly, I used to stare at typing... like it was the best movie ever! 😅💖')">
+              ❤️ <strong>Me:</strong> Waiting for every single message, falling harder for how real, gentle, and precious you are.
+            </div>
+            <div class="chat-line her" onclick="showAprilNote('That was the month I promised myself: I will never let this girl feel lonely or sad again.')">
+              💫 <strong>What I Discovered:</strong> Behind that quiet past was the most pure-hearted woman I ever met.
+            </div>
+          </div>
+
+          <div class="funny-thought-bubble show" id="april-note">
+            "Talking to you in April wasn't passing time — it was the moment my heart silently chose you for life."
+          </div>
+
+          <div class="nav-footer">
+            <button type="button" class="pill-btn" onclick="goChapter(2)">← Back</button>
+            <button type="button" class="action-btn" onclick="goChapter(4)">Next: 17th September 💍 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5: 17TH SEPTEMBER PROPOSAL & YES -->
+      <section class="chapter" data-chap="4">
+        <div class="chapter-card">
+          <div class="date-tag">💍 Chapter 5 • 17th September</div>
+          <h2 class="chap-title">The Day You Said "YES"</h2>
+          <div class="chap-script">Living In A World Where Only You Exist</div>
+          <p class="story-prose">
+            "And then came <strong>17th September</strong>. I placed my whole heart in your hands and proposed to you — and the moment you said <strong>YES</strong>, my entire life changed forever. Since that day, I've been living in a different world altogether: a world where only you matter, and everything begins and ends with your smile."
+          </p>
+
+          <div class="story-photo-pair">
+            <div class="story-frame"><img src="assests/latest/couple-night.jpeg" alt="Our Night Together" /></div>
+            <div class="story-frame"><img src="assests/WhatsApp%20Unknown%202026-12-06%20at%201.01.48%20PM/together_forever.jpeg" alt="Carnival Glow" /></div>
+          </div>
+
+          <button type="button" class="action-btn" onclick="celebrateSept17()">
+            <span>💖 Tap to Re-Live 17th Sept Magic!</span>
+          </button>
+
+          <div class="funny-thought-bubble" id="sept-msg"></div>
+
+          <div class="nav-footer">
+            <button type="button" class="pill-btn" onclick="goChapter(3)">← Back</button>
+            <button type="button" class="action-btn" onclick="goChapter(5)">Final Promise: Our Forever 👨‍👩‍👧‍👦 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 6: HAPPY BIRTHDAY WISH, WIFE, PROUD KIDS & LAST BREATH -->
+      <section class="chapter" data-chap="5">
+        <div class="chapter-card">
+          <div class="bday-crown-banner">🎂 Happy Birthday Vanshika • 12 December Forever 👑</div>
+          <div class="date-tag">👰‍♀️👨‍👩‍👧‍👦 Chapter 6 • My Birthday Vow Until Last Breath</div>
+          <h2 class="chap-title">Your Birthday Is My Birthday Too</h2>
+          <div class="chap-script">Forever Yours, Only Yours — In Every Lifetime</div>
+          <p class="story-prose">
+            "Happy Birthday, My Jaan Vanshika! Seeing every stage of your life, my heart knows one truth deeper than breathing: <strong>I cannot live without you.</strong> Your birthday means my own birthday too — <strong>your happiness is my happiness, your sorrow is my sorrow, your pain is my pain, everything of yours belongs to me.</strong> For my entire life I will stay only yours — that is my unbreakable promise. I want to make you my wife, hold your hand until my very last breath, and raise our children so proudly that they tell the world: <em>'No Maa and Papa anywhere love the way ours do!'</em> I will show this whole world how madly and fiercely I love you."
+          </p>
+
+          <div class="story-photo-pair">
+            <div class="story-frame"><img src="assests/future-wife.jpeg" alt="My Future Wife" /></div>
+            <div class="story-frame"><img src="assests/latest/couple-night-2.jpeg" alt="Forever Together" /></div>
+          </div>
+
+          <button type="button" class="action-btn" id="btn-seal-family" onclick="sealLifetimeVow()">
+            <span>🎂💍 Accept My Birthday &amp; Lifetime Promise Forever</span>
+          </button>
+
+          <div class="promise-badge" id="family-promise-badge">
+            👑🎂 <strong>Happy Birthday My Queen Vanshika (12 December):</strong><br />
+            My entire life belongs only to you — from 3rd March to my very last breath ❤️<br />
+            <span style="font-size:13.5px;color:#ffd984;">Eternally Yours — Rakesh</span>
+          </div>
+
+          <div class="nav-footer" style="justify-content:center;margin-top:14px;">
+            <button type="button" class="pill-btn" onclick="goChapter(4)">← Previous Chapter</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Audio Fallback for Standalone -->
+  <audio id="bg-audio" loop preload="auto" playsinline webkit-playsinline></audio>
+  <div style="position:fixed;width:240px;height:140px;left:-9999px;bottom:-9999px;opacity:0.01;pointer-events:none;overflow:hidden;">
+    <div id="yt-story-player"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       EMBEDDED MODE & PASSCODE SECURITY GATE
+       ========================================================================= */
+    const IS_EMBEDDED = (() => {
+      try {
+        return new URLSearchParams(window.location.search).get("embedded") === "1" && window.parent && window.parent !== window;
+      } catch (e) {
+        return false;
+      }
+    })();
+
+    const btnBackHome = document.getElementById("btn-back-home");
+    if (btnBackHome && IS_EMBEDDED) {
+      btnBackHome.addEventListener("click", (e) => {
+        e.preventDefault();
+        try { window.parent.postMessage({ type: "CLOSE_EXPERIENCE_OVERLAY" }, window.location.origin); }
+        catch (err) { window.top.location.href = "/"; }
+      });
+    }
+
+    const SESSION_PIN_KEY = "vault_session_pin";
+    const SESSION_NAME_KEY = "vault_session_name";
+    let gateSelectedSender = "Vanshika 👸";
+    let isUnlocked = false;
+    let bootStarted = false;
+
+    const gateOverlay = document.getElementById("vault-security-gate");
+    const gateRoleVanshika = document.getElementById("gate-role-vanshika");
+    const gateRoleRakesh = document.getElementById("gate-role-rakesh");
+    const gatePinInput = document.getElementById("gate-pin-input");
+    const gateErrorMsg = document.getElementById("gate-error-msg");
+    const gateSubmitBtn = document.getElementById("gate-submit-btn");
+
+    function getCachedPins() {
+      const base = { vanshika: "1709", rakesh: "1212", admin: "Vanshika170926" };
+      try { const s = localStorage.getItem("cached_security_pins"); if (s) return { ...base, ...JSON.parse(s) }; } catch (e) {}
+      return base;
+    }
+
+    function isKnownValidPin(raw) {
+      const pin = String(raw || "").trim();
+      if (!pin) return false;
+      const p = getCachedPins();
+      return pin === "1709" || pin === "1212" || pin === "Vanshika170926" || pin === p.vanshika || pin === p.rakesh || pin === p.admin;
+    }
+
+    function resolveSenderFromPin(raw) {
+      const pin = String(raw || "").trim();
+      const p = getCachedPins();
+      if (pin === "1709" || pin === p.vanshika) return "Vanshika 👸";
+      if (pin === "1212" || pin === "Vanshika170926" || pin === p.rakesh || pin === p.admin) return "Rakesh 🤵";
+      return gateSelectedSender;
+    }
+
+    function hasActiveVaultSession() {
+      const sp = localStorage.getItem(SESSION_PIN_KEY) || sessionStorage.getItem("chat_user_pin");
+      const sn = localStorage.getItem(SESSION_NAME_KEY) || sessionStorage.getItem("chat_user_name");
+      return Boolean(sp && sn && isKnownValidPin(sp));
+    }
+
+    async function unlockStory(senderName, pin) {
+      if (isUnlocked) return;
+      const sClean = String(senderName || '').toLowerCase();
+      const isRakeshOrAdmin = sClean.includes('rakesh') || pin === '1212' || pin === 'Vanshika170926' || window.location.search.includes('admin_preview=1');
+      const now = new Date();
+      const isDec12 = (now.getMonth() === 11 && now.getDate() >= 12) || now.getFullYear() > 2026;
+      if (!isRakeshOrAdmin && !isDec12) {
+        let released = false;
+        try {
+          const r = await fetch('/api/presence/birthday-status');
+          const d = await r.json();
+          if (d && d.released) released = true;
+        } catch (e) {}
+        if (!released) {
+          gateErrorMsg.textContent = "🎂 Secret Surprise unlocks on 12th December! Come back on your birthday 💖";
+          return;
+        }
+      }
+      isUnlocked = true;
+      if (senderName && pin) {
+        try {
+          localStorage.setItem(SESSION_PIN_KEY, pin);
+          localStorage.setItem(SESSION_NAME_KEY, senderName);
+          localStorage.setItem("chat_user_name", senderName);
+          sessionStorage.setItem("chat_user_name", senderName);
+          sessionStorage.setItem("chat_user_pin", pin);
+        } catch (e) {}
+      }
+      if (gateOverlay) gateOverlay.classList.add("unlocked");
+      bootStory();
+    }
+
+    gateRoleVanshika.addEventListener("click", () => {
+      gateSelectedSender = "Vanshika 👸";
+      gateRoleVanshika.classList.add("active");
+      gateRoleRakesh.classList.remove("active");
+    });
+
+    gateRoleRakesh.addEventListener("click", () => {
+      gateSelectedSender = "Rakesh 🤵";
+      gateRoleRakesh.classList.add("active");
+      gateRoleVanshika.classList.remove("active");
+    });
+
+    async function handleGateSubmit() {
+      const pin = gatePinInput.value.trim();
+      if (!pin) { gateErrorMsg.textContent = "Please enter our secret passcode."; gatePinInput.focus(); return; }
+      if (isKnownValidPin(pin)) {
+        const sender = resolveSenderFromPin(pin);
+        gateErrorMsg.textContent = "";
+        unlockStory(sender, pin);
+        fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sender, pin, failed: false }) }).catch(() => {});
+        return;
+      }
+      try {
+        const res = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sender: gateSelectedSender, pin, failed: false }) });
+        const d = await res.json();
+        if (res.ok && d && d.success) { unlockStory(d.sender || gateSelectedSender, pin); return; }
+      } catch (e) {}
+      gateErrorMsg.textContent = "Wrong passcode. Only You & Me allowed ❤️";
+    }
+
+    gateSubmitBtn.addEventListener("click", handleGateSubmit);
+    gatePinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") handleGateSubmit(); });
+
+    /* =========================================================================
+       MUSIC ENGINE (EMBEDDED + STANDALONE AUTOPLAY)
+       ========================================================================= */
+    const FEATURED_SONG_KEY = "love_vault_featured_song";
+    const PLAYLIST_STORAGE_KEY = "love_vault_playlist";
+    const FIREBASE_FEATURED_URL = "https://memory-vault-e88b0-default-rtdb.firebaseio.com/vault_featured_song.json";
+    const btnMusic = document.getElementById("btn-music");
+    const musicIcon = document.getElementById("music-icon");
+    const musicLabel = document.getElementById("music-label");
+    const bgAudio = document.getElementById("bg-audio");
+
+    let musicOn = true;
+    let activeSong = null;
+    let ytPlayer = null;
+    let ytReady = false;
+    let needsGesture = false;
+
+    function resolveSong() {
+      try { const s = JSON.parse(localStorage.getItem(FEATURED_SONG_KEY) || "null"); if (s && (s.videoId || s.url)) return s; } catch (e) {}
+      try { const l = JSON.parse(localStorage.getItem(PLAYLIST_STORAGE_KEY) || "null"); if (Array.isArray(l) && l[0] && (l[0].videoId || l[0].url)) return l[0]; } catch (e) {}
+      return { title: "Romantic Love Melody", type: "audio_url", url: "music/keshariyaa.mp3" };
+    }
+
+    function updateMusicUI() {
+      const t = (activeSong && activeSong.title) ? activeSong.title : "Love Song";
+      const short = t.length > 20 ? t.slice(0, 18) + "…" : t;
+      if (musicOn) {
+        btnMusic.classList.add("music-on");
+        musicIcon.textContent = "♫";
+        musicLabel.textContent = short;
+      } else {
+        btnMusic.classList.remove("music-on");
+        musicIcon.textContent = "♪";
+        musicLabel.textContent = "Music Off";
+      }
+    }
+
+    function preloadYT() {
+      if (IS_EMBEDDED || window._ytStoryReq) return;
+      window._ytStoryReq = true;
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    }
+
+    if (!IS_EMBEDDED) preloadYT();
+
+    function mountYT(vid) {
+      if (IS_EMBEDDED || !vid) return;
+      if (ytPlayer && ytReady) {
+        try { ytPlayer.loadVideoById(vid); ytPlayer.unMute(); ytPlayer.setVolume(70); ytPlayer.playVideo(); } catch (e) {}
+        return;
+      }
+      if (!window.YT || !window.YT.Player) { preloadYT(); return; }
+      try {
+        ytPlayer = new YT.Player("yt-story-player", {
+          height: "140", width: "240", videoId: vid,
+          playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: vid, playsinline: 1, origin: window.location.origin },
+          events: {
+            onReady: () => {
+              ytReady = true;
+              try { ytPlayer.unMute(); ytPlayer.setVolume(70); if (musicOn) ytPlayer.playVideo(); } catch (e) {}
+              setTimeout(() => { if (ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() !== 1) needsGesture = true; }, 900);
+            },
+            onStateChange: (ev) => {
+              if (ev.data === YT.PlayerState.PLAYING) needsGesture = false;
+              else if (ev.data === YT.PlayerState.ENDED && musicOn) try { ytPlayer.playVideo(); } catch (e) {}
+            },
+            onError: () => { if (musicOn) playNativeAudio(); }
+          }
+        });
+      } catch (e) {}
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      if (!IS_EMBEDDED && musicOn && activeSong && activeSong.type === "youtube" && activeSong.videoId) mountYT(activeSong.videoId);
+    };
+
+    function playNativeAudio() {
+      if (IS_EMBEDDED || !musicOn) return;
+      const url = (activeSong && activeSong.type !== "youtube" && activeSong.url) ? activeSong.url : "music/keshariyaa.mp3";
+      if (!bgAudio.getAttribute("src") || !bgAudio.getAttribute("src").endsWith(url)) bgAudio.src = url;
+      bgAudio.volume = 0.5;
+      bgAudio.muted = false;
+      bgAudio.play().then(() => { needsGesture = false; }).catch(() => { needsGesture = true; });
+    }
+
+    function startStoryMusic() {
+      activeSong = resolveSong();
+      musicOn = true;
+      updateMusicUI();
+      if (IS_EMBEDDED) {
+        try { window.parent.postMessage({ type: "EXPERIENCE_READY" }, window.location.origin); } catch (e) {}
+        return;
+      }
+      if (activeSong && activeSong.type === "youtube" && activeSong.videoId) { preloadYT(); mountYT(activeSong.videoId); }
+      else playNativeAudio();
+
+      fetch(FIREBASE_FEATURED_URL).then((r) => (r.ok ? r.json() : null)).then((rem) => {
+        if (!rem || (!rem.videoId && !rem.url)) return;
+        try { localStorage.setItem(FEATURED_SONG_KEY, JSON.stringify(rem)); } catch (e) {}
+        if (!activeSong || activeSong.id !== rem.id || activeSong.videoId !== rem.videoId) {
+          activeSong = rem;
+          updateMusicUI();
+          if (musicOn) {
+            if (rem.type === "youtube" && rem.videoId) { try { bgAudio.pause(); } catch (e) {} mountYT(rem.videoId); }
+            else playNativeAudio();
+          }
+        }
+      }).catch(() => {});
+    }
+
+    ["pointerdown", "touchstart", "click"].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (IS_EMBEDDED || !isUnlocked || !musicOn || !needsGesture) return;
+        if (e.target && e.target.closest && e.target.closest("#btn-music")) return;
+        if (activeSong && activeSong.type === "youtube" && activeSong.videoId && ytPlayer && ytReady) {
+          try { ytPlayer.unMute(); ytPlayer.setVolume(70); ytPlayer.playVideo(); needsGesture = false; } catch (err) {}
+        } else {
+          playNativeAudio();
+        }
+      }, { passive: true });
+    });
+
+    btnMusic.addEventListener("click", () => {
+      if (!isUnlocked) return;
+      if (IS_EMBEDDED) {
+        try { window.parent.postMessage({ type: "TOGGLE_EXPERIENCE_MUSIC" }, window.location.origin); } catch (e) {}
+        return;
+      }
+      if (musicOn) {
+        musicOn = false;
+        updateMusicUI();
+        if (ytPlayer && ytPlayer.pauseVideo) try { ytPlayer.pauseVideo(); } catch (e) {}
+        try { bgAudio.pause(); } catch (e) {}
+      } else {
+        musicOn = true;
+        updateMusicUI();
+        if (activeSong && activeSong.type === "youtube" && activeSong.videoId) mountYT(activeSong.videoId);
+        else playNativeAudio();
+      }
+    });
+
+    window.addEventListener("message", (ev) => {
+      if (ev.origin !== window.location.origin || !ev.data) return;
+      if (ev.data.type === "EXPERIENCE_MUSIC_STATE") {
+        musicOn = Boolean(ev.data.playing);
+        if (ev.data.title) activeSong = Object.assign({}, activeSong || {}, { title: ev.data.title });
+        updateMusicUI();
+      }
+    });
+
+    /* =========================================================================
+       COSMOS & FIREWORKS CANVAS (PURE SPRITES, ZERO FILLTEXT EMOJI)
+       ========================================================================= */
+    const canvas = document.getElementById("story-bg-canvas");
+    const ctx = canvas.getContext("2d", { alpha: false });
+    let cw = window.innerWidth;
+    let ch = window.innerHeight;
+    let cdpr = 1;
+    const stars = [];
+    const bursts = [];
+    const shootingStars = [];
+    const glowSprites = [];
+    let nextShootTime = 1.8;
+
+    function buildSprites() {
+      glowSprites.length = 0;
+      ["#fff2e2", "#ffd984", "#ff7aa8", "#c084fc"].forEach((hex) => {
+        const sc = document.createElement("canvas");
+        sc.width = 24; sc.height = 24;
+        const g = sc.getContext("2d");
+        const gr = g.createRadialGradient(12, 12, 0, 12, 12, 12);
+        gr.addColorStop(0, "#ffffff");
+        gr.addColorStop(0.35, hex);
+        gr.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 24, 24);
+        glowSprites.push(sc);
+      });
+    }
+
+    function initCanvas() {
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      cdpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(cw * cdpr);
+      canvas.height = Math.floor(ch * cdpr);
+      ctx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+      stars.length = 0;
+      const n = cw < 520 ? 115 : 185;
+      for (let i = 0; i < n; i++) {
+        stars.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          vy: 6 + Math.random() * 14,
+          size: 1.5 + Math.random() * 2.5,
+          phase: Math.random() * Math.PI * 2,
+          c: i % glowSprites.length
+        });
+      }
+    }
+
+    function spawnShootingStar() {
+      const fromLeft = Math.random() > 0.35;
+      shootingStars.push({
+        x: fromLeft ? cw * Math.random() * 0.45 : cw * (0.55 + Math.random() * 0.4),
+        y: ch * (0.05 + Math.random() * 0.2),
+        vx: (fromLeft ? 1 : -1) * (190 + Math.random() * 110),
+        vy: 60 + Math.random() * 60,
+        age: 0,
+        life: 0.85 + Math.random() * 0.4
+      });
+    }
+
+    function launchSparkBurst(cx, cy) {
+      const ox = typeof cx === "number" ? cx : cw * (0.2 + Math.random() * 0.6);
+      const oy = typeof cy === "number" ? cy : ch * (0.2 + Math.random() * 0.45);
+      const sparks = [];
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2 + Math.random() * 0.2;
+        const spd = 65 + Math.random() * 110;
+        sparks.push({ vx: Math.cos(a) * spd, vy: Math.sin(a) * spd });
+      }
+      bursts.push({ x: ox, y: oy, age: 0, life: 1.35, c: 1 + Math.floor(Math.random() * 3), sparks });
+    }
+
+    let lastTs = 0;
+    function renderBg(ts) {
+      const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+      lastTs = ts;
+      const t = ts / 1000;
+
+      const grad = ctx.createLinearGradient(0, 0, 0, ch);
+      grad.addColorStop(0, "#050311");
+      grad.addColorStop(0.55, "#120726");
+      grad.addColorStop(1, "#06020e");
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      if (t >= nextShootTime) {
+        spawnShootingStar();
+        nextShootTime = t + 2.6 + Math.random() * 2.8;
+      }
+
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        st.age += dt;
+        const p = st.age / st.life;
+        if (p >= 1) { shootingStars.splice(i, 1); continue; }
+        st.x += st.vx * dt;
+        st.y += st.vy * dt;
+        const al = Math.sin(p * Math.PI) * 0.85;
+        const sp = Math.hypot(st.vx, st.vy) || 1;
+        const tx = st.x - (st.vx / sp) * 58;
+        const ty = st.y - (st.vy / sp) * 58;
+        const sg = ctx.createLinearGradient(tx, ty, st.x, st.y);
+        sg.addColorStop(0, "rgba(255,200,175,0)");
+        sg.addColorStop(1, `rgba(255,242,228,${al})`);
+        ctx.strokeStyle = sg;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(st.x, st.y);
+        ctx.stroke();
+      }
+
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.y -= s.vy * dt;
+        if (s.y < -12) { s.y = ch + 12; s.x = Math.random() * cw; }
+        const tw = 0.4 + 0.6 * Math.sin(t * 2 + s.phase);
+        ctx.globalAlpha = 0.25 + tw * 0.45;
+        ctx.drawImage(glowSprites[s.c], s.x - s.size, s.y - s.size, s.size * 2, s.size * 2);
+      }
+
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.age += dt;
+        const p = b.age / b.life;
+        if (p >= 1) { bursts.splice(i, 1); continue; }
+        ctx.globalAlpha = (1 - p) * 0.9;
+        for (const sp of b.sparks) {
+          const d = 1 - p * 0.35;
+          const x = b.x + sp.vx * b.age * d;
+          const y = b.y + sp.vy * b.age * d + 32 * b.age * b.age;
+          const r = 3.2 * (1 - p * 0.45);
+          ctx.drawImage(glowSprites[b.c], x - r, y - r, r * 2, r * 2);
+        }
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+      requestAnimationFrame(renderBg);
+    }
+
+    /* =========================================================================
+       INTERACTIVE STORY CHAPTER HANDLERS
+       ========================================================================= */
+    const chapters = Array.from(document.querySelectorAll(".chapter"));
+    const stepChips = Array.from(document.querySelectorAll(".step-chip"));
+    let activeChapter = 0;
+
+    function goChapter(idx) {
+      activeChapter = Math.max(0, Math.min(chapters.length - 1, idx));
+      chapters.forEach((c, i) => {
+        c.classList.toggle("active", i === activeChapter);
+        if (i === activeChapter) c.scrollTop = 0;
+      });
+      stepChips.forEach((ch, i) => ch.classList.toggle("active", i === activeChapter));
+      if (activeChapter === 5) {
+        setTimeout(() => launchSparkBurst(cw * 0.28, ch * 0.24), 220);
+        setTimeout(() => launchSparkBurst(cw * 0.72, ch * 0.26), 480);
+      }
+    }
+
+    function revealSpot(el, text) {
+      el.classList.add("revealed");
+      const box = document.getElementById("spot-thought-box");
+      box.textContent = text;
+      box.classList.add("show");
+    }
+
+    let nervousStep = 0;
+    const NERVOUS_STAGES = [
+      { bpm: "132 BPM 😅", dur: "0.55s", msg: "Step 1: Saw her near the hospital... immediately forgot how my own legs normally walk! 😂" },
+      { bpm: "168 BPM 😳💓", dur: "0.38s", msg: "Step 2: Tried saying 'Hi' smoothly... heart started drumming like a festival dhol inside my ribs!" },
+      { bpm: "194 BPM 🤯💖", dur: "0.26s", msg: "Step 3: Up close, she was even more enchanting — AND my soul whispered: 'Protect this girl for life.' ❤️" }
+    ];
+
+    function spikeNervousness() {
+      const stage = NERVOUS_STAGES[nervousStep % NERVOUS_STAGES.length];
+      nervousStep++;
+      document.getElementById("bpm-num").textContent = stage.bpm;
+      document.getElementById("bpm-heart").style.setProperty("--beat-dur", stage.dur);
+      const box = document.getElementById("nervous-thought");
+      box.textContent = stage.msg;
+      box.classList.add("show");
+    }
+
+    // 14 Gym Visits Counter
+    let gymVisitsLit = 0;
+    function buildGymTrack() {
+      const track = document.getElementById("gym-track");
+      let html = "";
+      for (let i = 1; i <= 14; i++) {
+        html += `<div class="gym-dot" id="gym-dot-${i}">#${i}</div>`;
+      }
+      track.innerHTML = html;
+    }
+
+    const GYM_QUOTES = [
+      "Visit #1 — Wait, why does walking behind her to the road feel like the best part of my whole day? 🚶‍♂️",
+      "Visit #3 — Acting totally casual walking 10 steps behind... eyes locked on her safety till the main road! 😅",
+      "Visit #6 — Honestly my best workout wasn't lifting weights — it was walking behind you every evening ❤️",
+      "Visit #10 — Even if we barely spoke two sentences, seeing you safely reach the road made my night complete 🌙",
+      "Visit #14 — Fourteen times you came to the gym just for me! Every step behind you turned into my favorite love ritual 💖"
+    ];
+
+    function addGymVisit() {
+      if (gymVisitsLit < 14) {
+        gymVisitsLit++;
+        document.getElementById("gym-dot-" + gymVisitsLit).classList.add("lit");
+      } else {
+        for (let i = 1; i <= 14; i++) document.getElementById("gym-dot-" + i).classList.add("lit");
+      }
+      const box = document.getElementById("gym-funny-msg");
+      const msgIdx = Math.min(GYM_QUOTES.length - 1, Math.floor((gymVisitsLit - 1) / 3));
+      box.textContent = gymVisitsLit >= 14
+        ? GYM_QUOTES[4]
+        : `Visit ${gymVisitsLit}/14 ✨ — ` + GYM_QUOTES[msgIdx];
+      box.classList.add("show");
+      if (gymVisitsLit === 14) {
+        document.getElementById("btn-walk-gym").innerHTML = "<span>💖 All 14 Visits Locked Forever!</span>";
+        launchSparkBurst(cw * 0.5, ch * 0.45);
+      }
+    }
+
+    function showAprilNote(msg) {
+      const el = document.getElementById("april-note");
+      el.textContent = '"' + msg + '"';
+    }
+
+    function celebrateSept17() {
+      const box = document.getElementById("sept-msg");
+      box.textContent = "💍 'YES!' — And just like that, 17th September became the day my real life began. Since then, my whole world starts and ends with you, Vanshika! ❤️🎉";
+      box.classList.add("show");
+      for (let i = 0; i < 5; i++) setTimeout(() => launchSparkBurst(), i * 220);
+    }
+
+    function sealLifetimeVow() {
+      document.getElementById("family-promise-badge").classList.add("show");
+      document.getElementById("btn-seal-family").innerHTML = "<span>💖 Eternal Wife &amp; Family Vow Sealed!</span>";
+      for (let i = 0; i < 7; i++) setTimeout(() => launchSparkBurst(), i * 200);
+      if (navigator.vibrate) try { navigator.vibrate([50, 50, 100]); } catch (e) {}
+    }
+
+    function bootStory() {
+      if (bootStarted) return;
+      bootStarted = true;
+      buildSprites();
+      initCanvas();
+      buildGymTrack();
+      startStoryMusic();
+      window.addEventListener("resize", initCanvas);
+      requestAnimationFrame(renderBg);
+    }
+
+    if (hasActiveVaultSession()) {
+      unlockStory(
+        localStorage.getItem(SESSION_NAME_KEY) || sessionStorage.getItem("chat_user_name"),
+        localStorage.getItem(SESSION_PIN_KEY) || sessionStorage.getItem("chat_user_pin")
+      );
+    } else {
+      setTimeout(() => { try { gatePinInput.focus(); } catch (e) {} }, 150);
+    }
+  </script>
+</body>
+</html>

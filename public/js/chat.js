@@ -851,7 +851,7 @@ async function dispatchMessageToCloud(msg) {
     markMessageSent(msg.id);
   }
 
-  // 3. Server Disk Persistence (ALWAYS save to /api/messages so data/messages.json permanently survives refreshes)
+  // 3. Server Disk Persistence & Mobile Push Trigger
   try {
     const res = await fetch('/api/messages', {
       method: 'POST',
@@ -863,6 +863,12 @@ async function dispatchMessageToCloud(msg) {
       markMessageSent(msg.id);
     }
   } catch (e) {
+    if (typeof sendClientPhoneAlertFallback === 'function') {
+      const sClean = String(msg.sender || '').toLowerCase();
+      if (!sClean.includes('rakesh')) {
+        sendClientPhoneAlertFallback('New Love Message from ' + (msg.sender || 'Vanshika'), msg.message || 'Sent media');
+      }
+    }
     if (!socket || !socket.connected) {
       offlinePendingQueue.push(msg);
     }
@@ -1465,6 +1471,20 @@ function initSocketConnection() {
       appendSingleMessageToFeed(msg);
     });
 
+    // Real-time Sky Wish delivery + Phone / Browser alert
+    socket.on('new_sky_lantern', (wish) => {
+      if (!wish) return;
+      if (typeof animateSkyLanternFloat === 'function' && wish.id && typeof animatedWishSet !== 'undefined' && !animatedWishSet.has(wish.id)) {
+        animateSkyLanternFloat(wish.text, wish.sender, wish.id);
+      }
+      if (typeof triggerWishNotification === 'function') {
+        triggerWishNotification(wish.text, wish.sender);
+      }
+      if (typeof fetchWishesFromBackend === 'function') {
+        fetchWishesFromBackend();
+      }
+    });
+
     socket.on('message_deleted', (data) => {
       if (data && data.messageId) {
         handleMessageDeletedLocally(data.messageId, data.deleteType, data.deletedBy);
@@ -1527,12 +1547,12 @@ async function fetchLiveChatMessages() {
 let chatPollInterval = null;
 function startSmartPolling() {
   if (chatPollInterval) clearInterval(chatPollInterval);
-  // Continuous 2.5s safety net so chat ALWAYS updates in real-time even under WiFi reconnection
+  // Lightweight 6s fallback poll (skips when fullscreen overlays are active)
   chatPollInterval = setInterval(() => {
-    if (!document.hidden && currentChatSender) {
+    if (!document.hidden && !window._pauseBgHearts && currentChatSender) {
       fetchLiveChatMessages();
     }
-  }, 2500);
+  }, 6000);
 }
 
 

@@ -18,17 +18,42 @@ function initCanvasHearts() {
   });
 
   const particles = [];
-  const particleCount = 18; // reduced for perf
+  const particleCount = 16;
+
+  // Pre-render heart & gold star sprites once so scrolling stays butter-smooth (zero per-frame shadowBlur/fillText)
+  const heartSprite = document.createElement('canvas');
+  heartSprite.width = 32;
+  heartSprite.height = 32;
+  const hs = heartSprite.getContext('2d');
+  hs.fillStyle = '#ff4d88';
+  hs.beginPath();
+  hs.moveTo(16, 26);
+  hs.bezierCurveTo(6, 19, 4, 10, 10, 7);
+  hs.bezierCurveTo(13.5, 5.5, 16, 9, 16, 10.5);
+  hs.bezierCurveTo(16, 9, 18.5, 5.5, 22, 7);
+  hs.bezierCurveTo(28, 10, 26, 19, 16, 26);
+  hs.fill();
+
+  const goldSprite = document.createElement('canvas');
+  goldSprite.width = 24;
+  goldSprite.height = 24;
+  const gs = goldSprite.getContext('2d');
+  const gGrad = gs.createRadialGradient(12, 12, 0, 12, 12, 12);
+  gGrad.addColorStop(0, '#fff7d6');
+  gGrad.addColorStop(0.4, '#ffd700');
+  gGrad.addColorStop(1, 'rgba(255, 215, 0, 0)');
+  gs.fillStyle = gGrad;
+  gs.fillRect(0, 0, 24, 24);
 
   class Particle {
     constructor() { this.reset(); }
     reset() {
       this.x = Math.random() * width;
       this.y = Math.random() * height;
-      this.size = Math.random() * 16 + 8;
-      this.speedY = Math.random() * 0.9 + 0.3;
-      this.speedX = (Math.random() - 0.5) * 0.6;
-      this.opacity = Math.random() * 0.7 + 0.2;
+      this.size = Math.random() * 14 + 10;
+      this.speedY = Math.random() * 0.8 + 0.3;
+      this.speedX = (Math.random() - 0.5) * 0.5;
+      this.opacity = Math.random() * 0.55 + 0.2;
       this.isHeart = Math.random() > 0.35;
     }
     update() {
@@ -37,21 +62,9 @@ function initCanvasHearts() {
       if (this.y < -20) { this.reset(); this.y = height + 10; }
     }
     draw() {
-      ctx.save();
       ctx.globalAlpha = this.opacity;
-      if (this.isHeart) {
-        ctx.fillStyle = '#ff3b77';
-        ctx.font = `${this.size}px serif`;
-        ctx.fillText('💖', this.x, this.y);
-      } else {
-        ctx.fillStyle = '#ffd700';
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = '#ffd700';
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size / 4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
+      const s = this.isHeart ? this.size : this.size * 0.7;
+      ctx.drawImage(this.isHeart ? heartSprite : goldSprite, this.x - s / 2, this.y - s / 2, s, s);
     }
   }
 
@@ -60,8 +73,7 @@ function initCanvasHearts() {
   }
 
   let _lastF = 0, _paused = false;
-  const _fms = 1000 / 20; // 20fps max (save 66% CPU vs 60fps)
-  // Pause animation while user types passcode
+  const _fms = 1000 / 18;
   const _pin = document.getElementById('login-pin-input');
   if (_pin) {
     _pin.addEventListener('focus', () => { _paused = true; }, { passive: true });
@@ -69,10 +81,14 @@ function initCanvasHearts() {
   }
   function animateParticles(now) {
     requestAnimationFrame(animateParticles);
-    if (_paused || now - _lastF < _fms) return;
+    if (_paused || document.hidden || window._pauseBgHearts || now - _lastF < _fms) return;
     _lastF = now;
     ctx.clearRect(0, 0, width, height);
-    particles.forEach(p => { p.update(); p.draw(); });
+    for (let i = 0; i < particles.length; i++) {
+      particles[i].update();
+      particles[i].draw();
+    }
+    ctx.globalAlpha = 1;
   }
   requestAnimationFrame(animateParticles);
 }

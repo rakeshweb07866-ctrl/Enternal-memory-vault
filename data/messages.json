@@ -154,5 +154,31 @@
     "formattedDate": "Nov 14",
     "status": "sent",
     "replyTo": null
+  },
+  {
+    "id": "msg_1796549235302_3moczt",
+    "sender": "Rakesh 🤵",
+    "message": "💖",
+    "mediaType": null,
+    "mediaUrl": null,
+    "fileName": null,
+    "timestamp": "2026-12-06T09:27:15.302Z",
+    "formattedTime": "02:57 PM",
+    "formattedDate": "Dec 6",
+    "status": "sent",
+    "replyTo": null
+  },
+  {
+    "id": "msg_1796549323807_a3j8zn",
+    "sender": "Vanshika 👸",
+    "message": "💖 💖",
+    "mediaType": null,
+    "mediaUrl": null,
+    "fileName": null,
+    "timestamp": "2026-12-06T09:28:43.807Z",
+    "formattedTime": "02:58 PM",
+    "formattedDate": "Dec 6",
+    "status": "sent",
+    "replyTo": null
   }
 ]

@@ -15,6 +15,7 @@ const {
   getWishes, saveWish, getInMemoryMessages
 } = require('../utils/store');
 const { updateHttpPresence, cleanExpiredPresence } = require('../utils/presence');
+const { notifyPartnerForSender } = require('../utils/notify');
 
 // POST /api/messages — Send a message
 router.post('/', (req, res) => {
@@ -46,7 +47,17 @@ router.post('/', (req, res) => {
     saveMessage(newMsg);
     const io = req.app.get('io');
     if (io) io.to('love_chat_room').emit('new_message', newMsg);
-    return res.json({ success: true, data: newMsg });
+
+    const preview = newMsg.message || (newMsg.mediaType ? `Sent a ${newMsg.mediaType}` : 'Sent you a message');
+    notifyPartnerForSender({
+      sender,
+      title: `New Love Message from ${sender || 'Love'}`,
+      body: preview,
+      tags: 'love_letter,heart',
+      dedupeKey: newMsg.id
+    }).catch(() => {});
+
+    return res.json({ success: true, notified: true, data: newMsg });
   } catch (err) {
     return res.status(500).json({ success: false, error: err.message });
   }

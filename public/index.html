@@ -6,12 +6,15 @@
   <meta name="theme-color" content="#0a0a1a">
   <title>For My Forever Love — Vanshika ❤️</title>
 
-  <!-- DNS Prefetch for fast external connections -->
+  <!-- DNS Prefetch & Instant Overlay Prefetch -->
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://www.gstatic.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="prefetch" href="birthday.html">
+  <link rel="prefetch" href="ourstory.html">
+  <link rel="prefetch" href="droneshow.html">
 
   <!-- Critical Fonts: Only load weights we actually use -->
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
@@ -188,6 +191,28 @@
     #name-login-modal.hidden {
       display: none !important;
     }
+
+    /* Smooth Scroll Performance Shield for Below-the-Fold Sections */
+    #main-dashboard section {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 420px;
+    }
+    .vault-exp-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #230a3c 0%, #090316 68%, #04020a 100%);
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .vault-exp-loader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
   </style>
 
   <!-- Our styles load immediately (critical CSS) -->
@@ -344,9 +369,14 @@
           <span>💖</span> <span>Still you. Always you Forever. </span>
         </a>
 
-        <!-- 12 December Birthday 3D Experience -->
-        <a id="nav-birthday-link" href="birthday.html" onclick="return openVaultExperience(event, 'birthday.html?embedded=1')" class="btn-glass px-3.5 py-2 rounded-full text-xs font-bold text-amber-200 hover:text-white border-amber-400/60 hover:border-rose-400 bg-gradient-to-r from-rose-600/35 to-amber-500/25 flex items-center gap-1 shadow-md shadow-rose-950/50 cursor-pointer">
+        <!-- 12 December Birthday 3D Experience (Hidden until 12 Dec or Admin Release) -->
+        <a id="nav-birthday-link" href="birthday.html" onclick="return openVaultExperience(event, 'birthday.html?embedded=1')" class="hidden btn-glass px-3.5 py-2 rounded-full text-xs font-bold text-amber-200 hover:text-white border-amber-400/60 hover:border-rose-400 bg-gradient-to-r from-rose-600/35 to-amber-500/25 items-center gap-1 shadow-md shadow-rose-950/50 cursor-pointer">
           <span>🎂</span> <span>12 Dec Birthday</span>
+        </a>
+
+        <!-- Our Real Love Story (Hidden until 12 Dec or Admin Release) -->
+        <a id="nav-ourstory-link" href="ourstory.html" onclick="return openVaultExperience(event, 'ourstory.html?embedded=1')" class="hidden btn-glass px-3.5 py-2 rounded-full text-xs font-bold text-pink-200 hover:text-white border-pink-400/60 hover:border-amber-300 items-center gap-1 shadow-md shadow-pink-950/50 cursor-pointer">
+          <span>💑</span> <span>Our Real Story</span>
         </a>
 
         <!-- Sky Drone Show (Protected Private Surprise) -->
@@ -358,6 +388,11 @@
         <a href="/admin" target="_blank" class="btn-glass px-3 py-2 rounded-full text-xs font-semibold text-amber-300 hover:text-white">
           📥 Admin Inbox
         </a>
+
+        <!-- Instant Phone Push Alerts Setup -->
+        <button type="button" onclick="openPhoneAlertModal()" class="btn-glass px-3 py-2 rounded-full text-xs font-semibold text-emerald-300 hover:text-white border-emerald-400/40 cursor-pointer" title="Setup Phone Push Notifications">
+          🔔 Alerts
+        </button>
       </div>
     </nav>
 
@@ -387,8 +422,8 @@
       </div>
     </div>
 
-    <!-- 12 DECEMBER SPECIAL 3D BIRTHDAY BANNER FOR VANSHIKA -->
-    <div id="birthday-dec12-banner" class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-rose-950/90 via-fuchsia-950/85 to-amber-950/85 border border-amber-300/55 shadow-2xl flex flex-wrap items-center justify-between gap-3 px-5 text-center sm:text-left">
+    <!-- 12 DECEMBER SPECIAL 3D BIRTHDAY BANNER (Hidden until 12 Dec or Admin Release) -->
+    <div id="birthday-dec12-banner" class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-rose-950/90 via-fuchsia-950/85 to-amber-950/85 border border-amber-300/55 shadow-2xl hidden flex-wrap items-center justify-between gap-3 px-5 text-center sm:text-left">
       <div class="flex items-center gap-3 mx-auto sm:mx-0">
         <span class="text-3xl animate-bounce">🎂</span>
         <div>
@@ -404,10 +439,13 @@
           </p>
         </div>
       </div>
-      <div class="mx-auto sm:mx-0">
+      <div class="mx-auto sm:mx-0 flex flex-wrap items-center justify-center gap-2">
         <button type="button" onclick="openVaultExperience(event, 'birthday.html?embedded=1')" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-rose-500/40 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
           <span>✨ Open 3D Birthday Universe</span>
           <span>→</span>
+        </button>
+        <button type="button" onclick="openVaultExperience(event, 'ourstory.html?embedded=1')" class="px-4 py-2.5 rounded-full bg-purple-900/70 border border-pink-400/60 text-pink-100 text-xs font-bold hover:bg-rose-600/80 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer">
+          <span>💑</span> <span>Our Real Story (3 Mar → ∞)</span>
         </button>
       </div>
     </div>
@@ -1548,7 +1586,7 @@
           </div>
 
           <div class="h-64 rounded bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center text-white">
-            <img id="img-card-eyes" src="assests/eyes.jpeg" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80'" alt="Vanshika's Enchanting Eyes" class="w-full h-full object-cover">
+            <img id="img-card-eyes" loading="lazy" decoding="async" src="assests/eyes.jpeg" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80'" alt="Vanshika's Enchanting Eyes" class="w-full h-full object-cover">
             
             <div class="photo-overlay-btn" onclick="triggerCardFilePicker('card-eyes')">
               <span class="text-3xl mb-1">👁️</span>
@@ -1567,7 +1605,7 @@
         <!-- Card 1 -->
         <div class="polaroid-frame w-64 text-center" data-card-id="card-1">
           <div class="h-64 rounded bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center text-white">
-            <img id="img-card-1" src="assests/queen.jpeg" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
+            <img id="img-card-1" loading="lazy" decoding="async" src="assests/queen.jpeg" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
             
             <div class="photo-overlay-btn" onclick="triggerCardFilePicker('card-1')">
               <span class="text-3xl mb-1">📷</span>
@@ -1586,7 +1624,7 @@
         <!-- Card 2 -->
         <div class="polaroid-frame w-64 text-center" data-card-id="card-2">
           <div class="h-64 rounded bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center text-white">
-            <img id="img-card-2" src="assests/magical-smile.jpeg" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
+            <img id="img-card-2" loading="lazy" decoding="async" src="assests/magical-smile.jpeg" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
             
             <div class="photo-overlay-btn" onclick="triggerCardFilePicker('card-2')">
               <span class="text-3xl mb-1">📷</span>
@@ -1605,7 +1643,7 @@
         <!-- Card 3 -->
         <div class="polaroid-frame w-64 text-center" data-card-id="card-3">
           <div class="h-64 rounded bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center text-white">
-            <img id="img-card-3" src="assests/naa-bangaram.jpeg" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
+            <img id="img-card-3" loading="lazy" decoding="async" src="assests/naa-bangaram.jpeg" onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
             
             <div class="photo-overlay-btn" onclick="triggerCardFilePicker('card-3')">
               <span class="text-3xl mb-1">📷</span>
@@ -1624,7 +1662,7 @@
         <!-- Card 4 -->
         <div class="polaroid-frame w-64 text-center" data-card-id="card-4">
           <div class="h-64 rounded bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center text-slate-900">
-            <img id="img-card-4" src="assests/future-wife.jpeg" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
+            <img id="img-card-4" loading="lazy" decoding="async" src="assests/future-wife.jpeg" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
             
             <div class="photo-overlay-btn" onclick="triggerCardFilePicker('card-4')">
               <span class="text-3xl mb-1">📷</span>
@@ -1643,7 +1681,7 @@
         <!-- Card 5 -->
         <div class="polaroid-frame w-64 text-center" data-card-id="card-5">
           <div class="h-64 rounded bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center text-white">
-            <img id="img-card-5" src="assests/my-sweetheart.jpeg" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
+            <img id="img-card-5" loading="lazy" decoding="async" src="assests/my-sweetheart.jpeg" onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
             
             <div class="photo-overlay-btn" onclick="triggerCardFilePicker('card-5')">
               <span class="text-3xl mb-1">📷</span>
@@ -1662,7 +1700,7 @@
         <!-- Card 6 -->
         <div class="polaroid-frame w-64 text-center" data-card-id="card-6">
           <div class="h-64 rounded bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center text-white">
-            <img id="img-card-6" src="assests/forever.jpeg" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
+            <img id="img-card-6" loading="lazy" decoding="async" src="assests/forever.jpeg" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
             
             <div class="photo-overlay-btn" onclick="triggerCardFilePicker('card-6')">
               <span class="text-3xl mb-1">📷</span>
@@ -1681,7 +1719,7 @@
         <!-- Card 7 -->
         <div class="polaroid-frame w-64 text-center" data-card-id="card-7">
           <div class="h-64 rounded bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center text-white">
-            <img id="img-card-7" src="assests/my-precious.jpeg" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
+            <img id="img-card-7" loading="lazy" decoding="async" src="assests/my-precious.jpeg" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80'" alt="Vanshika Photo" class="w-full h-full object-cover">
             
             <div class="photo-overlay-btn" onclick="triggerCardFilePicker('card-7')">
               <span class="text-3xl mb-1">📷</span>
@@ -4453,9 +4491,74 @@ Rakesh 💕`;
   </div>
 
 
-  <!-- FULLSCREEN 3D EXPERIENCE OVERLAY (12 Dec Birthday & Sky Drone Show with instant Mobile/Desktop autoplay) -->
+  <!-- FULLSCREEN 3D EXPERIENCE OVERLAY (Instant Launch + Romantic Love Loader + Mobile/Desktop Autoplay) -->
   <div id="vault-experience-overlay" class="fixed inset-0 z-[220] bg-[#040714] hidden" style="height: 100dvh;">
+    <div id="vault-exp-loader" class="vault-exp-loader">
+      <div class="preloader-heart-wrap" style="margin-bottom:14px;">
+        <div class="preloader-heart">💖</div>
+        <div class="preloader-rings"></div>
+      </div>
+      <h3 id="vault-exp-loader-title" class="preloader-title" style="font-size:19px !important;">Unwrapping Love ✨</h3>
+      <p id="vault-exp-loader-sub" class="preloader-subtitle" style="margin-bottom:16px !important;">Preparing something magical for Vanshika...</p>
+      <div class="preloader-bar-bg">
+        <div class="preloader-bar-fill"></div>
+      </div>
+    </div>
     <iframe id="vault-experience-iframe" class="w-full h-full border-0 block" allow="autoplay; encrypted-media; fullscreen; microphone" title="Private Love Experience"></iframe>
+  </div>
+
+  <!-- 2-WAY PHONE PUSH NOTIFICATIONS SETUP MODAL (Rakesh / Admin Only) -->
+  <div id="phone-alerts-modal" class="fixed inset-0 z-[230] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target===this) closePhoneAlertModal()">
+    <div class="glass-box p-6 max-w-md w-full border border-emerald-400/45 text-left relative shadow-2xl space-y-3.5 max-h-[92dvh] overflow-y-auto">
+      <button type="button" onclick="closePhoneAlertModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">🔔</span>
+        <div>
+          <h3 class="font-cinzel text-lg font-bold text-amber-200">2-Way Private Phone Alerts</h3>
+          <p class="text-[11px] text-rose-200/80">Separate encrypted channels — only for You 🤵 &amp; Vanshika 👸</p>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-slate-900/80 border border-emerald-500/30 text-xs text-slate-200 space-y-1">
+        <p class="font-bold text-emerald-300">Setup Guide (Free ntfy app):</p>
+        <p>1. Install free <strong class="text-white">ntfy</strong> app (Play Store / App Store) on phone.</p>
+        <p>2. Subscribe to your own secret channel below (keep Doze instant delivery ON).</p>
+      </div>
+
+      <!-- Rakesh Channel -->
+      <div class="p-3 rounded-xl bg-slate-900/60 border border-amber-400/30 space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">🤵 Your Phone (Alerts from Vanshika)</label>
+          <button type="button" onclick="generateSecretAlertChannel('rakesh')" class="text-[11px] font-bold text-emerald-300 hover:text-emerald-200 underline cursor-pointer">🎲 Generate Secret</button>
+        </div>
+        <div class="flex gap-2">
+          <input type="text" id="phone-alert-topic-input" placeholder="Your secret rv_... channel" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-rose-500/40 text-xs text-white font-mono focus:outline-none focus:border-emerald-400" />
+          <button type="button" onclick="saveAndTestPhoneAlert('rakesh')" class="px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-bold text-[11px] cursor-pointer">Test 📱</button>
+        </div>
+      </div>
+
+      <!-- Vanshika Channel -->
+      <div class="p-3 rounded-xl bg-slate-900/60 border border-pink-400/30 space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="text-[11px] font-bold text-pink-300 uppercase tracking-wider">👸 Vanshika's Phone (Alerts from You)</label>
+          <button type="button" onclick="generateSecretAlertChannel('vanshika')" class="text-[11px] font-bold text-pink-300 hover:text-pink-200 underline cursor-pointer">🎲 Generate Secret</button>
+        </div>
+        <div class="flex gap-2">
+          <input type="text" id="phone-alert-vanshika-input" placeholder="Vanshika secret vn_... channel" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-pink-500/40 text-xs text-white font-mono focus:outline-none focus:border-pink-400" />
+          <button type="button" onclick="saveAndTestPhoneAlert('vanshika')" class="px-3 py-2 rounded-xl bg-pink-500/20 border border-pink-400/50 text-pink-200 font-bold text-[11px] cursor-pointer">Test 💖</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="saveAndTestPhoneAlert('both')" class="flex-1 py-2.5 px-4 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg cursor-pointer">
+          💾 Save Both Channels
+        </button>
+        <button type="button" onclick="enableBrowserAlerts()" class="py-2.5 px-4 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 font-bold text-xs cursor-pointer">
+          🌐 Browser Alerts
+        </button>
+      </div>
+      <div id="phone-alert-status" class="text-xs text-center min-h-[18px] text-emerald-300 font-semibold"></div>
+    </div>
   </div>
 
   <!-- =====================================================
@@ -4507,6 +4610,17 @@ Rakesh 💕`;
       } catch (e) {}
     }
 
+    var _expLoadTimer = null;
+
+    function hideExperienceLoader() {
+      var loader = document.getElementById('vault-exp-loader');
+      if (loader) loader.classList.add('done');
+      if (_expLoadTimer) {
+        clearTimeout(_expLoadTimer);
+        _expLoadTimer = null;
+      }
+    }
+
     function openVaultExperience(event, targetUrl) {
       if (event) event.preventDefault();
       var url = targetUrl || 'birthday.html?embedded=1';
@@ -4529,10 +4643,37 @@ Rakesh 💕`;
 
       var overlay = document.getElementById('vault-experience-overlay');
       var iframe = document.getElementById('vault-experience-iframe');
+      var loader = document.getElementById('vault-exp-loader');
+      var lTitle = document.getElementById('vault-exp-loader-title');
+      var lSub = document.getElementById('vault-exp-loader-sub');
+
       if (overlay && iframe) {
-        var sep = url.indexOf('?') === -1 ? '?' : '&';
+        // Pause main background canvas animation so 100% GPU power goes to 3D experience
+        window._pauseBgHearts = true;
         document.body.style.overflow = 'hidden';
-        iframe.src = url + sep + 't=' + Date.now();
+
+        if (lTitle && lSub) {
+          if (url.indexOf('ourstory') !== -1) {
+            lTitle.textContent = 'Opening Our Real Story 💖';
+            lSub.textContent = 'Rewinding from 3rd March to Eternity...';
+          } else if (url.indexOf('droneshow') !== -1) {
+            lTitle.textContent = 'Lighting Up The Night Sky ✨';
+            lSub.textContent = 'Arranging thousands of glowing drones for Vanshika...';
+          } else {
+            lTitle.textContent = 'Unwrapping 12.12 Birthday Universe 🎂';
+            lSub.textContent = 'Loading your 3D memories, wishes & beating heart...';
+          }
+        }
+        if (loader) loader.classList.remove('done');
+
+        iframe.onload = function() {
+          setTimeout(hideExperienceLoader, 120);
+        };
+        if (_expLoadTimer) clearTimeout(_expLoadTimer);
+        _expLoadTimer = setTimeout(hideExperienceLoader, 2400);
+
+        // Clean cache-friendly URL so repeated opens launch in milliseconds
+        iframe.src = url;
         overlay.classList.remove('hidden');
       } else {
         window.location.href = url.replace(/[?&]embedded=1/, '');
@@ -4544,8 +4685,160 @@ Rakesh 💕`;
       var overlay = document.getElementById('vault-experience-overlay');
       var iframe = document.getElementById('vault-experience-iframe');
       if (overlay) overlay.classList.add('hidden');
-      if (iframe) iframe.src = 'about:blank';
+      if (iframe) {
+        iframe.onload = null;
+        iframe.src = 'about:blank';
+      }
+      hideExperienceLoader();
+      window._pauseBgHearts = false;
       document.body.style.overflow = '';
+    }
+
+    // Phone Push Notification Setup (Strictly Private — No hardcoded channel in HTML/JS)
+    function getSavedNotifyTopic() {
+      try {
+        return localStorage.getItem('rakesh_ntfy_topic') || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function sendClientPhoneAlertFallback(title, body) {
+      var topic = getSavedNotifyTopic();
+      if (!topic) return;
+      try {
+        fetch('https://ntfy.sh/' + encodeURIComponent(topic), {
+          method: 'POST',
+          headers: { 'Title': String(title || 'Memory Vault').slice(0, 60), 'Priority': 'high', 'Tags': 'heart' },
+          body: String(body || 'New alert').slice(0, 350)
+        }).catch(function() {});
+      } catch (e) {}
+    }
+
+    function generateSecretAlertChannel(role) {
+      var arr = new Uint8Array(10);
+      try {
+        crypto.getRandomValues(arr);
+      } catch (e) {
+        for (var i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
+      }
+      var hex = Array.from(arr, function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+      var isHer = role === 'vanshika';
+      var topic = (isHer ? 'vn_' : 'rv_') + hex;
+      var input = document.getElementById(isHer ? 'phone-alert-vanshika-input' : 'phone-alert-topic-input');
+      if (input) input.value = topic;
+      var status = document.getElementById('phone-alert-status');
+      if (status) {
+        status.textContent = isHer
+          ? '💖 Generated Vanshika secret channel! Subscribe on her phone, then click Save Both.'
+          : '🔒 Generated your secret channel! Subscribe on your phone, then click Save Both.';
+      }
+    }
+
+    async function openPhoneAlertModal() {
+      var modal = document.getElementById('phone-alerts-modal');
+      var rInput = document.getElementById('phone-alert-topic-input');
+      var vInput = document.getElementById('phone-alert-vanshika-input');
+      var status = document.getElementById('phone-alert-status');
+      var pin = (typeof currentChatPin !== 'undefined' && currentChatPin) ? currentChatPin : '';
+      var sender = (typeof currentChatSender !== 'undefined' && currentChatSender) ? currentChatSender : '';
+      if (!pin || !sender.toLowerCase().includes('rakesh')) {
+        alert('🔒 Private Setting: Please log in as Rakesh first to configure phone notifications.');
+        return;
+      }
+      if (rInput) rInput.value = getSavedNotifyTopic();
+      if (vInput) {
+        try { vInput.value = localStorage.getItem('vanshika_ntfy_topic') || ''; } catch (e) {}
+      }
+      if (status) status.textContent = '';
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      try {
+        var r = await fetch('/api/presence/notify-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin: pin, sender: sender })
+        });
+        var d = await r.json();
+        if (d && d.success) {
+          if (d.rakeshTopic && rInput && !rInput.value) rInput.value = d.rakeshTopic;
+          if (d.vanshikaTopic && vInput && !vInput.value) vInput.value = d.vanshikaTopic;
+        }
+      } catch (e) {}
+    }
+
+    function closePhoneAlertModal() {
+      var modal = document.getElementById('phone-alerts-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function enableBrowserAlerts() {
+      var status = document.getElementById('phone-alert-status');
+      if (!('Notification' in window)) {
+        if (status) status.textContent = 'Browser notifications unavailable here — use ntfy phone alerts!';
+        return;
+      }
+      Notification.requestPermission().then(function(p) {
+        if (status) {
+          status.textContent = p === 'granted'
+            ? '✅ Browser alerts activated for messages & sky wishes!'
+            : '⚠️ Permission denied in browser — use ntfy app for reliable mobile alerts.';
+        }
+      });
+    }
+
+    async function saveAndTestPhoneAlert(mode) {
+      var rInput = document.getElementById('phone-alert-topic-input');
+      var vInput = document.getElementById('phone-alert-vanshika-input');
+      var status = document.getElementById('phone-alert-status');
+      var rTopic = ((rInput && rInput.value) ? rInput.value : '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      var vTopic = ((vInput && vInput.value) ? vInput.value : '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+
+      if (!rTopic && !vTopic) {
+        if (status) status.textContent = '⚠️ Please generate or enter at least one secret channel first!';
+        return;
+      }
+      if (rInput) rInput.value = rTopic;
+      if (vInput) vInput.value = vTopic;
+      try {
+        if (rTopic) localStorage.setItem('rakesh_ntfy_topic', rTopic);
+        if (vTopic) localStorage.setItem('vanshika_ntfy_topic', vTopic);
+      } catch (e) {}
+
+      var pin = (typeof currentChatPin !== 'undefined' && currentChatPin) ? currentChatPin : '';
+      var sender = (typeof currentChatSender !== 'undefined' && currentChatSender) ? currentChatSender : 'Rakesh 🤵';
+      if (status) status.textContent = '💖 Saving private channels...';
+
+      try {
+        await fetch('/api/presence/notify-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ rakeshTopic: rTopic, vanshikaTopic: vTopic, pin: pin, sender: sender })
+        });
+        if (mode === 'rakesh' || mode === 'vanshika') {
+          var chosen = mode === 'vanshika' ? vTopic : rTopic;
+          var res = await fetch('/api/presence/notify-test', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ target: mode, topic: chosen, pin: pin, sender: sender })
+          });
+          var d = await res.json();
+          if (status) {
+            status.textContent = d && d.success
+              ? (mode === 'vanshika' ? '✅ Test sent to Vanshika\'s ntfy channel!' : '✅ Test sent to your phone ntfy channel!')
+              : '⚠️ Please enter a valid secret channel and subscribe in ntfy first.';
+          }
+        } else {
+          if (status) status.textContent = '✅ Both private alert channels saved securely!';
+        }
+      } catch (e) {
+        if (status) status.textContent = '⚠️ Server unreachable — make sure npm start is running cleanly.';
+      }
     }
 
     window.addEventListener('message', function(ev) {
@@ -4559,11 +4852,46 @@ Rakesh 💕`;
         }
         syncExperienceMusicState();
       } else if (t === 'EXPERIENCE_READY' || t === 'DRONE_SHOW_READY') {
+        hideExperienceLoader();
         syncExperienceMusicState();
       }
     });
 
     window.addEventListener('vault-music-state', syncExperienceMusicState);
+
+    // Hide 12 Dec Birthday & Our Real Story until Dec 12 (or Admin Preview / Early Release)
+    function applyBirthdayVisibility(show) {
+      var navB = document.getElementById('nav-birthday-link');
+      var navS = document.getElementById('nav-ourstory-link');
+      var ban = document.getElementById('birthday-dec12-banner');
+      if (show) {
+        if (navB) { navB.classList.remove('hidden'); navB.classList.add('flex'); }
+        if (navS) { navS.classList.remove('hidden'); navS.classList.add('flex'); }
+        if (ban) { ban.classList.remove('hidden'); ban.classList.add('flex'); }
+      } else {
+        if (navB) { navB.classList.add('hidden'); navB.classList.remove('flex'); }
+        if (navS) { navS.classList.add('hidden'); navS.classList.remove('flex'); }
+        if (ban) { ban.classList.add('hidden'); ban.classList.remove('flex'); }
+      }
+    }
+
+    async function syncBirthdayFeatureVisibility() {
+      var preview = window.location.search.indexOf('bday_preview=1') !== -1;
+      var now = new Date();
+      var isDec12 = (now.getMonth() === 11 && now.getDate() >= 12) || now.getFullYear() > 2026;
+      if (preview || isDec12) {
+        applyBirthdayVisibility(true);
+        return;
+      }
+      try {
+        var r = await fetch('/api/presence/birthday-status');
+        var d = await r.json();
+        applyBirthdayVisibility(Boolean(d && d.released));
+      } catch (e) {
+        applyBirthdayVisibility(false);
+      }
+    }
+    syncBirthdayFeatureVisibility();
   </script>
   <!-- Preloader Controller: Instant, Responsive Dismiss -->
   <script>

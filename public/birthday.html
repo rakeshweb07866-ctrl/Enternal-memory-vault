@@ -1388,8 +1388,24 @@
       return Boolean(savedPin && savedName && isKnownValidPin(savedPin));
     }
 
-    function unlockExperience(senderName, pin) {
+    async function unlockExperience(senderName, pin) {
       if (isUnlocked) return;
+      const sClean = String(senderName || '').toLowerCase();
+      const isRakeshOrAdmin = sClean.includes('rakesh') || pin === '1212' || pin === 'Vanshika170926' || window.location.search.includes('admin_preview=1');
+      const now = new Date();
+      const isDec12 = (now.getMonth() === 11 && now.getDate() >= 12) || now.getFullYear() > 2026;
+      if (!isRakeshOrAdmin && !isDec12) {
+        let released = false;
+        try {
+          const r = await fetch('/api/presence/birthday-status');
+          const d = await r.json();
+          if (d && d.released) released = true;
+        } catch (e) {}
+        if (!released) {
+          gateErrorMsg.textContent = "🎂 Secret Birthday Universe unlocks on 12th December! Come back on your special day 💖";
+          return;
+        }
+      }
       isUnlocked = true;
       if (senderName && pin) {
         try {

@@ -1,0 +1,4 @@
+node_modules/
+.env
+data/notify_config.json
+_ref_frames/

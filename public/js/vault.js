@@ -739,7 +739,14 @@ async function launchSkyLantern() {
         }
       }
       if (input) input.value = '';
-    } catch (e) {}
+    } catch (e) {
+      if (typeof sendClientPhoneAlertFallback === 'function') {
+        const senderName = currentChatSender || 'Vanshika 👸';
+        if (!senderName.toLowerCase().includes('rakesh')) {
+          sendClientPhoneAlertFallback('New Sky Wish from ' + senderName, wishText);
+        }
+      }
+    }
   }
 }
 
@@ -765,7 +772,34 @@ function animateSkyLanternFloat(wishText, senderName, wishId) {
   setTimeout(() => { lantern.remove(); }, 16000);
 }
 
+function triggerWishNotification(wishText, senderName) {
+  const myClean = (typeof currentChatSender === 'string' ? currentChatSender : '').toLowerCase();
+  const sClean = String(senderName || '').toLowerCase();
+  if (myClean && sClean && (sClean.includes(myClean) || myClean.includes(sClean))) return;
+
+  if (typeof playReceiveSound === 'function') {
+    try { playReceiveSound(); } catch (e) {}
+  }
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try {
+      new Notification('🏮 New Sky Wish from ' + (senderName || 'Vanshika'), {
+        body: wishText,
+        icon: 'assests/eyes.jpeg'
+      });
+    } catch (e) {}
+  }
+}
+
 async function fetchWishesFromBackend() {
+  const wallEl = document.getElementById('wishes-wall-container');
+  if (isInitialWishLoad && wallEl) {
+    wallEl.innerHTML = `
+      <div class="col-span-2 py-6 flex flex-col items-center justify-center gap-2 text-amber-200/90">
+        <span class="text-2xl animate-pulse">💖</span>
+        <span class="text-xs font-medium tracking-wide">Gathering your sky wishes with love...</span>
+      </div>
+    `;
+  }
   try {
     const res = await fetch('/api/wishes');
     const data = await res.json();
@@ -778,6 +812,7 @@ async function fetchWishesFromBackend() {
           if (w.id && !animatedWishSet.has(w.id)) {
             animatedWishSet.add(w.id);
             animateSkyLanternFloat(w.text, w.sender, w.id);
+            triggerWishNotification(w.text, w.sender);
           }
         });
       }
@@ -785,7 +820,11 @@ async function fetchWishesFromBackend() {
       renderSavedWishes(data.data.map(w => ({ text: w.text, date: (w.formattedTime || '') })));
       return;
     }
-  } catch (e) {}
+  } catch (e) {
+    if (isInitialWishLoad && wallEl) {
+      renderSavedWishes([]);
+    }
+  }
 }
 
 function renderSavedWishes(wishes) {
