@@ -257,6 +257,8 @@ function initYouTubePlayer() {
           if (current && current.type === 'youtube' && current.videoId) {
             try {
               if (window._userRequestedYtPlay) {
+                if (typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+                ytPlayer.setVolume(savedVol * 100);
                 ytPlayer.loadVideoById(current.videoId);
                 ytPlayer.playVideo();
                 isPlayingMusic = true;
@@ -483,8 +485,23 @@ function playLoveSong(song) {
 
     if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
       try {
-        ytPlayer.loadVideoById(song.videoId);
-        ytPlayer.playVideo();
+        const savedVol = Number(localStorage.getItem(VOLUME_KEY) || 0.8);
+        if (typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+        if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(savedVol * 100);
+
+        let curVid = '';
+        try {
+          const vd = ytPlayer.getVideoData && ytPlayer.getVideoData();
+          if (vd && vd.video_id) curVid = vd.video_id;
+        } catch (e) {}
+        const curState = typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1;
+
+        if (curVid !== song.videoId) {
+          ytPlayer.loadVideoById(song.videoId);
+        }
+        if (curState !== 1 || curVid !== song.videoId) {
+          ytPlayer.playVideo();
+        }
         isPlayingMusic = true;
         updateMusicUI(true);
       } catch (e) {
@@ -492,12 +509,17 @@ function playLoveSong(song) {
       }
     } else {
       window._userRequestedYtPlay = true;
+      isPlayingMusic = true;
+      updateMusicUI(true);
       let attempts = 0;
       const retryInterval = setInterval(() => {
         attempts++;
         if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
           clearInterval(retryInterval);
           try {
+            const savedVol = Number(localStorage.getItem(VOLUME_KEY) || 0.8);
+            if (typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+            if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(savedVol * 100);
             ytPlayer.loadVideoById(song.videoId);
             ytPlayer.playVideo();
             isPlayingMusic = true;
@@ -638,13 +660,13 @@ function updateMusicUI(playing) {
     navStatus.innerText = playing ? 'Playing Romantic Melody...' : 'Click ▶ to Play Music';
   }
 
-  // 2. Floating Dock
+  // 2. Floating Dock (kept offscreen via opacity-0/fixed instead of display:none so mobile audio isn't suspended)
   const dock = document.getElementById('floating-music-dock');
   const dockBtn = document.getElementById('dock-play-btn');
   const dockTitle = document.getElementById('dock-song-title');
   const dockArtist = document.getElementById('dock-song-artist');
   const dockDisc = document.getElementById('dock-vinyl-disc');
-  if (dock) dock.classList.add('hidden');
+  if (dock) dock.classList.remove('hidden');
   if (dockBtn) dockBtn.innerText = playing ? '⏸️' : '▶️';
   if (dockTitle && song) dockTitle.innerText = song.title;
   if (dockArtist && song) dockArtist.innerText = song.addedBy || 'Featured Love Song';
@@ -659,6 +681,11 @@ function updateMusicUI(playing) {
   if (jukeVinyl) {
     jukeVinyl.style.animation = playing ? 'spin 5s linear infinite' : 'none';
   }
+
+  // Notify embedded experiences (12 Dec Birthday / Sky Drone Show)
+  try {
+    window.dispatchEvent(new CustomEvent('vault-music-state', { detail: { playing, song } }));
+  } catch (e) {}
 }
 
 function updateNowPlayingCard() {

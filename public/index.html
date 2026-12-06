@@ -344,8 +344,13 @@
           <span>💖</span> <span>Still you. Always you Forever. </span>
         </a>
 
+        <!-- 12 December Birthday 3D Experience -->
+        <a id="nav-birthday-link" href="birthday.html" onclick="return openVaultExperience(event, 'birthday.html?embedded=1')" class="btn-glass px-3.5 py-2 rounded-full text-xs font-bold text-amber-200 hover:text-white border-amber-400/60 hover:border-rose-400 bg-gradient-to-r from-rose-600/35 to-amber-500/25 flex items-center gap-1 shadow-md shadow-rose-950/50 cursor-pointer">
+          <span>🎂</span> <span>12 Dec Birthday</span>
+        </a>
+
         <!-- Sky Drone Show (Protected Private Surprise) -->
-        <a id="nav-droneshow-link" href="droneshow.html" target="_blank" class="btn-glass px-3.5 py-2 rounded-full text-xs font-bold text-amber-200 hover:text-white border-amber-400/50 hover:border-amber-300 flex items-center gap-1 shadow-md shadow-amber-950/40 cursor-pointer">
+        <a id="nav-droneshow-link" href="droneshow.html" onclick="return openVaultExperience(event, 'droneshow.html?embedded=1')" class="btn-glass px-3.5 py-2 rounded-full text-xs font-bold text-amber-200 hover:text-white border-amber-400/50 hover:border-amber-300 flex items-center gap-1 shadow-md shadow-amber-950/40 cursor-pointer">
           <span>✨</span> <span>Sky Drone Show</span>
         </a>
 
@@ -378,6 +383,31 @@
         </button>
         <button onclick="openAnniversarySurpriseModal()" class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-rose-500 text-slate-950 text-xs font-black uppercase tracking-wider shadow-lg shadow-amber-500/40 hover:scale-105 transition-all">
           🎁 Anniversary Gifts
+        </button>
+      </div>
+    </div>
+
+    <!-- 12 DECEMBER SPECIAL 3D BIRTHDAY BANNER FOR VANSHIKA -->
+    <div id="birthday-dec12-banner" class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-rose-950/90 via-fuchsia-950/85 to-amber-950/85 border border-amber-300/55 shadow-2xl flex flex-wrap items-center justify-between gap-3 px-5 text-center sm:text-left">
+      <div class="flex items-center gap-3 mx-auto sm:mx-0">
+        <span class="text-3xl animate-bounce">🎂</span>
+        <div>
+          <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+            <span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-300/40">12 December Special</span>
+            <span class="text-[10px] font-bold text-rose-300">3D Interactive Love Experience</span>
+          </div>
+          <h3 class="font-cinzel text-sm md:text-base font-bold text-amber-100 mt-0.5">
+            For My Birthday Queen Vanshika 👑💖
+          </h3>
+          <p class="text-xs text-rose-200/85">
+            3D Spinning Memories, Interactive Wish Cake, Velvet Promise Seals &amp; My 3D Beating Heart waiting only for you ✨
+          </p>
+        </div>
+      </div>
+      <div class="mx-auto sm:mx-0">
+        <button type="button" onclick="openVaultExperience(event, 'birthday.html?embedded=1')" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-rose-500/40 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
+          <span>✨ Open 3D Birthday Universe</span>
+          <span>→</span>
         </button>
       </div>
     </div>
@@ -3273,9 +3303,9 @@
     </div>
   </div>
 
-  <!-- OFFSCREEN YOUTUBE PLAYER MOUNT (Hides floating dock completely, audio continues on top player) -->
-  <div id="floating-music-dock" class="hidden pointer-events-none opacity-0 fixed -bottom-96 -right-96">
-    <div id="yt-dock-player-wrap">
+  <!-- OFFSCREEN YOUTUBE PLAYER MOUNT (Kept rendered offscreen without display:none so Mobile & Desktop audio never blocks) -->
+  <div id="floating-music-dock" class="pointer-events-none opacity-0 fixed -bottom-96 -right-96" style="width:240px;height:140px;">
+    <div id="yt-dock-player-wrap" style="width:240px;height:140px;">
       <div id="youtube-player-mount"></div>
     </div>
     <div id="dock-vinyl-disc"></div>
@@ -4423,6 +4453,11 @@ Rakesh 💕`;
   </div>
 
 
+  <!-- FULLSCREEN 3D EXPERIENCE OVERLAY (12 Dec Birthday & Sky Drone Show with instant Mobile/Desktop autoplay) -->
+  <div id="vault-experience-overlay" class="fixed inset-0 z-[220] bg-[#040714] hidden" style="height: 100dvh;">
+    <iframe id="vault-experience-iframe" class="w-full h-full border-0 block" allow="autoplay; encrypted-media; fullscreen; microphone" title="Private Love Experience"></iframe>
+  </div>
+
   <!-- =====================================================
        MEMORY VAULT — JAVASCRIPT LOAD ORDER
        Architecture: core → features → shared → app
@@ -4456,6 +4491,80 @@ Rakesh 💕`;
 
   <!-- [5] APP BOOTSTRAPPER: Session restore + init — always last -->
   <script src="js/app.js?v=4.0" defer></script>
+  <!-- Unified Experience Overlay Launcher + Two-Way Audio Sync (Birthday + Sky Drone Show) -->
+  <script>
+    function syncExperienceMusicState() {
+      var iframe = document.getElementById('vault-experience-iframe');
+      if (!iframe || !iframe.contentWindow) return;
+      var song = (typeof currentPlayingSong !== 'undefined' && currentPlayingSong)
+        ? currentPlayingSong
+        : (typeof getFeaturedLoveSong === 'function' ? getFeaturedLoveSong() : null);
+      var playing = typeof isPlayingMusic !== 'undefined' ? Boolean(isPlayingMusic) : true;
+      var title = song && song.title ? song.title : 'Love Song';
+      try {
+        iframe.contentWindow.postMessage({ type: 'EXPERIENCE_MUSIC_STATE', playing: playing, title: title }, window.location.origin);
+        iframe.contentWindow.postMessage({ type: 'DRONE_MUSIC_STATE', playing: playing, title: title }, window.location.origin);
+      } catch (e) {}
+    }
+
+    function openVaultExperience(event, targetUrl) {
+      if (event) event.preventDefault();
+      var url = targetUrl || 'birthday.html?embedded=1';
+
+      // Start featured song immediately inside user's tap/click gesture (Mobile & Desktop autoplay)
+      try {
+        if (typeof window.loadYouTubeAPI === 'function') window.loadYouTubeAPI();
+        var song = (typeof currentPlayingSong !== 'undefined' && currentPlayingSong)
+          ? currentPlayingSong
+          : (typeof getFeaturedLoveSong === 'function' ? getFeaturedLoveSong() : null);
+        if (song && typeof playLoveSong === 'function') {
+          var alreadyPlaying = typeof isPlayingMusic !== 'undefined' && isPlayingMusic;
+          if (!alreadyPlaying) {
+            playLoveSong(song);
+          }
+        }
+      } catch (e) {
+        console.warn('Experience music notice:', e);
+      }
+
+      var overlay = document.getElementById('vault-experience-overlay');
+      var iframe = document.getElementById('vault-experience-iframe');
+      if (overlay && iframe) {
+        var sep = url.indexOf('?') === -1 ? '?' : '&';
+        document.body.style.overflow = 'hidden';
+        iframe.src = url + sep + 't=' + Date.now();
+        overlay.classList.remove('hidden');
+      } else {
+        window.location.href = url.replace(/[?&]embedded=1/, '');
+      }
+      return false;
+    }
+
+    function closeVaultExperience() {
+      var overlay = document.getElementById('vault-experience-overlay');
+      var iframe = document.getElementById('vault-experience-iframe');
+      if (overlay) overlay.classList.add('hidden');
+      if (iframe) iframe.src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+
+    window.addEventListener('message', function(ev) {
+      if (ev.origin !== window.location.origin || !ev.data) return;
+      var t = ev.data.type;
+      if (t === 'CLOSE_EXPERIENCE_OVERLAY' || t === 'CLOSE_DRONE_SHOW') {
+        closeVaultExperience();
+      } else if (t === 'TOGGLE_EXPERIENCE_MUSIC' || t === 'TOGGLE_DRONE_MUSIC') {
+        if (typeof toggleRomanticMusic === 'function') {
+          toggleRomanticMusic();
+        }
+        syncExperienceMusicState();
+      } else if (t === 'EXPERIENCE_READY' || t === 'DRONE_SHOW_READY') {
+        syncExperienceMusicState();
+      }
+    });
+
+    window.addEventListener('vault-music-state', syncExperienceMusicState);
+  </script>
   <!-- Preloader Controller: Instant, Responsive Dismiss -->
   <script>
     (function() {

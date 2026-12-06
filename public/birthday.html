@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>12.12 ✦ Happy Birthday My Queen Vanshika</title>
+  <meta name="theme-color" content="#060412" />
+  <meta property="og:title" content="12 December ✦ A 3D Birthday Universe for Vanshika" />
+  <meta property="og:description" content="Created with all my heart by Rakesh for Vanshika's Birthday." />
+  <meta property="og:image" content="assests/latest/vanshika-royal-lehenga.jpeg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-void: #05030e;
+      --bg-nebula: #140826;
+      --rose-gold: #ffbe9d;
+      --rose-pink: #ff6b96;
+      --ruby-deep: #d82b62;
+      --gold-pure: #ffd984;
+      --champagne: #fff2e6;
+      --text-soft: rgba(255, 240, 232, 0.84);
+      --glass: rgba(16, 10, 32, 0.62);
+      --glass-border: rgba(255, 190, 157, 0.24);
+      --font-display: 'Cinzel', serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Sacramento', cursive;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #190a32 0%, #090418 52%, #04020a 100%);
+      color: var(--champagne);
+      font-family: var(--font-sans);
+      user-select: none;
+    }
+
+    /* Fullscreen 3D Cosmic Canvas */
+    #cosmos-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
+
+    /* Ambient floating CSS rose petals / sparkles */
+    .ambient-aurora {
+      position: fixed;
+      inset: -20%;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(255, 107, 150, 0.14), transparent 44%),
+        radial-gradient(circle at 78% 72%, rgba(255, 217, 132, 0.10), transparent 46%),
+        radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.10), transparent 55%);
+      animation: auroraDrift 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+    }
+
+    /* Main Stage App Container */
+    .universe-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Top Minimal Luxury Bar */
+    .top-hud {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: max(12px, env(safe-area-inset-top)) 16px 8px;
+      pointer-events: none;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(16, 10, 34, 0.65);
+      border: 1px solid rgba(255, 190, 157, 0.25);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--champagne);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-pill:hover {
+      border-color: rgba(255, 217, 132, 0.6);
+      background: rgba(34, 18, 60, 0.78);
+    }
+
+    .glass-pill:active {
+      transform: scale(0.95);
+    }
+
+    .glass-pill.music-active {
+      border-color: rgba(255, 107, 150, 0.65);
+      background: linear-gradient(135deg, rgba(255, 107, 150, 0.22), rgba(255, 217, 132, 0.16));
+      box-shadow: 0 0 22px rgba(255, 107, 150, 0.28);
+    }
+
+    .date-badge {
+      font-family: var(--font-display);
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      color: var(--gold-pure);
+      border-color: rgba(255, 217, 132, 0.38);
+    }
+
+    /* Chapter Views Stack */
+    .scenes-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      perspective: 1400px;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 24px, -90px) scale(0.95);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+
+    .scene::-webkit-scrollbar { display: none; }
+
+    .scene.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Typography & Luxury Cards */
+    .eyebrow-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 107, 150, 0.18), rgba(255, 217, 132, 0.12));
+      border: 1px solid rgba(255, 190, 157, 0.35);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-pure);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 5.2vw, 48px);
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff5eb 0%, #ffd984 48%, #ff85ac 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(255, 107, 150, 0.25));
+    }
+
+    .hero-script {
+      font-family: var(--font-script);
+      font-size: clamp(32px, 6.2vw, 56px);
+      color: #ff9cb8;
+      text-shadow: 0 0 28px rgba(255, 107, 150, 0.45);
+      line-height: 1.05;
+      margin-top: 2px;
+      text-align: center;
+    }
+
+    .sub-caption {
+      max-width: 560px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 2.8vw, 20px);
+      font-style: italic;
+      color: var(--text-soft);
+      line-height: 1.5;
+      margin: 8px auto 16px;
+    }
+
+    .cta-3d-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 224, 178, 0.55);
+      background: linear-gradient(135deg, #ff5e8e 0%, #f43f5e 45%, #f59e0b 100%);
+      color: #fffaf5;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 12px 35px rgba(244, 63, 94, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .cta-3d-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 16px 42px rgba(244, 63, 94, 0.62);
+    }
+
+    .cta-3d-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ================================================================
+       ACT 1: 3D CRYSTAL BIRTHDAY ORB & HEART PORTAL
+       ================================================================ */
+    .portal-3d-wrap {
+      position: relative;
+      width: clamp(190px, 42vw, 255px);
+      height: clamp(190px, 42vw, 255px);
+      margin: 4px auto 14px;
+      perspective: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbital-ring {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 217, 132, 0.45);
+      box-shadow: 0 0 28px rgba(255, 190, 157, 0.18), inset 0 0 20px rgba(255, 107, 150, 0.12);
+      transform-style: preserve-3d;
+      animation: orbitSpinA 11s linear infinite;
+    }
+
+    .orbital-ring.ring-2 {
+      inset: -6px;
+      border-color: rgba(255, 107, 150, 0.5);
+      border-style: dashed;
+      animation: orbitSpinB 15s linear infinite;
+    }
+
+    .orbital-ring.ring-3 {
+      inset: 22px;
+      border-color: rgba(255, 240, 224, 0.32);
+      animation: orbitSpinC 9s linear infinite;
+    }
+
+    @keyframes orbitSpinA {
+      0% { transform: rotateX(68deg) rotateY(15deg) rotateZ(0deg); }
+      100% { transform: rotateX(68deg) rotateY(15deg) rotateZ(360deg); }
+    }
+
+    @keyframes orbitSpinB {
+      0% { transform: rotateX(55deg) rotateY(-42deg) rotateZ(0deg); }
+      100% { transform: rotateX(55deg) rotateY(-42deg) rotateZ(-360deg); }
+    }
+
+    @keyframes orbitSpinC {
+      0% { transform: rotateX(-64deg) rotateY(28deg) rotateZ(0deg); }
+      100% { transform: rotateX(-64deg) rotateY(28deg) rotateZ(360deg); }
+    }
+
+    .crystal-core {
+      position: relative;
+      width: 62%;
+      height: 62%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 232, 240, 0.9), rgba(255, 92, 141, 0.65) 45%, rgba(88, 28, 135, 0.85) 100%);
+      box-shadow:
+        0 0 45px rgba(255, 107, 150, 0.55),
+        0 0 90px rgba(255, 217, 132, 0.25),
+        inset 0 0 28px rgba(255, 255, 255, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      animation: crystalPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes crystalPulse {
+      0%, 100% { transform: scale(1) translateZ(12px); }
+      50% { transform: scale(1.06) translateZ(26px); }
+    }
+
+    .crystal-date {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 4.5vw, 30px);
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+      letter-spacing: 0.08em;
+    }
+
+    .crystal-sub {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #ffe8c8;
+      margin-top: 2px;
+    }
+
+    /* ================================================================
+       ACT 2: 3D REVOLVING MEMORY CAROUSEL (CYLINDRICAL PRESERVE-3D)
+       ================================================================ */
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(255px, 41dvh, 330px);
+      perspective: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+      cursor: grab;
+      margin: 2px 0 18px;
+    }
+
+    .carousel-stage:active { cursor: grabbing; }
+
+    .carousel-ring {
+      position: relative;
+      width: clamp(142px, 33vw, 184px);
+      height: clamp(188px, 31dvh, 232px);
+      transform-style: preserve-3d;
+      transition: transform 0.08s linear;
+    }
+
+    .memory-card-3d {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      padding: 7px 7px 34px;
+      background: linear-gradient(160deg, rgba(40, 20, 62, 0.92), rgba(14, 8, 28, 0.96));
+      border: 1px solid rgba(255, 217, 132, 0.42);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 107, 150, 0.18);
+      backface-visibility: visible;
+      cursor: pointer;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .memory-card-3d:hover {
+      border-color: var(--gold-pure);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 32px rgba(255, 217, 132, 0.35);
+    }
+
+    .memory-card-3d img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .memory-card-label {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 7px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 12.5px;
+      color: var(--gold-pure);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .memory-hint {
+      font-size: 11.5px;
+      color: rgba(255, 224, 210, 0.7);
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    /* Memory Dedication Glass Modal */
+    .memory-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 3, 14, 0.84);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .memory-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .memory-modal-card {
+      width: min(400px, 100%);
+      background: linear-gradient(160deg, rgba(32, 16, 56, 0.96), rgba(14, 7, 26, 0.98));
+      border: 1px solid rgba(255, 217, 132, 0.45);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.78);
+      text-align: center;
+      transform: scale(0.92);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .memory-modal-backdrop.open .memory-modal-card {
+      transform: scale(1);
+    }
+
+    .memory-modal-card img {
+      width: 100%;
+      max-height: 48dvh;
+      object-fit: contain;
+      background: rgba(6, 3, 16, 0.92);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 190, 157, 0.25);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .all-photos-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(5, 3, 14, 0.94);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .all-photos-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .all-photos-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 8px 4px 24px;
+    }
+
+    .all-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      grid-auto-rows: auto;
+      align-content: start;
+      gap: 14px;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .grid-photo-tile {
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 217, 132, 0.35);
+      background: linear-gradient(160deg, rgba(34, 16, 56, 0.94), rgba(14, 7, 28, 0.98));
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .grid-photo-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-pure);
+    }
+
+    .grid-photo-thumb {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      background: #0a0518;
+    }
+
+    .grid-photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .grid-photo-caption {
+      padding: 8px 9px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13px;
+      line-height: 1.25;
+      color: var(--gold-pure);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 560px) {
+      .all-photos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .grid-photo-thumb {
+        height: 170px;
+      }
+      .grid-photo-caption {
+        font-size: 12px;
+        padding: 7px 6px;
+      }
+    }
+
+    .memory-modal-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: var(--gold-pure);
+      margin-top: 12px;
+    }
+
+    .memory-modal-quote {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.55;
+      color: #fff2ea;
+      margin: 8px 4px 14px;
+    }
+
+    /* ================================================================
+       ACT 3: INTERACTIVE 3D LUXURY BIRTHDAY CAKE & WISH CANDLES
+       ================================================================ */
+    .cake-stage-3d {
+      position: relative;
+      width: 260px;
+      height: 235px;
+      margin: 4px auto 10px;
+      perspective: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cake-assembly {
+      position: relative;
+      width: 220px;
+      height: 205px;
+      transform-style: preserve-3d;
+      transform: rotateX(12deg) rotateY(-8deg);
+      animation: cakeFloat 4.5s ease-in-out infinite;
+    }
+
+    @keyframes cakeFloat {
+      0%, 100% { transform: rotateX(12deg) rotateY(-8deg) translateY(0px); }
+      50% { transform: rotateX(16deg) rotateY(8deg) translateY(-7px); }
+    }
+
+    .cake-plate {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%) rotateX(68deg);
+      width: 225px;
+      height: 225px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 224, 178, 0.45), rgba(255, 190, 157, 0.14) 65%, transparent 72%);
+      border: 2px solid rgba(255, 217, 132, 0.4);
+      box-shadow: 0 0 40px rgba(255, 107, 150, 0.25);
+    }
+
+    .cake-tier {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 24px / 14px;
+      box-shadow: inset 0 6px 14px rgba(255, 255, 255, 0.35), 0 12px 24px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 217, 132, 0.45);
+    }
+
+    .cake-tier.bottom {
+      bottom: 30px;
+      width: 196px;
+      height: 64px;
+      background: linear-gradient(90deg, #5e1839 0%, #c8336c 38%, #ff7fa8 55%, #b2285d 82%, #4a102b 100%);
+    }
+
+    .cake-tier.middle {
+      bottom: 84px;
+      width: 148px;
+      height: 54px;
+      background: linear-gradient(90deg, #741e47 0%, #e0427b 42%, #ff9abb 58%, #cc346b 82%, #591435 100%);
+    }
+
+    .cake-tier.top {
+      bottom: 130px;
+      width: 102px;
+      height: 44px;
+      background: linear-gradient(90deg, #982b5a 0%, #ff6b9d 45%, #ffd0df 60%, #e64980 84%, #701941 100%);
+    }
+
+    .cake-icing-trim {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 15px;
+      border-radius: 24px / 14px;
+      background: linear-gradient(135deg, #fff6ec, #ffd984);
+      box-shadow: 0 3px 10px rgba(255, 217, 132, 0.5);
+    }
+
+    .cake-name-band {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      color: #fff6d6;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .candles-row {
+      position: absolute;
+      bottom: 170px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 16px;
+      z-index: 10;
+    }
+
+    .candle-3d {
+      position: relative;
+      width: 10px;
+      height: 32px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #fff1d6, #ffd17a 60%, #e2a23b);
+      box-shadow: 0 0 12px rgba(255, 217, 132, 0.55);
+      cursor: pointer;
+    }
+
+    .candle-wick {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 7px;
+      background: #2b1810;
+    }
+
+    .candle-flame {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 22px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #ffffff 0%, #ffe66d 38%, #ff7b00 78%, transparent 100%);
+      box-shadow: 0 0 18px #ffae34, 0 0 36px rgba(255, 136, 0, 0.75);
+      animation: flickerFlame 0.35s ease-in-out infinite alternate;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .candle-flame.blown {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2) translateY(-10px);
+    }
+
+    @keyframes flickerFlame {
+      0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.08, 0.94) rotate(3deg); }
+    }
+
+    .wish-reveal-box {
+      max-width: 440px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: rgba(255, 217, 132, 0.12);
+      border: 1px solid rgba(255, 217, 132, 0.45);
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-style: italic;
+      color: #fff3da;
+      display: none;
+      margin-bottom: 10px;
+      animation: fadeUpIn 0.6s ease forwards;
+    }
+
+    .wish-reveal-box.shown { display: block; }
+
+    @keyframes fadeUpIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cake-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    /* ================================================================
+       ACT 4: 3D LUXURY "OPEN WHEN..." WAX-SEALED PROMISE ENVELOPES
+       ================================================================ */
+    .envelopes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(145px, 210px));
+      gap: 14px;
+      justify-content: center;
+      width: 100%;
+      max-width: 460px;
+      margin: 4px auto 12px;
+      perspective: 1000px;
+    }
+
+    .env-card-3d {
+      position: relative;
+      height: 148px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(62, 20, 56, 0.92), rgba(24, 10, 38, 0.96));
+      border: 1px solid rgba(255, 190, 157, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .env-card-3d:hover {
+      transform: translateY(-5px) rotateX(6deg);
+      border-color: var(--gold-pure);
+    }
+
+    .env-card-3d.opened {
+      border-color: #ff85ac;
+      box-shadow: 0 14px 36px rgba(255, 107, 150, 0.28);
+    }
+
+    .wax-seal {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff7a9e, #b91c4e 70%, #7a0d31 100%);
+      border: 1.5px solid rgba(255, 217, 132, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 6px 18px rgba(185, 28, 78, 0.6);
+      margin-bottom: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .env-card-3d:hover .wax-seal {
+      transform: scale(1.12) rotate(8deg);
+    }
+
+    .env-title {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-pure);
+      letter-spacing: 0.04em;
+    }
+
+    .env-sub {
+      font-size: 11px;
+      color: rgba(255, 232, 224, 0.68);
+      margin-top: 4px;
+    }
+
+    /* ================================================================
+       ACT 5: 3D PARTICLE HEART + TRUE LOVER LETTER + HOLD FOREVER SEAL
+       ================================================================ */
+    .heart-3d-box {
+      position: relative;
+      width: clamp(190px, 46vw, 240px);
+      height: clamp(170px, 32dvh, 215px);
+      margin: 0 auto 4px;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .heart-3d-box:active { cursor: grabbing; }
+
+    #heart3d-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .final-letter-card {
+      width: min(520px, 100%);
+      max-height: clamp(160px, 28dvh, 230px);
+      overflow-y: auto;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(16, 9, 32, 0.72);
+      border: 1px solid rgba(255, 190, 157, 0.3);
+      backdrop-filter: blur(12px);
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.58;
+      color: #fff2ea;
+      text-align: center;
+      margin: 4px auto 10px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 190, 157, 0.45) transparent;
+    }
+
+    .hold-heart-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .hold-heart-btn {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 190, 157, 0.45);
+      background: radial-gradient(circle, rgba(255, 107, 150, 0.4), rgba(88, 28, 135, 0.65));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(255, 107, 150, 0.4);
+      touch-action: none;
+      transition: transform 0.2s ease;
+    }
+
+    .hold-heart-btn.holding {
+      transform: scale(1.12);
+      box-shadow: 0 0 46px rgba(255, 107, 150, 0.85);
+    }
+
+    .hold-ring-svg {
+      position: absolute;
+      inset: -6px;
+      width: calc(100% + 12px);
+      height: calc(100% + 12px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .hold-ring-circle {
+      fill: none;
+      stroke: var(--gold-pure);
+      stroke-width: 3.5;
+      stroke-dasharray: 226;
+      stroke-dashoffset: 226;
+      stroke-linecap: round;
+    }
+
+    .hold-label {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--gold-pure);
+      text-align: center;
+    }
+
+    /* Bottom Chapter Navigation Dock */
+    .chapter-dock {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px max(12px, env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(5, 3, 14, 0.92), transparent);
+      flex-wrap: wrap;
+    }
+
+    .chap-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 190, 157, 0.22);
+      background: rgba(16, 10, 32, 0.72);
+      color: rgba(255, 236, 224, 0.72);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chap-btn.active {
+      background: linear-gradient(135deg, rgba(255, 107, 150, 0.35), rgba(255, 217, 132, 0.25));
+      border-color: var(--gold-pure);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(255, 107, 150, 0.3);
+    }
+
+    /* Security Gate (Private Vault Access) */
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 30%, #1c0b38 0%, #060312 100%);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .auth-gate.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .auth-card {
+      width: min(360px, 100%);
+      padding: 26px 22px;
+      border-radius: 24px;
+      background: rgba(18, 10, 36, 0.92);
+      border: 1px solid rgba(255, 217, 132, 0.36);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      text-align: center;
+    }
+
+    .auth-roles {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .role-btn {
+      flex: 1;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 190, 157, 0.25);
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffe8dc;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .role-btn.active {
+      background: linear-gradient(135deg, rgba(255, 107, 150, 0.35), rgba(255, 217, 132, 0.22));
+      border-color: var(--gold-pure);
+      color: #fff;
+    }
+
+    .auth-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 190, 157, 0.3);
+      background: rgba(8, 5, 18, 0.85);
+      color: #fff;
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 0.25em;
+      outline: none;
+    }
+
+    .auth-error {
+      min-height: 18px;
+      margin: 8px 0 10px;
+      font-size: 12px;
+      color: #ff8aa8;
+    }
+
+    /* Certificate Modal for 3s Heart Hold */
+    .promise-cert-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 2, 12, 0.88);
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .promise-cert-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cert-card {
+      width: min(410px, 100%);
+      padding: 26px 22px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(46, 18, 62, 0.96), rgba(14, 7, 28, 0.98));
+      border: 2px solid rgba(255, 217, 132, 0.65);
+      box-shadow: 0 0 60px rgba(255, 107, 150, 0.45);
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .envelopes-grid {
+        gap: 10px;
+        grid-template-columns: repeat(2, minmax(132px, 1fr));
+      }
+      .env-card-3d { height: 134px; }
+      .chap-btn { padding: 6px 10px; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="cosmos-canvas"></canvas>
+  <div class="ambient-aurora"></div>
+
+  <!-- Security Gate -->
+  <div id="vault-security-gate" class="auth-gate">
+    <div class="auth-card">
+      <div style="font-size:36px;margin-bottom:6px;">🎂💖</div>
+      <h2 style="font-family:var(--font-display);font-size:19px;color:var(--gold-pure);">12.12 Royal Birthday Vault</h2>
+      <p style="font-size:12.5px;color:rgba(255,236,226,0.75);margin:6px 0 0;">Enter our secret passcode to unwrap Vanshika's 3D Birthday Universe.</p>
+
+      <div class="auth-roles">
+        <button type="button" id="gate-role-vanshika" class="role-btn active">👸 Vanshika</button>
+        <button type="button" id="gate-role-rakesh" class="role-btn">🤵 Rakesh</button>
+      </div>
+
+      <input type="password" id="gate-pin-input" class="auth-input" placeholder="••••" autocomplete="off" />
+      <div id="gate-error-msg" class="auth-error"></div>
+
+      <button type="button" id="gate-submit-btn" class="cta-3d-btn" style="width:100%;">Unlock Birthday Surprise ✨</button>
+      <a href="/" style="display:inline-block;margin-top:12px;font-size:12px;color:rgba(255,200,180,0.75);text-decoration:none;">← Back to Our World</a>
+    </div>
+  </div>
+
+  <!-- Main 3D Universe Stage -->
+  <main class="universe-shell">
+    <header class="top-hud">
+      <div class="hud-group">
+        <a href="/" id="btn-back-home" class="glass-pill" title="Back to Our World">
+          <span>←</span><span class="hidden sm:inline">Back</span>
+        </a>
+        <span class="glass-pill date-badge">12 DECEMBER ✦ VANSHIKA</span>
+      </div>
+
+      <div class="hud-group">
+        <button type="button" id="btn-music" class="glass-pill music-active" title="Toggle Birthday Song">
+          <span id="music-icon">♫</span>
+          <span id="music-label">Love Song</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="scenes-viewport" id="scenes-viewport">
+      <!-- ACT 1: 3D CRYSTAL PORTAL -->
+      <section class="scene active" data-scene="0">
+        <div class="eyebrow-tag">👑 Happy Birthday My Everything • 12 Dec</div>
+        <h1 class="hero-title">Happy Birthday</h1>
+        <div class="hero-script">My Queen Vanshika</div>
+
+        <div class="portal-3d-wrap" id="portal-tilt-box">
+          <div class="orbital-ring"></div>
+          <div class="orbital-ring ring-2"></div>
+          <div class="orbital-ring ring-3"></div>
+          <div class="crystal-core">
+            <span style="font-size:24px;margin-bottom:2px;">💖</span>
+            <div class="crystal-date">12.12</div>
+            <div class="crystal-sub">My Forever</div>
+          </div>
+        </div>
+
+        <p class="sub-caption">
+          "On 12th December, God didn't just send a princess into this world — He created my whole universe, my smile, and my forever home."
+        </p>
+
+        <button type="button" class="cta-3d-btn" id="btn-start-journey">
+          <span>Unwrap Your 3D Birthday Universe</span>
+          <span>✨ →</span>
+        </button>
+      </section>
+
+      <!-- ACT 2: 3D REVOLVING MEMORY CAROUSEL -->
+      <section class="scene" data-scene="1">
+        <div class="eyebrow-tag">📸 Our 3D Constellation of Memories</div>
+        <h2 class="hero-title" style="font-size:clamp(22px,4.2vw,34px);">Every Version of You I Adore</h2>
+
+        <div class="carousel-stage" id="carousel-stage">
+          <div class="carousel-ring" id="carousel-ring"></div>
+        </div>
+
+        <p class="memory-hint">✨ Swipe to spin in 3D • Tap any photo to read my heart (<span id="mem-batch-info">Set 1</span>) ✨</p>
+
+        <div class="carousel-controls">
+          <button type="button" class="glass-pill" onclick="changeMemoryBatch(-1)">◀ Prev Memories</button>
+          <button type="button" class="glass-pill" onclick="changeMemoryBatch(1)">Next Memories ▶</button>
+          <button type="button" class="glass-pill" style="border-color:rgba(255,217,132,0.55);color:var(--gold-pure);" onclick="openAllPhotosModal()">✨ View All <span id="mem-total-count">67</span> Photos</button>
+        </div>
+
+        <button type="button" class="cta-3d-btn" onclick="goToScene(2)">
+          <span>Light Your Birthday Candles</span>
+          <span>🎂 →</span>
+        </button>
+      </section>
+
+      <!-- ACT 3: 3D INTERACTIVE WISH CAKE -->
+      <section class="scene" data-scene="2">
+        <div class="eyebrow-tag">🎂 Close Your Eyes & Make A Wish</div>
+        <h2 class="hero-title" style="font-size:clamp(22px,4.2vw,34px);">Make A Birthday Wish, My Love</h2>
+
+        <div class="cake-stage-3d" id="cake-stage-3d">
+          <div class="cake-assembly" id="cake-assembly">
+            <div class="cake-plate"></div>
+            <div class="candles-row" id="candles-row">
+              <div class="candle-3d" onclick="blowAllCandles()"><div class="candle-wick"></div><div class="candle-flame"></div></div>
+              <div class="candle-3d" onclick="blowAllCandles()"><div class="candle-wick"></div><div class="candle-flame"></div></div>
+              <div class="candle-3d" onclick="blowAllCandles()"><div class="candle-wick"></div><div class="candle-flame"></div></div>
+              <div class="candle-3d" onclick="blowAllCandles()"><div class="candle-wick"></div><div class="candle-flame"></div></div>
+            </div>
+            <div class="cake-tier top"><div class="cake-icing-trim"></div></div>
+            <div class="cake-tier middle"><div class="cake-icing-trim"></div></div>
+            <div class="cake-tier bottom">
+              <div class="cake-icing-trim"></div>
+              <div class="cake-name-band">VANSHIKA</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wish-reveal-box" id="wish-reveal-box">
+          "Happy Birthday, My Princess Vanshika! 💖 Every silent wish you whispered right now — I promise to spend my entire life turning it into reality for you."
+        </div>
+
+        <div class="cake-actions" id="cake-actions">
+          <button type="button" class="cta-3d-btn" id="btn-blow-candles" onclick="blowAllCandles()">
+            <span>Blow Candles & Make A Wish 🕯️✨</span>
+          </button>
+          <button type="button" class="glass-pill" id="btn-mic-blow" onclick="enableMicBlow()" title="Optional: Blow into your phone microphone">
+            <span>🎙️ Blow via Mic</span>
+          </button>
+        </div>
+
+        <button type="button" class="glass-pill" style="margin-top:4px;border-color:rgba(255,217,132,0.5);" onclick="goToScene(3)">
+          <span>Open Your Secret Promise Letters 💌 →</span>
+        </button>
+      </section>
+
+      <!-- ACT 4: 3D WAX-SEALED PROMISE ENVELOPES -->
+      <section class="scene" data-scene="3">
+        <div class="eyebrow-tag">💌 Sealed With All My Love</div>
+        <h2 class="hero-title" style="font-size:clamp(22px,4.2vw,34px);">Four Birthday Vows For You</h2>
+        <p class="sub-caption" style="margin:4px auto 10px;font-size:16px;">Tap any velvet envelope to break its wax seal & read my heart.</p>
+
+        <div class="envelopes-grid" id="envelopes-grid"></div>
+
+        <button type="button" class="cta-3d-btn" onclick="goToScene(4)">
+          <span>Step Inside My Heart</span>
+          <span>❤️ →</span>
+        </button>
+      </section>
+
+      <!-- ACT 5: 360° 3D PARTICLE HEART + TRUE LOVER LETTER + HOLD SEAL -->
+      <section class="scene" data-scene="4">
+        <div class="eyebrow-tag">❤️ Drag to Spin My 3D Heart</div>
+        <div class="heart-3d-box" id="heart-3d-box">
+          <canvas id="heart3d-canvas"></canvas>
+        </div>
+
+        <div class="final-letter-card">
+          "My Dearest Vanshika, happy birthday to the girl who gave my life meaning the moment she smiled at me. I don't love you for a season, a mood, or an easy day — I love you with every breath inside my chest. Your happiness is my life's prayer, your tears belong on my shoulders, and your hand is the only hand I ever want to hold until my very last breath. Happy 12th December, my forever bride. Forever yours — Rakesh."
+        </div>
+
+        <div class="hold-heart-wrap">
+          <button type="button" class="hold-heart-btn" id="hold-heart-btn" aria-label="Hold heart for 3 seconds">
+            <svg class="hold-ring-svg" viewBox="0 0 80 80">
+              <circle class="hold-ring-circle" id="hold-ring-circle" cx="40" cy="40" r="36"></circle>
+            </svg>
+            <span>💖</span>
+          </button>
+          <span class="hold-label" id="hold-label">Press & Hold My Heart for 3 Seconds to Lock Our Forever Seal</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Chapter Navigation -->
+    <nav class="chapter-dock" id="chapter-dock">
+      <button type="button" class="chap-btn active" onclick="goToScene(0)">1. Portal</button>
+      <button type="button" class="chap-btn" onclick="goToScene(1)">2. 3D Memories</button>
+      <button type="button" class="chap-btn" onclick="goToScene(2)">3. 3D Cake</button>
+      <button type="button" class="chap-btn" onclick="goToScene(3)">4. Vows</button>
+      <button type="button" class="chap-btn" onclick="goToScene(4)">5. 3D Heart</button>
+    </nav>
+  </main>
+
+  <!-- All Photos Constellation Grid Modal -->
+  <div class="all-photos-modal" id="all-photos-modal">
+    <div style="display:flex;align-items:center;justify-content:space-between;max-width:1040px;width:100%;margin:0 auto 10px;flex-shrink:0;">
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:17px;color:var(--gold-pure);">Every Cherished Moment With You 💖</h3>
+        <p style="font-size:11.5px;color:rgba(255,232,224,0.72);">Tap any photo to read what my heart feels seeing you</p>
+      </div>
+      <button type="button" class="glass-pill" onclick="closeAllPhotosModal()">✕ Close</button>
+    </div>
+    <div class="all-photos-scroll">
+      <div class="all-photos-grid" id="all-photos-grid"></div>
+    </div>
+  </div>
+
+  <!-- Memory Dedication Modal -->
+  <div class="memory-modal-backdrop" id="memory-modal" onclick="if(event.target===this) closeMemoryModal()">
+    <div class="memory-modal-card">
+      <img id="modal-photo-img" src="" alt="Vanshika Memory" />
+      <h3 class="memory-modal-title" id="modal-photo-title"></h3>
+      <p class="memory-modal-quote" id="modal-photo-quote"></p>
+      <button type="button" class="cta-3d-btn" style="padding:10px 22px;font-size:13px;" onclick="closeMemoryModal()">Keep Close to Heart 💖</button>
+    </div>
+  </div>
+
+  <!-- Forever Birthday Certificate Modal -->
+  <div class="promise-cert-modal" id="promise-cert-modal" onclick="if(event.target===this) closeCertModal()">
+    <div class="cert-card">
+      <div style="font-size:44px;margin-bottom:6px;">💍👑✨</div>
+      <div style="font-family:var(--font-script);font-size:38px;color:#ff9cb8;">Forever & Always</div>
+      <h3 style="font-family:var(--font-display);font-size:16px;color:var(--gold-pure);letter-spacing:0.1em;margin-top:4px;">BIRTHDAY ETERNAL PROMISE SEAL</h3>
+      <p style="font-family:var(--font-serif);font-size:17px;line-height:1.58;color:#fff4ea;margin:14px 0 18px;">
+        "On this sacred day of 12th December, I renew my soul's vow to you, Vanshika: through every smile, every storm, and every lifetime ahead — my heart beats only for you."
+      </p>
+      <div style="font-family:var(--font-display);font-size:12px;color:var(--rose-gold);letter-spacing:0.16em;margin-bottom:18px;">
+        SIGNED WITH ALL MY LOVE — RAKESH ❤️
+      </div>
+      <button type="button" class="cta-3d-btn" style="padding:10px 24px;" onclick="closeCertModal()">Happy Birthday, My Queen ✨</button>
+    </div>
+  </div>
+
+  <!-- Standalone Audio & YouTube Mount -->
+  <audio id="bg-audio" loop preload="auto" playsinline webkit-playsinline></audio>
+  <div style="position:fixed;width:240px;height:140px;left:-9999px;bottom:-9999px;opacity:0.01;pointer-events:none;overflow:hidden;">
+    <div id="yt-bday-player"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       EMBEDDED MODE DETECTION & SECURITY GATE
+       ========================================================================= */
+    const IS_EMBEDDED = (() => {
+      try {
+        return new URLSearchParams(window.location.search).get("embedded") === "1" && window.parent && window.parent !== window;
+      } catch (e) {
+        return false;
+      }
+    })();
+
+    const btnBackHome = document.getElementById("btn-back-home");
+    if (btnBackHome && IS_EMBEDDED) {
+      btnBackHome.addEventListener("click", (e) => {
+        e.preventDefault();
+        try {
+          window.parent.postMessage({ type: "CLOSE_EXPERIENCE_OVERLAY" }, window.location.origin);
+        } catch (err) {
+          window.top.location.href = "/";
+        }
+      });
+    }
+
+    const SESSION_PIN_KEY = "vault_session_pin";
+    const SESSION_NAME_KEY = "vault_session_name";
+    let gateSelectedSender = "Vanshika 👸";
+    let isUnlocked = false;
+    let bootStarted = false;
+
+    const gateOverlay = document.getElementById("vault-security-gate");
+    const gateRoleVanshika = document.getElementById("gate-role-vanshika");
+    const gateRoleRakesh = document.getElementById("gate-role-rakesh");
+    const gatePinInput = document.getElementById("gate-pin-input");
+    const gateErrorMsg = document.getElementById("gate-error-msg");
+    const gateSubmitBtn = document.getElementById("gate-submit-btn");
+
+    function getCachedPins() {
+      const base = { vanshika: "1709", rakesh: "1212", admin: "Vanshika170926" };
+      try {
+        const saved = localStorage.getItem("cached_security_pins");
+        if (saved) return { ...base, ...JSON.parse(saved) };
+      } catch (e) {}
+      return base;
+    }
+
+    function isKnownValidPin(rawPin) {
+      const pin = String(rawPin || "").trim();
+      if (!pin) return false;
+      const pins = getCachedPins();
+      return pin === "1709" || pin === "1212" || pin === "Vanshika170926" || pin === pins.vanshika || pin === pins.rakesh || pin === pins.admin;
+    }
+
+    function resolveSenderFromPin(rawPin) {
+      const pin = String(rawPin || "").trim();
+      const pins = getCachedPins();
+      if (pin === "1709" || pin === pins.vanshika) return "Vanshika 👸";
+      if (pin === "1212" || pin === "Vanshika170926" || pin === pins.rakesh || pin === pins.admin) return "Rakesh 🤵";
+      return gateSelectedSender;
+    }
+
+    function hasActiveVaultSession() {
+      const savedPin = localStorage.getItem(SESSION_PIN_KEY) || sessionStorage.getItem("chat_user_pin");
+      const savedName = localStorage.getItem(SESSION_NAME_KEY) || sessionStorage.getItem("chat_user_name");
+      return Boolean(savedPin && savedName && isKnownValidPin(savedPin));
+    }
+
+    function unlockExperience(senderName, pin) {
+      if (isUnlocked) return;
+      isUnlocked = true;
+      if (senderName && pin) {
+        try {
+          localStorage.setItem(SESSION_PIN_KEY, pin);
+          localStorage.setItem(SESSION_NAME_KEY, senderName);
+          localStorage.setItem("chat_user_name", senderName);
+          sessionStorage.setItem("chat_user_name", senderName);
+          sessionStorage.setItem("chat_user_pin", pin);
+        } catch (e) {}
+      }
+      if (gateOverlay) gateOverlay.classList.add("unlocked");
+      bootUniverse();
+    }
+
+    gateRoleVanshika.addEventListener("click", () => {
+      gateSelectedSender = "Vanshika 👸";
+      gateRoleVanshika.classList.add("active");
+      gateRoleRakesh.classList.remove("active");
+    });
+
+    gateRoleRakesh.addEventListener("click", () => {
+      gateSelectedSender = "Rakesh 🤵";
+      gateRoleRakesh.classList.add("active");
+      gateRoleVanshika.classList.remove("active");
+    });
+
+    async function handleGateSubmit() {
+      const pin = gatePinInput.value.trim();
+      if (!pin) {
+        gateErrorMsg.textContent = "Please enter our secret passcode.";
+        gatePinInput.focus();
+        return;
+      }
+      if (isKnownValidPin(pin)) {
+        const sender = resolveSenderFromPin(pin);
+        gateErrorMsg.textContent = "";
+        unlockExperience(sender, pin);
+        fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sender, pin, failed: false })
+        }).catch(() => {});
+        return;
+      }
+      gateSubmitBtn.disabled = true;
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sender: gateSelectedSender, pin, failed: false })
+        });
+        const data = await res.json();
+        if (res.ok && data && data.success) {
+          gateErrorMsg.textContent = "";
+          unlockExperience(data.sender || gateSelectedSender, pin);
+          return;
+        }
+      } catch (e) {}
+      gateSubmitBtn.disabled = false;
+      gateErrorMsg.textContent = "Wrong passcode. Only You & Me allowed ❤️";
+    }
+
+    gateSubmitBtn.addEventListener("click", handleGateSubmit);
+    gatePinInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleGateSubmit();
+    });
+
+    /* =========================================================================
+       FEATURED SONG / AUDIO ENGINE (SEAMLESS EMBEDDED + STANDALONE)
+       ========================================================================= */
+    const FEATURED_SONG_KEY = "love_vault_featured_song";
+    const PLAYLIST_STORAGE_KEY = "love_vault_playlist";
+    const FIREBASE_FEATURED_URL = "https://memory-vault-e88b0-default-rtdb.firebaseio.com/vault_featured_song.json";
+
+    const btnMusic = document.getElementById("btn-music");
+    const musicIcon = document.getElementById("music-icon");
+    const musicLabel = document.getElementById("music-label");
+    const bgAudio = document.getElementById("bg-audio");
+
+    let musicOn = true;
+    let activeSong = null;
+    let ytBdayPlayer = null;
+    let ytReady = false;
+    let needsGestureToUnmute = false;
+
+    function resolveFeaturedSong() {
+      try {
+        const saved = localStorage.getItem(FEATURED_SONG_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && (parsed.videoId || parsed.url)) return parsed;
+        }
+      } catch (e) {}
+      try {
+        const pl = localStorage.getItem(PLAYLIST_STORAGE_KEY);
+        if (pl) {
+          const list = JSON.parse(pl);
+          if (Array.isArray(list) && list.length > 0 && (list[0].videoId || list[0].url)) return list[0];
+        }
+      } catch (e) {}
+      return { title: "Romantic Love Melody", type: "audio_url", url: "music/keshariyaa.mp3" };
+    }
+
+    function updateMusicPill() {
+      const title = (activeSong && activeSong.title) ? activeSong.title : "Love Song";
+      const short = title.length > 20 ? title.slice(0, 18) + "…" : title;
+      if (musicOn) {
+        btnMusic.classList.add("music-active");
+        musicIcon.textContent = "♫";
+        musicLabel.textContent = short;
+      } else {
+        btnMusic.classList.remove("music-active");
+        musicIcon.textContent = "♪";
+        musicLabel.textContent = "Music Off";
+      }
+    }
+
+    function preloadYouTubeAPI() {
+      if (IS_EMBEDDED || window._ytBdayRequested) return;
+      window._ytBdayRequested = true;
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    }
+
+    if (!IS_EMBEDDED) preloadYouTubeAPI();
+
+    function mountAndPlayYT(videoId) {
+      if (IS_EMBEDDED || !videoId) return;
+      if (ytBdayPlayer && ytReady) {
+        try {
+          const d = ytBdayPlayer.getVideoData && ytBdayPlayer.getVideoData();
+          if (!d || d.video_id !== videoId) ytBdayPlayer.loadVideoById(videoId);
+          ytBdayPlayer.unMute();
+          ytBdayPlayer.setVolume(70);
+          ytBdayPlayer.playVideo();
+        } catch (e) {}
+        return;
+      }
+      if (!window.YT || !window.YT.Player) {
+        preloadYouTubeAPI();
+        return;
+      }
+      try {
+        ytBdayPlayer = new YT.Player("yt-bday-player", {
+          height: "140",
+          width: "240",
+          videoId: videoId,
+          playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: videoId, playsinline: 1, origin: window.location.origin },
+          events: {
+            onReady: () => {
+              ytReady = true;
+              try {
+                ytBdayPlayer.unMute();
+                ytBdayPlayer.setVolume(70);
+                if (musicOn) ytBdayPlayer.playVideo();
+              } catch (e) {}
+              setTimeout(() => {
+                if (ytBdayPlayer && ytBdayPlayer.getPlayerState && ytBdayPlayer.getPlayerState() !== 1) {
+                  needsGestureToUnmute = true;
+                }
+              }, 900);
+            },
+            onStateChange: (ev) => {
+              if (ev.data === YT.PlayerState.PLAYING) needsGestureToUnmute = false;
+              else if (ev.data === YT.PlayerState.ENDED && musicOn) {
+                try { ytBdayPlayer.playVideo(); } catch (e) {}
+              }
+            },
+            onError: () => { if (musicOn) playNativeSong(); }
+          }
+        });
+      } catch (e) {}
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      if (!IS_EMBEDDED && musicOn && activeSong && activeSong.type === "youtube" && activeSong.videoId) {
+        mountAndPlayYT(activeSong.videoId);
+      }
+    };
+
+    function playNativeSong() {
+      if (IS_EMBEDDED || !musicOn) return;
+      const url = (activeSong && activeSong.type !== "youtube" && activeSong.url) ? activeSong.url : "music/keshariyaa.mp3";
+      if (!bgAudio.getAttribute("src") || !bgAudio.getAttribute("src").endsWith(url)) {
+        bgAudio.src = url;
+      }
+      bgAudio.volume = 0.5;
+      bgAudio.muted = false;
+      bgAudio.play().then(() => {
+        needsGestureToUnmute = false;
+      }).catch(() => {
+        needsGestureToUnmute = true;
+      });
+    }
+
+    function startBirthdayMusic() {
+      activeSong = resolveFeaturedSong();
+      musicOn = true;
+      updateMusicPill();
+
+      if (IS_EMBEDDED) {
+        try {
+          window.parent.postMessage({ type: "EXPERIENCE_READY" }, window.location.origin);
+        } catch (e) {}
+        return;
+      }
+
+      if (activeSong && activeSong.type === "youtube" && activeSong.videoId) {
+        preloadYouTubeAPI();
+        mountAndPlayYT(activeSong.videoId);
+      } else {
+        playNativeSong();
+      }
+
+      fetch(FIREBASE_FEATURED_URL)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((remote) => {
+          if (!remote || (!remote.videoId && !remote.url)) return;
+          try { localStorage.setItem(FEATURED_SONG_KEY, JSON.stringify(remote)); } catch (e) {}
+          const diff = !activeSong || activeSong.id !== remote.id || activeSong.videoId !== remote.videoId;
+          if (diff) {
+            activeSong = remote;
+            updateMusicPill();
+            if (musicOn) {
+              if (remote.type === "youtube" && remote.videoId) {
+                try { bgAudio.pause(); } catch (e) {}
+                mountAndPlayYT(remote.videoId);
+              } else {
+                if (ytBdayPlayer && ytBdayPlayer.pauseVideo) try { ytBdayPlayer.pauseVideo(); } catch (e) {}
+                playNativeSong();
+              }
+            }
+          }
+        })
+        .catch(() => {});
+    }
+
+    function unlockAudioGesture() {
+      if (IS_EMBEDDED || !isUnlocked || !musicOn || !needsGestureToUnmute) return;
+      if (activeSong && activeSong.type === "youtube" && activeSong.videoId && ytBdayPlayer && ytReady) {
+        try {
+          ytBdayPlayer.unMute();
+          ytBdayPlayer.setVolume(70);
+          ytBdayPlayer.playVideo();
+          needsGestureToUnmute = false;
+        } catch (e) {}
+      } else {
+        playNativeSong();
+      }
+    }
+
+    ["pointerdown", "touchstart", "click"].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (e.target && e.target.closest && e.target.closest("#btn-music")) return;
+        unlockAudioGesture();
+      }, { passive: true });
+    });
+
+    btnMusic.addEventListener("click", () => {
+      if (!isUnlocked) return;
+      if (IS_EMBEDDED) {
+        try { window.parent.postMessage({ type: "TOGGLE_EXPERIENCE_MUSIC" }, window.location.origin); } catch (e) {}
+        return;
+      }
+      if (musicOn) {
+        musicOn = false;
+        updateMusicPill();
+        if (ytBdayPlayer && ytBdayPlayer.pauseVideo) try { ytBdayPlayer.pauseVideo(); } catch (e) {}
+        try { bgAudio.pause(); } catch (e) {}
+      } else {
+        musicOn = true;
+        updateMusicPill();
+        if (activeSong && activeSong.type === "youtube" && activeSong.videoId) mountAndPlayYT(activeSong.videoId);
+        else playNativeSong();
+      }
+    });
+
+    window.addEventListener("message", (ev) => {
+      if (ev.origin !== window.location.origin || !ev.data) return;
+      if (ev.data.type === "EXPERIENCE_MUSIC_STATE") {
+        musicOn = Boolean(ev.data.playing);
+        if (ev.data.title) activeSong = Object.assign({}, activeSong || {}, { title: ev.data.title });
+        updateMusicPill();
+      }
+    });
+
+    /* =========================================================================
+       3D COSMOS BACKGROUND ENGINE (Stars, Rose-Gold 3D Rings, Fireworks)
+       Zero ctx.fillText emoji calls — pure crisp radial glow sprites & geometry.
+       ========================================================================= */
+    const cosmosCanvas = document.getElementById("cosmos-canvas");
+    const cctx = cosmosCanvas.getContext("2d", { alpha: false });
+    let cw = window.innerWidth;
+    let ch = window.innerHeight;
+    let cdpr = 1;
+
+    const stars3D = [];
+    const fireworks = [];
+    const glowDots = [];
+    let pointerTiltX = 0;
+    let pointerTiltY = 0;
+
+    function buildParticleSprites() {
+      glowDots.length = 0;
+      const palette = ["#fff2e2", "#ffd984", "#ff7aa8", "#ffbe9d", "#c084fc"];
+      palette.forEach((hex) => {
+        const sc = document.createElement("canvas");
+        sc.width = 24;
+        sc.height = 24;
+        const g = sc.getContext("2d");
+        const grad = g.createRadialGradient(12, 12, 0, 12, 12, 12);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.35, hex);
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 24, 24);
+        glowDots.push(sc);
+      });
+    }
+
+    function initCosmos() {
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      cdpr = Math.min(window.devicePixelRatio || 1, 2);
+      cosmosCanvas.width = Math.floor(cw * cdpr);
+      cosmosCanvas.height = Math.floor(ch * cdpr);
+      cctx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+
+      stars3D.length = 0;
+      const count = cw < 520 ? 150 : 240;
+      for (let i = 0; i < count; i++) {
+        stars3D.push({
+          x: (Math.random() - 0.5) * cw * 1.9,
+          y: (Math.random() - 0.5) * ch * 1.9,
+          z: 0.1 + Math.random() * 1.6,
+          speed: 0.08 + Math.random() * 0.2,
+          colorIdx: i % glowDots.length,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function launch3DFirework(cx, cy) {
+      const originX = typeof cx === "number" ? cx : cw * (0.18 + Math.random() * 0.64);
+      const originY = typeof cy === "number" ? cy : ch * (0.16 + Math.random() * 0.45);
+      const colorIdx = 1 + Math.floor(Math.random() * (glowDots.length - 1));
+      const sparks = [];
+      const n = 28;
+      for (let i = 0; i < n; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const speed = 70 + Math.random() * 120;
+        sparks.push({
+          vx: Math.sin(phi) * Math.cos(theta) * speed,
+          vy: Math.sin(phi) * Math.sin(theta) * speed,
+          vz: Math.cos(phi) * speed
+        });
+      }
+      fireworks.push({ x: originX, y: originY, age: 0, life: 1.5, colorIdx, sparks });
+    }
+
+    let lastCosmosTime = 0;
+    function renderCosmos(ts) {
+      const dt = lastCosmosTime ? Math.min(0.05, (ts - lastCosmosTime) / 1000) : 0.016;
+      lastCosmosTime = ts;
+      const t = ts / 1000;
+
+      // Backdrop gradient
+      const bg = cctx.createLinearGradient(0, 0, 0, ch);
+      bg.addColorStop(0, "#050311");
+      bg.addColorStop(0.55, "#110724");
+      bg.addColorStop(1, "#06020d");
+      cctx.globalCompositeOperation = "source-over";
+      cctx.globalAlpha = 1;
+      cctx.fillStyle = bg;
+      cctx.fillRect(0, 0, cw, ch);
+
+      // 3D Parallax Starfield rushing softly
+      const cx = cw * 0.5 + pointerTiltX * 26;
+      const cy = ch * 0.5 + pointerTiltY * 22;
+      cctx.globalCompositeOperation = "lighter";
+
+      for (let i = 0; i < stars3D.length; i++) {
+        const st = stars3D[i];
+        st.z -= st.speed * dt;
+        if (st.z <= 0.08) {
+          st.z = 1.65;
+          st.x = (Math.random() - 0.5) * cw * 1.9;
+          st.y = (Math.random() - 0.5) * ch * 1.9;
+        }
+        const sx = cx + st.x / st.z;
+        const sy = cy + st.y / st.z;
+        if (sx < -20 || sx > cw + 20 || sy < -20 || sy > ch + 20) continue;
+
+        const size = Math.max(1.2, (1.7 - st.z) * 3.8);
+        const tw = 0.55 + 0.45 * Math.sin(t * 2.2 + st.phase);
+        cctx.globalAlpha = Math.min(0.85, (1.7 - st.z) * 0.55 * tw);
+        cctx.drawImage(glowDots[st.colorIdx], sx - size, sy - size, size * 2, size * 2);
+      }
+
+      // 3D Fireworks bursts
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const fw = fireworks[i];
+        fw.age += dt;
+        const p = fw.age / fw.life;
+        if (p >= 1) {
+          fireworks.splice(i, 1);
+          continue;
+        }
+        const alpha = (1 - p) * 0.92;
+        for (let j = 0; j < fw.sparks.length; j++) {
+          const sp = fw.sparks[j];
+          const drag = 1 - p * 0.38;
+          const zScale = 320 / (320 + sp.vz * fw.age * drag);
+          const x = fw.x + sp.vx * fw.age * drag * zScale;
+          const y = fw.y + (sp.vy * fw.age * drag + 42 * fw.age * fw.age) * zScale;
+          const rad = Math.max(1.4, 3.6 * zScale * (1 - p * 0.45));
+          cctx.globalAlpha = alpha;
+          cctx.drawImage(glowDots[fw.colorIdx], x - rad, y - rad, rad * 2, rad * 2);
+        }
+      }
+
+      cctx.globalAlpha = 1;
+      cctx.globalCompositeOperation = "source-over";
+      requestAnimationFrame(renderCosmos);
+    }
+
+    window.addEventListener("pointermove", (e) => {
+      pointerTiltX = (e.clientX / Math.max(1, cw) - 0.5) * 2;
+      pointerTiltY = (e.clientY / Math.max(1, ch) - 0.5) * 2;
+    }, { passive: true });
+
+    /* =========================================================================
+       CHAPTER NAVIGATION
+       ========================================================================= */
+    let currentScene = 0;
+    const scenes = Array.from(document.querySelectorAll(".scene"));
+    const chapBtns = Array.from(document.querySelectorAll(".chap-btn"));
+
+    function goToScene(idx) {
+      currentScene = Math.max(0, Math.min(scenes.length - 1, idx));
+      scenes.forEach((sc, i) => sc.classList.toggle("active", i === currentScene));
+      chapBtns.forEach((b, i) => b.classList.toggle("active", i === currentScene));
+      if (currentScene === 4) resizeHeart3D();
+    }
+
+    document.getElementById("btn-start-journey").addEventListener("click", () => {
+      unlockAudioGesture();
+      launch3DFirework(cw * 0.5, ch * 0.35);
+      goToScene(1);
+    });
+
+    /* =========================================================================
+       ACT 2: 3D REVOLVING MEMORY CAROUSEL (67 UNIQUE PHOTOS, EACH CRAFTED BY HAND)
+       ========================================================================= */
+    const MEMORIES = [
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/together_forever.jpeg"),
+        label: "Our Carnival Glow ❤️",
+        title: "You & Me Under Fairground Lights 💑",
+        quote: "Bright festival lights shine behind us, yet the only glow my eyes care to see is you leaning close and smiling right beside me."
+      },
+      {
+        src: "assests/latest/vanshika-green-eyes.jpeg",
+        label: "Enchanted Green Eyes",
+        title: "Lost Inside Your Hazel-Green Eyes 💚",
+        quote: "One glance from your mesmerizing green eyes stops time in its tracks — every dream I hold begins right there."
+      },
+      {
+        src: "assests/latest/vanshika-royal-lehenga.jpeg",
+        label: "Royal Emerald Queen",
+        title: "My Royal Maharaani 👑",
+        quote: "Emerald and ivory never looked brighter than the way you carry them — born with royal grace and the kindest heart alive."
+      },
+      {
+        src: "assests/latest/couple-night.jpeg",
+        label: "Us Under The Stars",
+        title: "Where My Forever Lives 🌙",
+        quote: "Standing beside you beneath the night sky feels like every quiet prayer I ever whispered finally came home."
+      },
+      {
+        src: "assests/latest/couple-night-2.jpeg",
+        label: "Always By My Side",
+        title: "Hand In Hand Forever ✨",
+        quote: "As long as you stand beside me like this, no storm on Earth can ever shake our love."
+      },
+      {
+        src: "assests/latest/vanshika-blue-dress.jpeg",
+        label: "Princess In Blue",
+        title: "Dreamlike Beauty In Blue 💙",
+        quote: "Flowing royal blue around you like a fairy tale — effortless poise, soft radiance, and pure magic."
+      },
+      {
+        src: "assests/latest/vanshika-red-elegance.jpeg",
+        label: "Crimson Rose Beauty",
+        title: "Crimson Elegance & Curls 🌹",
+        quote: "Wrapped in deep red with dark flowing waves — you look like romantic poetry brought to life."
+      },
+      {
+        src: "assests/latest/vanshika-soft-portrait.jpeg",
+        label: "Angel Resting Gently",
+        title: "Peaceful Like Morning Light 🌸",
+        quote: "Even in soft, quiet moments resting peacefully, your face takes my breath away every time."
+      },
+      {
+        src: "assests/eyes.jpeg",
+        label: "Eyes Of My Universe",
+        title: "The Gaze That Owns My Soul 👀✨",
+        quote: "So close I can see a whole galaxy inside your eyes — one look and the entire noisy world fades to silence."
+      },
+      {
+        src: "assests/forever.jpeg",
+        label: "Flower & Silver Jhumkas",
+        title: "White Blossom Behind Your Ear 🌼",
+        quote: "That fresh white flower tucked beside your silver jhumkas makes my heart fall harder for you every single second."
+      },
+      {
+        src: "assests/future-wife.jpeg",
+        label: "My Future Bride",
+        title: "Forever My Bride In Pink 💍",
+        quote: "Pink glow, tiny bindi, and the gentlest gaze — every time I look at this picture, I see my whole future smiling at me."
+      },
+      {
+        src: "assests/magical-smile.jpeg",
+        label: "Red Polka Magic",
+        title: "Waist-Belted Crimson Beauty ❤️",
+        quote: "From your long cascading curls to that sweet, graceful pose in red — you make simple moments look iconic."
+      },
+      {
+        src: "assests/my-precious.jpeg",
+        label: "Sunflower Crown Angel",
+        title: "Timeless Sunflower Charm 🌻",
+        quote: "Even in monochrome light, your face blooms brighter than golden sunflowers — utterly unforgettable."
+      },
+      {
+        src: "assests/my-sweetheart.jpeg",
+        label: "Sunshine In The Park",
+        title: "Golden Trees & Your Glow 🌿",
+        quote: "Standing beneath sunlit leaves, nature itself seems to pause just to admire your beauty."
+      },
+      {
+        src: "assests/naa-bangaram.jpeg",
+        label: "Blossoms & Red Saree",
+        title: "Bougainvillea Queen In Red 🌺",
+        quote: "Draped in a red saree beneath pouring pink blossoms — even the flowers bow softly before your grace."
+      },
+      {
+        src: "assests/queen.jpeg",
+        label: "Magenta Saree Elegance",
+        title: "Walking Like Royalty 💖",
+        quote: "Bright magenta silk on a sunlit path — turning an ordinary afternoon into a royal celebration."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.02 PM.jpeg"),
+        label: "Beneath Festive Lights",
+        title: "Star Of The Whole Festival 🎪",
+        quote: "Overhead ribbons of carnival light frame you in your green and cream lehenga — the brightest wonder in the entire crowd."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.03 PM (2).jpeg"),
+        label: "Lemon Glow Selfie",
+        title: "Sweetest Soft Radiance 💛",
+        quote: "Glowing skin, gentle green eyes, and an innocence that keeps me enchanted all day long."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.04 PM (1).jpeg"),
+        label: "Soft Blue Serenade",
+        title: "Dreamy Cheek-Rest Pose 💙",
+        quote: "Looking so serene resting your head gently — my heart feels calm the second I see your face."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.05 PM (1).jpeg"),
+        label: "Red Floral Charm",
+        title: "Warm Crimson Softness 🌹",
+        quote: "Delicate white prints on red and those deep dark waves — effortless perfection in every pixel."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.05 PM (2).jpeg"),
+        label: "Soulful Crimson Look",
+        title: "Lips Curved In Grace ❤️",
+        quote: "That subtle half-smile holds more warmth than a thousand love letters could ever describe."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.05 PM.jpeg"),
+        label: "Night Walk Together",
+        title: "Safe Inside Your Presence 🌙",
+        quote: "Every quiet evening spent right beside you feels richer than any palace on Earth."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.06 PM (1).jpeg"),
+        label: "Classic Monochrome Chic",
+        title: "Natural Effortless Beauty ✨",
+        quote: "Not a trace of pretense — just your glowing face, soft gaze, and endless natural beauty."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.06 PM (2).jpeg"),
+        label: "Denim Mirror Selfie",
+        title: "Cute Casual Stroll Look 📸",
+        quote: "Even casually dressed in a denim shirt holding your phone, you make every mirror look blessed."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.07 PM (1).jpeg"),
+        label: "Sky-Blue Sweetness",
+        title: "Soft Sky & Sweetest Smile 💎",
+        quote: "Sky-blue fabric catching your rosy smile — gentler than clouds and infinitely brighter."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.07 PM (2).jpeg"),
+        label: "Gold Choker & Jhumkas",
+        title: "Black & Gold Royal Glow ✨",
+        quote: "Those intricate earrings and golden choker sparkle brightly, yet your eyes steal all the light."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.07 PM.jpeg"),
+        label: "Deep Crimson Mehndi",
+        title: "Henna & Painted Fingertips 🌺",
+        quote: "Look how dark that mehndi stained — because you are loved more deeply than words can hold. Soon it will carry my name."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.08 PM (1).jpeg"),
+        label: "Emerald Kurti Glow",
+        title: "Teal Embroidery & Grace 💚",
+        quote: "Floral emerald sleeves, silver necklace, and a soft blush — pure heart-melting perfection."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.08 PM (2).jpeg"),
+        label: "Pastel Breeze Portrait",
+        title: "Spring Blooms & Sweetness 🌸",
+        quote: "Soft teal florals framing your gentle expression like a page torn from my sweetest daydream."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.08 PM.jpeg"),
+        label: "Midnight Silk Queen",
+        title: "Golden Brocade & Dark Curls 🖤",
+        quote: "Resting in black and antique gold, glowing with timeless feminine elegance."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.09 PM.jpeg"),
+        label: "Navy Poise & Calm",
+        title: "Serene Midnight Charm 💫",
+        quote: "Calm dark navy, hair swept softly back, and eyes filled with quiet warmth."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.10 PM (1).jpeg"),
+        label: "Shy Mehndi Peekaboo",
+        title: "Pink Blossom & Shy Smile 🌷",
+        quote: "Hiding behind your henna-stained fingers with a pink flower tucked behind your ear — you completely undo me."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.10 PM.jpeg"),
+        label: "Golden Hour Princess",
+        title: "Sunlight Woven In Your Hair ☀️",
+        quote: "Warm sunlight dancing on bangles and wavy locks — my favorite outdoor memory of you."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.11 PM (1).jpeg"),
+        label: "Adorable Whiskers Look",
+        title: "My Cutest Goofball Queen 🐱💖",
+        quote: "Playful little whiskers and big sparkling eyes — you stay adorable in every mood and every filter."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.11 PM (2).jpeg"),
+        label: "Outdoor Lehenga Grace",
+        title: "Green Velvet & Ivory Skirts 👑",
+        quote: "Standing gracefully outdoors in your traditional lehenga — looking ready to steal every heart in sight."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.11 PM.jpeg"),
+        label: "Emerald Ruffle Doll",
+        title: "Sweetest Festive Pose ✨",
+        quote: "Delicate emerald ruffles, dainty bracelet, and a sweet poised stance like a living porcelain doll."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.12 PM (1).jpeg"),
+        label: "Neon Fairground Ride",
+        title: "Purple & Pink Glow Together 🎡",
+        quote: "Spinning high in vibrant carnival colors while your soft smile steals every bit of my attention."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.12 PM.jpeg"),
+        label: "Mela Cabin Sparkles",
+        title: "Close Inside The Giant Wheel 💖",
+        quote: "Crisp winter air outside, bright pink bulbs behind us, and all my warmth resting right beside your shoulder."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.13 PM (1).jpeg"),
+        label: "Rainbow Blur Night",
+        title: "Magical Colors Around Us 🌈",
+        quote: "When neon lights blur into rainbows behind our selfie, only your gentle expression stays crystal clear."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.13 PM.jpeg"),
+        label: "Dreamy Haze Together",
+        title: "Golden Rays Over Us ✨",
+        quote: "A soft dreamy haze wrapped around the two of us — like the universe framing our favorite night."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.14 PM (1).jpeg"),
+        label: "Violet Sky Sparks",
+        title: "Violet Mist & Sweet Smiles 💜",
+        quote: "Surrounded by violet carnival glow, holding onto a night I never ever want to end."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.14 PM.jpeg"),
+        label: "Indigo Cabin Magic",
+        title: "Peeking Under Night Lights 🌃",
+        quote: "High above the fairground lights with you leaning in — my happiest place in the sky."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.15 PM (1).jpeg"),
+        label: "Warm Carnival Moment",
+        title: "Glowing Warmth Beside You ❤️",
+        quote: "Even amidst crowded festival music, it felt like the whole sky belonged only to you and me."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.15 PM.jpeg"),
+        label: "Starlight Smiles",
+        title: "Two Hearts Smiling Free 💑",
+        quote: "Captured mid-laugh under the open night sky — pure happiness without a single filter needed."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.16 PM (1).jpeg"),
+        label: "Temple Gold Radiance",
+        title: "Coral Silk & Bridal Gold 👑",
+        quote: "Wearing that maang tikka and layered gold necklace in glowing pink silk — literally looking like a goddess."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.16 PM (2).jpeg"),
+        label: "Sacred Jewellery Beauty",
+        title: "Kanjeevaram Princess Look ✨",
+        quote: "Your side glance adorned with traditional temple gold takes my heart straight to our wedding day."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.16 PM.jpeg"),
+        label: "Golden Carnival Lights",
+        title: "Laughter In Orange Lights 🎡💖",
+        quote: "Both of us grinning inside that glowing orange cabin — memories etched forever into my heart."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.17 PM (1).jpeg"),
+        label: "Maang Tikka Serenity",
+        title: "Regal Blush & Golden Silk ❤️",
+        quote: "Soft blush on your cheeks with your golden maang tikka shining gently — effortlessly breathtaking."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.17 PM.jpeg"),
+        label: "Full Festive Saree",
+        title: "Kanjeevaram Red & Gold Splendor 💃",
+        quote: "Standing tall in rich red and gold silk — nobody wears tradition with more beauty than you."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.18 PM (1).jpeg"),
+        label: "Floral Breeze Charm",
+        title: "Soft Florals & Warm Eyes 🌸",
+        quote: "Light floral cotton, tumbling waves, and a look so sweet it brightens my entire week."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 1.00.18 PM.jpeg"),
+        label: "Gentle Candid Moment",
+        title: "Finger Tucked Behind Your Ear 💕",
+        quote: "Tucking your hair playfully behind your ear — such an adorable little habit I secretly adore."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.58.29 PM.jpeg"),
+        label: "Cozy Specs Cute Look",
+        title: "Glasses Perched Like A Queen 🤓💖",
+        quote: "Even lounging casually with glasses pushed up in your hair, you manage to look outrageously cute."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.58.30 PM.jpeg"),
+        label: "Pink Flower Gaze",
+        title: "Hazel Depths & Rose Blossom 🌹",
+        quote: "That little crimson flower beside your emerald eye is pure art — a masterpiece framed by grace."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.58.56 PM.jpeg"),
+        label: "Garden Breeze Portrait",
+        title: "Radiant Sunlight Around You ☀️",
+        quote: "Bright morning breeze catching your hair while your bangles glisten in the sun."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.58.59 PM.jpeg"),
+        label: "Roseglow Ethnic Queen",
+        title: "Soft Pink Radiance & Bindi 💖",
+        quote: "Glowing in pink traditional wear with dark eyes that feel like home."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.59.05 PM.jpeg"),
+        label: "Emerald Eyes Magic",
+        title: "Close-Up Of Pure Beauty 👀",
+        quote: "Every tiny detail — eyelashes, golden brow, soft pink petals — feels crafted straight from heaven."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.59.06 PM.jpeg"),
+        label: "Radha & Krishna Art",
+        title: "Our Eternal Radha-Krishna Devotion 🎨💖",
+        quote: "Like Radha and Krishna standing beneath the sacred tree — eternal devotion, pure souls, and love written beyond time."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.59.42 PM (1).jpeg"),
+        label: "Curls & Crimson Charm",
+        title: "Poised Like Classic Cinema ❤️",
+        quote: "Hand raised gently to your ear, dark waves resting over crimson — pure vintage perfection."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.59.43 PM (1).jpeg"),
+        label: "Floral Canopy Dream",
+        title: "Queen Beneath Falling Petals 🌺",
+        quote: "Pink petals carpeting the ground beneath your red saree — nature celebrating your elegance."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.59.43 PM (2).jpeg"),
+        label: "Royal Blue & Gold Dupatta",
+        title: "Peacock Blue & Sunlit Dupatta 🦚💙",
+        quote: "Draped in sparkling royal blue and sunlit gold dupatta — looking nothing short of heavenly grace."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.59.43 PM.jpeg"),
+        label: "Blossom & Jhumka Glow",
+        title: "White Flower Serenity 🌼",
+        quote: "Delicate pearl choker, silver jhumkas, and soft pink blush — endlessly adorable."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.59.44 PM (1).jpeg"),
+        label: "Rose-Petal Fairy Dress",
+        title: "Blush Roses & Puffed Sleeves 🌷",
+        quote: "Standing softly in a white rose-printed gown — delicate as a fairytale princess."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.59.44 PM.jpeg"),
+        label: "Sweet Evening Softness",
+        title: "Gentle Look In Pink Print ✨",
+        quote: "Quiet softness and warm affection shining straight out of your eyes."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.59.45 PM (1).jpeg"),
+        label: "Golden Sunshine Angel",
+        title: "Vintage Sunflower Grace 🌻",
+        quote: "Soft classic tones and playful golden sunflowers — my timeless sweetheart forever."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.59.45 PM.jpeg"),
+        label: "Outdoor Nature Radiance",
+        title: "Natural Beauty In Green Park 🌿",
+        quote: "Bright sky above, lush green behind, and you smiling effortlessly — my favorite sight."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.59.46 PM (2).jpeg"),
+        label: "Forever Beneath Trees",
+        title: "Moonlit Promise Together 🌙❤️",
+        quote: "Standing close under those peaceful trees — the night my heart felt closest to heaven."
+      },
+      {
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/WhatsApp Image 2026-12-06 at 12.59.47 PM.jpeg"),
+        label: "Us — Now & Always",
+        title: "Two Souls In One Frame 💍✨",
+        quote: "No matter how many birthdays pass, may every year keep us standing just this close, forever in love."
+      }
+    ];
+
+    const carouselRing = document.getElementById("carousel-ring");
+    const carouselStage = document.getElementById("carousel-stage");
+    const BATCH_SIZE = 10;
+    let currentBatchIndex = 0;
+    let carouselAngle = 0;
+    let carouselVel = 0.22;
+    let draggingCarousel = false;
+    let dragStartX = 0;
+    let dragMoved = false;
+
+    function buildCarousel3D() {
+      const totalBatches = Math.ceil(MEMORIES.length / BATCH_SIZE);
+      if (currentBatchIndex >= totalBatches) currentBatchIndex = 0;
+      const startIdx = currentBatchIndex * BATCH_SIZE;
+      const slice = MEMORIES.slice(startIdx, startIdx + BATCH_SIZE);
+      const count = slice.length;
+      const radius = window.innerWidth < 520 ? 235 : 320;
+
+      const batchInfoEl = document.getElementById("mem-batch-info");
+      const totalEl = document.getElementById("mem-total-count");
+      if (batchInfoEl) batchInfoEl.textContent = `Set ${currentBatchIndex + 1} of ${totalBatches} • ${MEMORIES.length} Photos`;
+      if (totalEl) totalEl.textContent = String(MEMORIES.length);
+
+      carouselRing.innerHTML = slice.map((m, localIdx) => {
+        const globalIdx = startIdx + localIdx;
+        const theta = (360 / count) * localIdx;
+        return `
+          <div class="memory-card-3d" data-mem-idx="${globalIdx}" style="transform: rotateY(${theta}deg) translateZ(${radius}px);">
+            <img src="${m.src}" alt="${m.label}" loading="lazy" />
+            <div class="memory-card-label">${m.label}</div>
+          </div>
+        `;
+      }).join("");
+
+      carouselRing.querySelectorAll(".memory-card-3d").forEach((card) => {
+        card.addEventListener("click", () => {
+          if (dragMoved) return;
+          const idx = Number(card.getAttribute("data-mem-idx"));
+          openMemoryModal(idx);
+        });
+      });
+    }
+
+    function changeMemoryBatch(dir) {
+      const totalBatches = Math.ceil(MEMORIES.length / BATCH_SIZE);
+      currentBatchIndex = (currentBatchIndex + dir + totalBatches) % totalBatches;
+      carouselAngle = 0;
+      buildCarousel3D();
+    }
+
+    function openAllPhotosModal() {
+      const grid = document.getElementById("all-photos-grid");
+      if (grid && !grid.dataset.built) {
+        grid.innerHTML = MEMORIES.map((m, idx) => `
+          <div class="grid-photo-tile" onclick="openMemoryModal(${idx})">
+            <div class="grid-photo-thumb">
+              <img src="${m.src}" alt="${m.label}" loading="lazy" />
+            </div>
+            <div class="grid-photo-caption">${m.label}</div>
+          </div>
+        `).join("");
+        grid.dataset.built = "1";
+      }
+      document.getElementById("all-photos-modal").classList.add("open");
+    }
+
+    function closeAllPhotosModal() {
+      document.getElementById("all-photos-modal").classList.remove("open");
+    }
+
+    function openMemoryModal(idx) {
+      const m = MEMORIES[idx];
+      if (!m) return;
+      document.getElementById("modal-photo-img").src = m.src;
+      document.getElementById("modal-photo-title").textContent = m.title;
+      document.getElementById("modal-photo-quote").textContent = '"' + m.quote + '"';
+      document.getElementById("memory-modal").classList.add("open");
+    }
+
+    function closeMemoryModal() {
+      document.getElementById("memory-modal").classList.remove("open");
+    }
+
+    carouselStage.addEventListener("pointerdown", (e) => {
+      draggingCarousel = true;
+      dragMoved = false;
+      dragStartX = e.clientX;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!draggingCarousel) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 6) dragMoved = true;
+      dragStartX = e.clientX;
+      carouselAngle += dx * 0.42;
+      carouselVel = dx * 0.14;
+    });
+
+    window.addEventListener("pointerup", () => {
+      draggingCarousel = false;
+    });
+
+    function animateCarousel() {
+      if (!draggingCarousel) {
+        carouselAngle += carouselVel;
+        carouselVel += (0.20 - carouselVel) * 0.03;
+      }
+      carouselRing.style.transform = `rotateX(-4deg) rotateY(${carouselAngle}deg)`;
+      requestAnimationFrame(animateCarousel);
+    }
+
+    /* =========================================================================
+       ACT 3: 3D CAKE BLOW CANDLES & OPTIONAL MIC DETECTION
+       ========================================================================= */
+    let candlesBlown = false;
+    let micStream = null;
+
+    function blowAllCandles() {
+      if (candlesBlown) return;
+      candlesBlown = true;
+      document.querySelectorAll(".candle-flame").forEach((fl) => fl.classList.add("blown"));
+      document.getElementById("wish-reveal-box").classList.add("shown");
+      document.getElementById("btn-blow-candles").innerHTML = "<span>Wish Sent to the Stars 💖✨</span>";
+      if (micStream) {
+        micStream.getTracks().forEach((t) => t.stop());
+        micStream = null;
+      }
+      // Burst celebratory 3D fireworks across the night sky
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => launch3DFirework(), i * 240);
+      }
+      if (navigator.vibrate) try { navigator.vibrate([40, 60, 80]); } catch (e) {}
+    }
+
+    async function enableMicBlow() {
+      if (candlesBlown) return;
+      const micBtn = document.getElementById("btn-mic-blow");
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        micBtn.textContent = "💨 Blow Gently Now...";
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctxA = new AudioCtx();
+        const src = ctxA.createMediaStreamSource(micStream);
+        const analyser = ctxA.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+
+        const listenLoop = () => {
+          if (candlesBlown) {
+            try { ctxA.close(); } catch (e) {}
+            return;
+          }
+          analyser.getByteFrequencyData(data);
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) sum += data[i];
+          const avg = sum / data.length;
+          if (avg > 42) {
+            blowAllCandles();
+            try { ctxA.close(); } catch (e) {}
+            return;
+          }
+          requestAnimationFrame(listenLoop);
+        };
+        listenLoop();
+      } catch (e) {
+        micBtn.textContent = "Tap Cake Instead 🕯️";
+      }
+    }
+
+    /* =========================================================================
+       ACT 4: 4 WAX-SEALED PROMISE ENVELOPES (EACH WITH A UNIQUE MEMORY PHOTO)
+       ========================================================================= */
+    const VOW_LETTERS = [
+      {
+        icon: "😊",
+        src: "assests/magical-smile.jpeg",
+        title: "Open When You Smile",
+        sub: "My favorite sight on Earth",
+        quote: "Every time your lips curve into a smile, every dark cloud inside my head vanishes. Protecting your laugh is the dearest promise of my life."
+      },
+      {
+        icon: "🫂",
+        src: encodeURI("assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/together_forever.jpeg"),
+        title: "Open When You Feel Low",
+        sub: "You are never alone",
+        quote: "On heavy nights when the world feels loud or unfair, lean all your weight on me. Your pain is mine, your storms are mine — I will hold you until light returns."
+      },
+      {
+        icon: "🎂",
+        src: "assests/latest/vanshika-royal-lehenga.jpeg",
+        title: "Open On Every 12th Dec",
+        sub: "My most sacred festival",
+        quote: "To the world, 12th December is just another winter date. To me, it is the anniversary of God breathing life into my greatest blessing — You, Vanshika."
+      },
+      {
+        icon: "💍",
+        src: "assests/forever.jpeg",
+        title: "Open For Our Forever",
+        sub: "From Sept 17 to eternity",
+        quote: "I didn't ask for your hand for a few pretty weeks — I asked for every morning, every grey hair, and every heartbeat until my last breath. Forever yours."
+      }
+    ];
+
+    function buildVowEnvelopes() {
+      const grid = document.getElementById("envelopes-grid");
+      grid.innerHTML = VOW_LETTERS.map((v, idx) => `
+        <div class="env-card-3d" data-vow-idx="${idx}">
+          <div class="wax-seal" style="background-image:linear-gradient(rgba(185,28,78,0.45),rgba(90,10,40,0.6)),url('${v.src}');background-size:cover;background-position:center 22%;">${v.icon}</div>
+          <div class="env-title">${v.title}</div>
+          <div class="env-sub">${v.sub}</div>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".env-card-3d").forEach((el) => {
+        el.addEventListener("click", () => {
+          el.classList.add("opened");
+          const v = VOW_LETTERS[Number(el.getAttribute("data-vow-idx"))];
+          document.getElementById("modal-photo-img").src = v.src;
+          document.getElementById("modal-photo-title").textContent = v.title;
+          document.getElementById("modal-photo-quote").textContent = '"' + v.quote + '"';
+          document.getElementById("memory-modal").classList.add("open");
+        });
+      });
+    }
+
+    /* =========================================================================
+       ACT 5: 360° DRAGGABLE 3D PARTICLE HEART + 3S HOLD FOREVER SEAL
+       ========================================================================= */
+    const heartCanvas = document.getElementById("heart3d-canvas");
+    const hctx = heartCanvas.getContext("2d");
+    const heartBox = document.getElementById("heart-3d-box");
+    const heartPts = [];
+    let heartRotY = 0;
+    let heartRotX = 0.12;
+    let dragHeart = false;
+    let hLastX = 0;
+    let hLastY = 0;
+
+    function buildHeart3DPoints() {
+      heartPts.length = 0;
+      const total = 720;
+      for (let i = 0; i < total; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const fill = 0.65 + Math.random() * 0.38;
+        const hx = 16 * Math.pow(Math.sin(t), 3) * fill;
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * fill;
+        const zDepth = (Math.random() - 0.5) * 9.5 * Math.sqrt(Math.max(0.05, 1 - Math.abs(fill - 0.85)));
+        heartPts.push({
+          x: hx,
+          y: hy,
+          z: zDepth,
+          colorIdx: i % glowDots.length,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function resizeHeart3D() {
+      const rect = heartBox.getBoundingClientRect();
+      const w = Math.max(180, rect.width || 220);
+      const h = Math.max(160, rect.height || 200);
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      heartCanvas.width = Math.floor(w * d);
+      heartCanvas.height = Math.floor(h * d);
+      hctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+
+    heartBox.addEventListener("pointerdown", (e) => {
+      dragHeart = true;
+      hLastX = e.clientX;
+      hLastY = e.clientY;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragHeart) return;
+      const dx = e.clientX - hLastX;
+      const dy = e.clientY - hLastY;
+      hLastX = e.clientX;
+      hLastY = e.clientY;
+      heartRotY += dx * 0.015;
+      heartRotX = Math.max(-0.9, Math.min(0.9, heartRotX + dy * 0.012));
+    });
+
+    window.addEventListener("pointerup", () => { dragHeart = false; });
+
+    function renderHeart3D(ts) {
+      const w = heartBox.clientWidth || 220;
+      const h = heartBox.clientHeight || 200;
+      hctx.clearRect(0, 0, w, h);
+
+      if (currentScene === 4 && glowDots.length) {
+        const t = ts / 1000;
+        if (!dragHeart) heartRotY += 0.014;
+        const beat = 1 + 0.07 * Math.pow(Math.max(0, Math.sin(t * 3.1)), 4);
+        const scale = (Math.min(w, h) / 42) * beat;
+        const cosY = Math.cos(heartRotY);
+        const sinY = Math.sin(heartRotY);
+        const cosX = Math.cos(heartRotX);
+        const sinX = Math.sin(heartRotX);
+
+        hctx.globalCompositeOperation = "lighter";
+        for (let i = 0; i < heartPts.length; i++) {
+          const p = heartPts[i];
+          const x1 = p.x * cosY - p.z * sinY;
+          const z1 = p.x * sinY + p.z * cosY;
+          const y2 = p.y * cosX - z1 * sinX;
+          const z2 = p.y * sinX + z1 * cosX;
+
+          const persp = 90 / (90 + z2);
+          const sx = w * 0.5 + x1 * scale * persp;
+          const sy = h * 0.52 + y2 * scale * persp;
+          const rad = (1.6 + 1.2 * persp) * (0.85 + 0.15 * Math.sin(t * 4 + p.phase));
+          hctx.globalAlpha = Math.max(0.22, Math.min(0.95, 0.45 + persp * 0.45));
+          hctx.drawImage(glowDots[p.colorIdx], sx - rad, sy - rad, rad * 2, rad * 2);
+        }
+        hctx.globalAlpha = 1;
+        hctx.globalCompositeOperation = "source-over";
+      }
+      requestAnimationFrame(renderHeart3D);
+    }
+
+    // 3-Second Hold Forever Seal
+    const holdBtn = document.getElementById("hold-heart-btn");
+    const holdCircle = document.getElementById("hold-ring-circle");
+    const holdLabel = document.getElementById("hold-label");
+    let holdActive = false;
+    let holdProgress = 0;
+    let holdRaf = null;
+    let holdStartMs = 0;
+
+    function updateHoldProgress(ts) {
+      if (!holdActive) return;
+      holdProgress = Math.min(1, (ts - holdStartMs) / 2600);
+      holdCircle.style.strokeDashoffset = String(226 * (1 - holdProgress));
+      holdLabel.textContent = `Sealing Our Forever... ${Math.round(holdProgress * 100)}% 💖`;
+      if (holdProgress >= 1) {
+        holdActive = false;
+        holdBtn.classList.remove("holding");
+        holdLabel.textContent = "Forever Promise Locked 💍✨ (Tap anytime to view)";
+        if (navigator.vibrate) try { navigator.vibrate([60, 50, 120]); } catch (e) {}
+        launch3DFirework(cw * 0.3, ch * 0.25);
+        launch3DFirework(cw * 0.7, ch * 0.25);
+        document.getElementById("promise-cert-modal").classList.add("open");
+        return;
+      }
+      holdRaf = requestAnimationFrame(updateHoldProgress);
+    }
+
+    function startHold(e) {
+      e.preventDefault();
+      holdActive = true;
+      holdStartMs = performance.now();
+      holdBtn.classList.add("holding");
+      holdRaf = requestAnimationFrame(updateHoldProgress);
+    }
+
+    function cancelHold() {
+      if (!holdActive) return;
+      holdActive = false;
+      holdBtn.classList.remove("holding");
+      if (holdRaf) cancelAnimationFrame(holdRaf);
+      if (holdProgress < 1) {
+        holdCircle.style.strokeDashoffset = "226";
+        holdLabel.textContent = "Press & Hold My Heart for 3 Seconds to Lock Our Forever Seal";
+      }
+    }
+
+    holdBtn.addEventListener("pointerdown", startHold);
+    window.addEventListener("pointerup", cancelHold);
+    window.addEventListener("pointercancel", cancelHold);
+
+    function closeCertModal() {
+      document.getElementById("promise-cert-modal").classList.remove("open");
+    }
+
+    /* =========================================================================
+       BOOT SEQUENCE
+       ========================================================================= */
+    function bootUniverse() {
+      if (bootStarted) return;
+      bootStarted = true;
+      buildParticleSprites();
+      initCosmos();
+      buildCarousel3D();
+      buildVowEnvelopes();
+      buildHeart3DPoints();
+      resizeHeart3D();
+      startBirthdayMusic();
+
+      window.addEventListener("resize", () => {
+        initCosmos();
+        buildCarousel3D();
+        resizeHeart3D();
+      });
+
+      requestAnimationFrame(renderCosmos);
+      requestAnimationFrame(animateCarousel);
+      requestAnimationFrame(renderHeart3D);
+    }
+
+    if (hasActiveVaultSession()) {
+      unlockExperience(
+        localStorage.getItem(SESSION_NAME_KEY) || sessionStorage.getItem("chat_user_name"),
+        localStorage.getItem(SESSION_PIN_KEY) || sessionStorage.getItem("chat_user_pin")
+      );
+    } else {
+      setTimeout(() => { try { gatePinInput.focus(); } catch (e) {} }, 150);
+    }
+  </script>
+</body>
+</html>

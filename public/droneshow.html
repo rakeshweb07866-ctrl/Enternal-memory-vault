@@ -618,7 +618,7 @@
 
     <!-- Top minimal HUD (Back + Music) -->
     <div class="top-bar">
-      <a href="/" class="icon-pill" title="Back to Our World">
+      <a href="/" id="btn-back-world" class="icon-pill" title="Back to Our World">
         <span>←</span>
       </a>
       <button type="button" id="btn-music" class="icon-pill" title="Toggle Soft Music">
@@ -645,8 +645,8 @@
     </div>
 
     <!-- Soft Background Audio + Offscreen YouTube Featured Song Player -->
-    <audio id="bg-audio" loop preload="auto"></audio>
-    <div style="position:fixed;width:1px;height:1px;left:-9999px;bottom:-9999px;opacity:0;pointer-events:none;overflow:hidden;">
+    <audio id="bg-audio" loop preload="auto" playsinline webkit-playsinline></audio>
+    <div style="position:fixed;width:240px;height:140px;left:-9999px;bottom:-9999px;opacity:0.01;pointer-events:none;overflow:hidden;">
       <div id="yt-drone-player"></div>
     </div>
   </main>
@@ -1722,7 +1722,29 @@
 
     /* =========================================================================
        FEATURED JUKEBOX SONG ENGINE (AUTO-PLAYS YOUR YOUTUBE / AUDIO SONG)
+       Supports both embedded launch from index.html (instant Mobile & Desktop
+       autoplay) and standalone direct URL playback.
        ========================================================================= */
+    const IS_EMBEDDED = (() => {
+      try {
+        return new URLSearchParams(window.location.search).get("embedded") === "1" && window.parent && window.parent !== window;
+      } catch (e) {
+        return false;
+      }
+    })();
+
+    const btnBackWorld = document.getElementById("btn-back-world");
+    if (btnBackWorld && IS_EMBEDDED) {
+      btnBackWorld.addEventListener("click", (e) => {
+        e.preventDefault();
+        try {
+          window.parent.postMessage({ type: "CLOSE_EXPERIENCE_OVERLAY" }, window.location.origin);
+        } catch (err) {
+          window.top.location.href = "/";
+        }
+      });
+    }
+
     const FEATURED_SONG_KEY = "love_vault_featured_song";
     const PLAYLIST_STORAGE_KEY = "love_vault_playlist";
     const FIREBASE_FEATURED_URL = "https://memory-vault-e88b0-default-rtdb.firebaseio.com/vault_featured_song.json";
@@ -1768,7 +1790,7 @@
       if (musicOn) {
         btnMusic.classList.add("active");
         musicIcon.textContent = "♫";
-        musicLabel.textContent = waitingGesture ? "Tap to Hear ♫" : shortTitle;
+        musicLabel.textContent = shortTitle;
       } else {
         btnMusic.classList.remove("active");
         musicIcon.textContent = "♪";
@@ -1818,15 +1840,19 @@
     }
 
     function preloadYouTubeIframeAPI() {
-      if (window._ytDroneApiRequested) return;
+      if (IS_EMBEDDED || window._ytDroneApiRequested) return;
       window._ytDroneApiRequested = true;
       const s = document.createElement("script");
       s.src = "https://www.youtube.com/iframe_api";
       document.head.appendChild(s);
     }
 
+    if (!IS_EMBEDDED) {
+      preloadYouTubeIframeAPI();
+    }
+
     function mountAndPlayYouTube(videoId) {
-      if (!videoId) return;
+      if (IS_EMBEDDED || !videoId) return;
 
       if (ytDronePlayer && ytDroneReady) {
         try {
@@ -1849,8 +1875,8 @@
 
       try {
         ytDronePlayer = new YT.Player("yt-drone-player", {
-          height: "1",
-          width: "1",
+          height: "140",
+          width: "240",
           videoId: videoId,
           playerVars: {
             autoplay: 1,
@@ -1869,18 +1895,16 @@
                 if (musicOn) ytDronePlayer.playVideo();
               } catch (e) {}
 
-              // Check if browser blocked unmuted autoplay on new tab load
               setTimeout(() => {
                 if (!musicOn || !ytDronePlayer || !ytDronePlayer.getPlayerState) return;
                 const st = ytDronePlayer.getPlayerState();
                 if (st !== 1) {
                   needsGestureToUnmute = true;
-                  updateMusicPillUI(true, true);
                 } else {
                   needsGestureToUnmute = false;
-                  updateMusicPillUI(true, false);
                 }
-              }, 1200);
+                updateMusicPillUI(true, needsGestureToUnmute);
+              }, 900);
             },
             onStateChange: (ev) => {
               if (ev.data === YT.PlayerState.PLAYING) {
@@ -1891,7 +1915,6 @@
               }
             },
             onError: () => {
-              // Fallback cleanly to local audio if YouTube track is blocked
               if (musicOn) playNativeOrFallbackAudio();
             }
           }
@@ -1900,13 +1923,13 @@
     }
 
     window.onYouTubeIframeAPIReady = function () {
-      if (musicOn && activeSong && activeSong.type === "youtube" && activeSong.videoId) {
+      if (!IS_EMBEDDED && musicOn && activeSong && activeSong.type === "youtube" && activeSong.videoId) {
         mountAndPlayYouTube(activeSong.videoId);
       }
     };
 
     function playNativeOrFallbackAudio() {
-      if (!musicOn) return;
+      if (IS_EMBEDDED || !musicOn) return;
       const url = (activeSong && activeSong.type !== "youtube" && activeSong.url)
         ? activeSong.url
         : (CONFIG.MUSIC_URL || "music/keshariyaa.mp3");
@@ -1930,6 +1953,13 @@
       musicOn = true;
       updateMusicPillUI(true, false);
 
+      if (IS_EMBEDDED) {
+        try {
+          window.parent.postMessage({ type: "EXPERIENCE_READY" }, window.location.origin);
+        } catch (e) {}
+        return;
+      }
+
       if (activeSong && activeSong.type === "youtube" && activeSong.videoId) {
         preloadYouTubeIframeAPI();
         mountAndPlayYouTube(activeSong.videoId);
@@ -1937,7 +1967,6 @@
         playNativeOrFallbackAudio();
       }
 
-      // Sync latest featured song from Firebase RTDB in case localStorage wasn't updated yet (e.g. mobile first visit)
       fetch(FIREBASE_FEATURED_URL)
         .then((res) => (res.ok ? res.json() : null))
         .then((remoteSong) => {
@@ -1967,8 +1996,20 @@
         .catch(() => {});
     }
 
+    window.addEventListener("message", (ev) => {
+      if (ev.origin !== window.location.origin || !ev.data) return;
+      if (ev.data.type === "EXPERIENCE_MUSIC_STATE" || ev.data.type === "DRONE_MUSIC_STATE") {
+        musicOn = Boolean(ev.data.playing);
+        needsGestureToUnmute = false;
+        if (ev.data.title) {
+          activeSong = Object.assign({}, activeSong || {}, { title: ev.data.title });
+        }
+        updateMusicPillUI(musicOn, false);
+      }
+    });
+
     function unlockAudioOnFirstGesture() {
-      if (!isUnlocked || !musicOn || !needsGestureToUnmute) return;
+      if (IS_EMBEDDED || !isUnlocked || !musicOn || !needsGestureToUnmute) return;
       if (activeSong && activeSong.type === "youtube" && activeSong.videoId) {
         if (ytDronePlayer && ytDroneReady) {
           try {
@@ -1984,7 +2025,7 @@
       }
     }
 
-    ["pointerdown", "touchstart", "click"].forEach((evt) => {
+    ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
       document.addEventListener(evt, (e) => {
         if (e.target && e.target.closest && e.target.closest("#btn-music")) return;
         unlockAudioOnFirstGesture();
@@ -1993,6 +2034,13 @@
 
     btnMusic.addEventListener("click", () => {
       if (!isUnlocked) return;
+      if (IS_EMBEDDED) {
+        try {
+          window.parent.postMessage({ type: "TOGGLE_EXPERIENCE_MUSIC" }, window.location.origin);
+        } catch (e) {}
+        return;
+      }
+
       if (musicOn && !needsGestureToUnmute) {
         musicOn = false;
         updateMusicPillUI(false, false);
