@@ -1,5 +1,22 @@
 [
   {
+    "id": "sess_1796552126553_a8bzo",
+    "sender": "Vanshika 👸",
+    "pinMasked": "1***9",
+    "status": "active",
+    "success": true,
+    "deviceType": "desktop",
+    "deviceName": "Windows PC / Laptop",
+    "os": "Windows 10/11",
+    "browser": "Chrome 158",
+    "screen": "1920x1080",
+    "ip": "::1",
+    "loginTime": "2026-12-06T10:15:26.552Z",
+    "loginTimeIST": "Dec 6, 03:45 PM",
+    "lastActiveIST": "Dec 6, 03:45 PM",
+    "lastActiveMs": 1796552126553
+  },
+  {
     "id": "sess_1796551530859_2g0lc",
     "sender": "Rakesh 🤵",
     "pinMasked": "1***2",

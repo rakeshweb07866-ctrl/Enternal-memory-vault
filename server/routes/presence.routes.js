@@ -42,6 +42,17 @@ router.post('/ping', (req, res) => {
   }
 });
 
+// GET /api/presence/notify-health (non-sensitive configuration check)
+router.get('/notify-health', (req, res) => {
+  const topics = getNotifyTopics();
+  return res.json({
+    success: true,
+    rakeshConfigured: Boolean(topics.rakeshTopic),
+    vanshikaConfigured: Boolean(topics.vanshikaTopic),
+    runtime: process.env.VERCEL ? 'vercel' : 'local'
+  });
+});
+
 // POST /api/presence/notify-config (Strictly Rakesh / Admin only)
 router.post('/notify-config', (req, res) => {
   const { topic, rakeshTopic, vanshikaTopic, pin, sender } = req.body || {};
@@ -80,7 +91,7 @@ router.post('/notify-test', async (req, res) => {
 });
 
 // POST /api/wishes
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
   try {
     const { wishText, sender } = req.body;
     if (!wishText || !wishText.trim()) {
@@ -98,15 +109,18 @@ router.post('/', (req, res) => {
     const io = req.app.get('io');
     if (io) io.to('love_chat_room').emit('new_sky_lantern', newWish);
 
-    notifyPartnerForSender({
-      sender: newWish.sender,
-      title: `New Sky Wish from ${newWish.sender}`,
-      body: newWish.text,
-      tags: 'sparkles,heart',
-      dedupeKey: newWish.id
-    }).catch(() => {});
+    const notified = await Promise.race([
+      notifyPartnerForSender({
+        sender: newWish.sender,
+        title: `New Sky Wish from ${newWish.sender}`,
+        body: newWish.text,
+        tags: 'sparkles,heart',
+        dedupeKey: newWish.id
+      }),
+      new Promise((resolve) => setTimeout(() => resolve(false), 3500))
+    ]).catch(() => false);
 
-    return res.json({ success: true, notified: true, data: newWish });
+    return res.json({ success: true, notified: Boolean(notified), data: newWish });
   } catch (err) {
     return res.status(500).json({ success: false, error: err.message });
   }

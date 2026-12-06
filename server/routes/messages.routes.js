@@ -18,7 +18,7 @@ const { updateHttpPresence, cleanExpiredPresence } = require('../utils/presence'
 const { notifyPartnerForSender } = require('../utils/notify');
 
 // POST /api/messages — Send a message
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
   try {
     const { sender, pin, message, mediaType, mediaUrl, fileName } = req.body;
     if (!isValidPin(sender, pin)) {
@@ -49,15 +49,19 @@ router.post('/', (req, res) => {
     if (io) io.to('love_chat_room').emit('new_message', newMsg);
 
     const preview = newMsg.message || (newMsg.mediaType ? `Sent a ${newMsg.mediaType}` : 'Sent you a message');
-    notifyPartnerForSender({
-      sender,
-      title: `New Love Message from ${sender || 'Love'}`,
-      body: preview,
-      tags: 'love_letter,heart',
-      dedupeKey: newMsg.id
-    }).catch(() => {});
+    // Wait for push delivery before returning response so Vercel serverless does not freeze the fetch early
+    const notified = await Promise.race([
+      notifyPartnerForSender({
+        sender,
+        title: `New Love Message from ${sender || 'Love'}`,
+        body: preview,
+        tags: 'love_letter,heart',
+        dedupeKey: newMsg.id
+      }),
+      new Promise((resolve) => setTimeout(() => resolve(false), 3500))
+    ]).catch(() => false);
 
-    return res.json({ success: true, notified: true, data: newMsg });
+    return res.json({ success: true, notified: Boolean(notified), data: newMsg });
   } catch (err) {
     return res.status(500).json({ success: false, error: err.message });
   }

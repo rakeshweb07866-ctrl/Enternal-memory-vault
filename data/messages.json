@@ -180,5 +180,31 @@
     "formattedDate": "Dec 6",
     "status": "sent",
     "replyTo": null
+  },
+  {
+    "id": "msg_1796552146786_ywqjiv",
+    "sender": "Vanshika 👸",
+    "message": "💖 🌹 🌹",
+    "mediaType": null,
+    "mediaUrl": null,
+    "fileName": null,
+    "timestamp": "2026-12-06T10:15:46.786Z",
+    "formattedTime": "03:45 PM",
+    "formattedDate": "Dec 6",
+    "status": "sent",
+    "replyTo": null
+  },
+  {
+    "id": "msg_1796552297196_gb83ee",
+    "sender": "Vanshika 👸",
+    "message": "❤️",
+    "mediaType": null,
+    "mediaUrl": null,
+    "fileName": null,
+    "timestamp": "2026-12-06T10:18:17.195Z",
+    "formattedTime": "03:48 PM",
+    "formattedDate": "Dec 6",
+    "status": "sent",
+    "replyTo": null
   }
 ]

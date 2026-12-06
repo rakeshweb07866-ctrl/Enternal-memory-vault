@@ -718,7 +718,8 @@ async function launchSkyLantern() {
   const wishText = input ? input.value.trim() : '';
   if (!wishText) return;
 
-  if (socket && socket.connected) {
+  const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  if (isLocalHost && socket && socket.connected) {
     socket.emit('launch_wish', {
       sender: currentChatSender || 'Vanshika 👸',
       wishText: wishText
@@ -732,11 +733,12 @@ async function launchSkyLantern() {
         body: JSON.stringify({ sender: currentChatSender || 'Vanshika 👸', wishText: wishText })
       });
       const data = await res.json();
-      if (data.success && data.data) {
-        if (data.data.id && !animatedWishSet.has(data.data.id)) {
-          animatedWishSet.add(data.data.id);
-          animateSkyLanternFloat(data.data.text, data.data.sender, data.data.id);
-        }
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Wish API returned non-success');
+      }
+      if (data.data && data.data.id && !animatedWishSet.has(data.data.id)) {
+        animatedWishSet.add(data.data.id);
+        animateSkyLanternFloat(data.data.text, data.data.sender, data.data.id);
       }
       if (input) input.value = '';
     } catch (e) {

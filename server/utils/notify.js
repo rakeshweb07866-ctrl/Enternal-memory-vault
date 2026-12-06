@@ -137,16 +137,23 @@ async function sendPhoneAlert({ title, body, tags = 'heart', priority = 'high', 
     if (!topic) return false;
 
     const cleanBody = String(body || '').slice(0, 400) || 'Open Memory Vault to see it 💖';
-    const res = await fetch('https://ntfy.sh/' + encodeURIComponent(topic), {
-      method: 'POST',
-      headers: {
-        'Title': String(title || 'Memory Vault Alert').replace(/[^\x20-\x7E]/g, '').trim() || 'Memory Vault Alert',
-        'Priority': priority,
-        'Tags': tags
-      },
-      body: cleanBody
-    });
-    return res.ok;
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 3200) : null;
+    try {
+      const res = await fetch('https://ntfy.sh/' + encodeURIComponent(topic), {
+        method: 'POST',
+        headers: {
+          'Title': String(title || 'Memory Vault Alert').replace(/[^\x20-\x7E]/g, '').trim() || 'Memory Vault Alert',
+          'Priority': priority,
+          'Tags': tags
+        },
+        body: cleanBody,
+        ...(controller ? { signal: controller.signal } : {})
+      });
+      return res.ok;
+    } finally {
+      if (timeoutId) clearTimeout(timeoutId);
+    }
   } catch (e) {
     return false;
   }

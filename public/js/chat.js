@@ -859,8 +859,15 @@ async function dispatchMessageToCloud(msg) {
       body: JSON.stringify(payload)
     });
     const data = await res.json();
-    if (data.success) {
-      markMessageSent(msg.id);
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || 'Message API returned non-success');
+    }
+    markMessageSent(msg.id);
+    if (!data.notified && typeof sendClientPhoneAlertFallback === 'function') {
+      const sClean = String(msg.sender || '').toLowerCase();
+      if (!sClean.includes('rakesh')) {
+        sendClientPhoneAlertFallback('New Love Message from ' + (msg.sender || 'Vanshika'), msg.message || 'Sent media');
+      }
     }
   } catch (e) {
     if (typeof sendClientPhoneAlertFallback === 'function') {
