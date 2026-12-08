@@ -234,6 +234,10 @@ function applySuccessfulLogin(name, pin, authSessionId) {
   if (typeof maybeAutoLaunchNov17 === 'function') {
     maybeAutoLaunchNov17();
   }
+  // Show Grand 12 Dec Happy Birthday Animation & 1-by-1 Surprises after login (when unlocked)
+  if (typeof maybeAutoLaunchBirthdayEntrance === 'function') {
+    maybeAutoLaunchBirthdayEntrance(true);
+  }
 }
 
 async function confirmNameLogin() {

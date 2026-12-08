@@ -741,14 +741,7 @@ async function launchSkyLantern() {
         animateSkyLanternFloat(data.data.text, data.data.sender, data.data.id);
       }
       if (input) input.value = '';
-    } catch (e) {
-      if (typeof sendClientPhoneAlertFallback === 'function') {
-        const senderName = currentChatSender || 'Vanshika 👸';
-        if (!senderName.toLowerCase().includes('rakesh')) {
-          sendClientPhoneAlertFallback('New Sky Wish from ' + senderName, wishText);
-        }
-      }
-    }
+    } catch (e) {}
   }
 }
 

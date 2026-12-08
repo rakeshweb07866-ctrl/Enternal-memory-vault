@@ -7,7 +7,6 @@ const { isValidPin } = require('./middleware/auth.middleware');
 const { getISTTimeString, getISTDateString } = require('./utils/helpers');
 const { getMessages, saveMessage, getDeletedMessages, saveDeletedMessage, getWishes, saveWish } = require('./utils/store');
 const { updateHttpPresence, onlineUsers } = require('./utils/presence');
-const { notifyPartnerForSender } = require('./utils/notify');
 const fs = require('fs');
 
 function initSocketHandlers(io, store) {
@@ -54,15 +53,6 @@ function initSocketHandlers(io, store) {
 
       saveMessage(newMsg);
       io.to('love_chat_room').emit('new_message', newMsg);
-
-      const preview = newMsg.message || (newMsg.mediaType ? `Sent a ${newMsg.mediaType}` : 'Sent you a message');
-      notifyPartnerForSender({
-        sender,
-        title: `New Love Message from ${sender || 'Love'}`,
-        body: preview,
-        tags: 'love_letter,heart',
-        dedupeKey: newMsg.id
-      }).catch(() => {});
     });
 
     socket.on('delete_message', (data) => {
@@ -125,14 +115,6 @@ function initSocketHandlers(io, store) {
       };
       saveWish(newWish);
       io.to('love_chat_room').emit('new_sky_lantern', newWish);
-
-      notifyPartnerForSender({
-        sender: newWish.sender,
-        title: `New Sky Wish from ${newWish.sender}`,
-        body: newWish.text,
-        tags: 'sparkles,heart',
-        dedupeKey: newWish.id
-      }).catch(() => {});
     });
 
     socket.on('typing', (data) => {

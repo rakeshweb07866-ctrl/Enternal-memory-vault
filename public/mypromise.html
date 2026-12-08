@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>12.12 Forever Promise ✦ I Am Nothing Like Your Past, Vanshika</title>
+  <meta name="theme-color" content="#060412" />
+  <meta property="og:title" content="For My Queen Vanshika ✦ My Forever Promise" />
+  <meta property="og:description" content="Our real journey from 3rd March to 17th September & why I will never leave your hand." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-void: #05030e;
+      --rose-gold: #ffbe9d;
+      --rose-pink: #ff5e90;
+      --gold-pure: #ffd984;
+      --sapphire-soft: #7dd3fc;
+      --champagne: #fff5ec;
+      --glass-border: rgba(255, 200, 165, 0.28);
+      --font-display: 'Cinzel', serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Sacramento', cursive;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #05030e;
+      color: var(--champagne);
+      font-family: var(--font-sans);
+      user-select: none;
+    }
+
+    #promise-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
+
+    .cinema-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 48%, transparent 48%, rgba(3, 2, 10, 0.65) 100%);
+    }
+
+    .film-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100dvh;
+      pointer-events: none;
+    }
+
+    .top-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: max(12px, env(safe-area-inset-top)) 14px 8px;
+      pointer-events: auto;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(12, 9, 28, 0.72);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--champagne);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glass-pill:hover {
+      border-color: rgba(255, 217, 132, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .glass-pill.music-on {
+      border-color: rgba(255, 94, 144, 0.58);
+      box-shadow: 0 0 18px rgba(255, 94, 144, 0.24);
+    }
+
+    .scene-badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(12, 9, 28, 0.68);
+      border: 1px solid rgba(255, 217, 132, 0.28);
+      backdrop-filter: blur(12px);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-pure);
+      text-align: center;
+    }
+
+    .story-caption-area {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6px 20px 0;
+      max-width: 760px;
+      margin: 0 auto;
+      pointer-events: none;
+    }
+
+    .caption-kicker {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(255, 190, 157, 0.14);
+      border: 1px solid rgba(255, 190, 157, 0.36);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 8px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .caption-headline {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 4.6vw, 38px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #ffffff 0%, #ffe3c8 45%, #ff8cb2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.78));
+      margin-bottom: 7px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .caption-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(15px, 2.8vw, 21px);
+      line-height: 1.4;
+      color: rgba(255, 244, 236, 0.94);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.88);
+      max-width: 620px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .caption-fade {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .finale-card-wrap {
+      display: none;
+      justify-content: center;
+      padding: 0 16px 6px;
+      pointer-events: auto;
+    }
+
+    .finale-card-wrap.visible {
+      display: flex;
+      animation: riseIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .finale-card {
+      width: min(590px, 100%);
+      padding: 18px 20px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(22, 12, 42, 0.88), rgba(11, 7, 24, 0.94));
+      border: 1px solid rgba(255, 217, 132, 0.4);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68), 0 0 38px rgba(255, 107, 150, 0.18);
+      text-align: center;
+    }
+
+    .finale-script {
+      font-family: var(--font-script);
+      font-size: clamp(26px, 5vw, 35px);
+      color: var(--rose-gold);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .finale-letter {
+      font-family: var(--font-serif);
+      font-size: clamp(14px, 2.4vw, 17px);
+      line-height: 1.54;
+      color: rgba(255, 245, 238, 0.93);
+      margin-bottom: 14px;
+    }
+
+    .finale-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .hold-seal-btn {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 217, 132, 0.55);
+      background: linear-gradient(135deg, #ff5e90, #f59e0b);
+      color: #16091b;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(255, 94, 144, 0.38);
+      transition: transform 0.2s ease;
+    }
+
+    .hold-seal-btn:active { transform: scale(0.96); }
+
+    .hold-seal-btn.sealed {
+      background: linear-gradient(135deg, #10b981, #fbbf24);
+      color: #062118;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.42);
+    }
+
+    .replay-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--champagne);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bottom-hud {
+      padding: 6px 16px max(14px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      pointer-events: auto;
+    }
+
+    .timeline-row {
+      width: min(700px, 100%);
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      padding: 5px 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: stretch;
+    }
+
+    .seg-track {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .seg-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff6b96, #ffd984);
+    }
+
+    .seg-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255, 240, 232, 0.44);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .seg-btn.active .seg-label,
+    .seg-btn.done .seg-label {
+      color: var(--gold-pure);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(14, 10, 32, 0.78);
+      border: 1px solid rgba(255, 198, 165, 0.3);
+      color: var(--champagne);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .ctrl-btn:hover { border-color: var(--gold-pure); transform: translateY(-1px); }
+
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, rgba(255, 94, 144, 0.9), rgba(245, 158, 11, 0.9));
+      color: #16081a;
+      border-color: rgba(255, 217, 132, 0.65);
+    }
+
+    /* Security Passcode Gate */
+    #vault-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 25%, #1d0c3b 0%, #070314 70%);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #vault-gate.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-card {
+      width: min(400px, 100%);
+      padding: 28px 22px;
+      border-radius: 26px;
+      background: rgba(18, 11, 38, 0.88);
+      border: 1px solid rgba(255, 198, 165, 0.34);
+      backdrop-filter: blur(22px);
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+    }
+
+    .gate-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold-pure);
+      margin-bottom: 6px;
+    }
+
+    .gate-sub {
+      font-size: 12px;
+      color: rgba(255, 240, 232, 0.78);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .gate-roles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .role-btn {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--champagne);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .role-btn.active {
+      border-color: var(--rose-pink);
+      background: rgba(255, 94, 144, 0.2);
+      color: #fff;
+    }
+
+    .gate-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 198, 165, 0.3);
+      background: rgba(5, 3, 14, 0.85);
+      color: #fff;
+      font-size: 15px;
+      text-align: center;
+      letter-spacing: 0.2em;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .gate-submit {
+      width: 100%;
+      padding: 12px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff5e90, #f59e0b);
+      color: #16081a;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .gate-err {
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 12px;
+      color: #fda4af;
+    }
+
+    @media (max-width: 520px) {
+      .seg-label { font-size: 8px; }
+      .finale-card { padding: 14px 14px; }
+      .scene-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- PASSCODE GATE -->
+  <div id="vault-gate">
+    <div class="gate-card">
+      <div style="font-size: 36px; margin-bottom: 8px;">🤝💖</div>
+      <h1 class="gate-title">My Forever Promise</h1>
+      <p class="gate-sub">A private 12th December love promise crafted by Rakesh exclusively for Vanshika.</p>
+      <div class="gate-roles">
+        <button type="button" class="role-btn active" id="gate-role-vanshika">👸 Vanshika</button>
+        <button type="button" class="role-btn" id="gate-role-rakesh">🤵 Rakesh</button>
+      </div>
+      <input type="password" id="gate-pin-input" class="gate-input" placeholder="••••" autocomplete="off" />
+      <button type="button" id="gate-submit-btn" class="gate-submit">Open Promise Film ❤️</button>
+      <div id="gate-error-msg" class="gate-err"></div>
+    </div>
+  </div>
+
+  <!-- 60FPS ANIMATION STAGE -->
+  <canvas id="promise-stage"></canvas>
+  <div class="cinema-vignette"></div>
+
+  <div class="film-shell">
+    <div class="top-hud">
+      <div class="hud-group">
+        <button type="button" class="glass-pill" id="btn-back" onclick="goBackToVault()">
+          <span>←</span> <span>Back</span>
+        </button>
+      </div>
+
+      <div class="scene-badge" id="scene-badge">CHAPTER I • OUR LOVE &amp; YOUR FEAR</div>
+
+      <div class="hud-group">
+        <button type="button" class="glass-pill music-on" id="btn-music">
+          <span id="music-icon">♫</span>
+          <span id="music-label">Love Song</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="story-caption-area">
+      <div class="caption-kicker" id="cap-kicker">ONLY FOR YOU, MY QUEEN VANSHIKA</div>
+      <h1 class="caption-headline" id="cap-title">TWO HEARTS IN LOVE. ONE QUIET FEAR.</h1>
+      <p class="caption-sub" id="cap-sub">I know how deeply we love each other — yet your past still makes you scared of losing me.</p>
+    </div>
+
+    <div style="flex: 1 1 auto;"></div>
+
+    <!-- SCENE 7 ORIGINAL BIRTHDAY VOW LETTER -->
+    <div class="finale-card-wrap" id="finale-card-wrap">
+      <div class="finale-card">
+        <div class="finale-script">Happy 12th December, My Queen Vanshika</div>
+        <p class="finale-letter">
+          I know the scars your past left behind — and why even in our happiest moments, a quiet voice asks if I might leave too.
+          Hear my heart today: from <strong>3rd March</strong> when I worried about your sadness, through those <strong>14 evenings behind you</strong>,
+          to <strong>17th September</strong> and today — I never loved you for a short season.
+          I fix problems; I never walk out on my person. Your peace is mine to protect for life. — <strong>Always Yours, Rakesh ❤️</strong>
+        </p>
+        <div class="finale-actions">
+          <button type="button" class="hold-seal-btn" id="btn-seal-promise" onclick="sealPromiseForever()">
+            🤝 Hold My Hand Forever ❤️
+          </button>
+          <button type="button" class="replay-btn" onclick="replayFilm()">
+            ↺ Watch Again
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-hud">
+      <div class="timeline-row" id="timeline-row"></div>
+      <div class="controls-row">
+        <button type="button" class="ctrl-btn" onclick="stepScene(-1)">‹ Prev</button>
+        <button type="button" class="ctrl-btn primary" id="btn-play-pause" onclick="togglePlayPause()">❚❚ Pause</button>
+        <button type="button" class="ctrl-btn" onclick="stepScene(1)">Next ›</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bg-audio" preload="none" loop style="display:none"></audio>
+  <div id="yt-promise-player" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"></div>
+
+  <script>
+    /* =========================================================================
+       EMBEDDED BRIDGE & PASSCODE LOCK (AUTO-UNLOCKS ON LOCALHOST FOR TESTING)
+       ========================================================================= */
+    const IS_EMBEDDED = new URLSearchParams(window.location.search).get("embedded") === "1" || window.self !== window.top;
+    const SESSION_PIN_KEY = "vault_verified_pin";
+    const SESSION_NAME_KEY = "chat_user_name";
+
+    function goBackToVault() {
+      if (IS_EMBEDDED) {
+        try { window.parent.postMessage({ type: "CLOSE_EXPERIENCE" }, window.location.origin); return; } catch (e) {}
+      }
+      window.location.href = "/";
+    }
+
+    let isUnlocked = false;
+    let bootStarted = false;
+    let gateSelectedSender = "Vanshika 👸";
+
+    const gateOverlay = document.getElementById("vault-gate");
+    const gatePinInput = document.getElementById("gate-pin-input");
+    const gateSubmitBtn = document.getElementById("gate-submit-btn");
+    const gateErrorMsg = document.getElementById("gate-error-msg");
+    const gateRoleVanshika = document.getElementById("gate-role-vanshika");
+    const gateRoleRakesh = document.getElementById("gate-role-rakesh");
+
+    function getCustomPins() {
+      try {
+        const s = JSON.parse(localStorage.getItem("love_vault_security_pins") || "{}");
+        return { vanshika: s.vanshika || "1709", rakesh: s.rakesh || "1212", admin: s.admin || "Vanshika170926" };
+      } catch (e) {
+        return { vanshika: "1709", rakesh: "1212", admin: "Vanshika170926" };
+      }
+    }
+
+    function isKnownValidPin(pin) {
+      if (!pin) return false;
+      const p = getCustomPins();
+      return pin === p.vanshika || pin === p.rakesh || pin === p.admin || pin === "1709" || pin === "1212" || pin === "Vanshika170926";
+    }
+
+    function resolveSenderFromPin(pin) {
+      const p = getCustomPins();
+      if (pin === "1212" || pin === "Vanshika170926" || pin === p.rakesh || pin === p.admin) return "Rakesh 🤵";
+      return gateSelectedSender;
+    }
+
+    function hasActiveVaultSession() {
+      const sp = localStorage.getItem(SESSION_PIN_KEY) || sessionStorage.getItem("chat_user_pin");
+      const sn = localStorage.getItem(SESSION_NAME_KEY) || sessionStorage.getItem("chat_user_name");
+      return Boolean(sp && sn && isKnownValidPin(sp));
+    }
+
+    async function unlockPromiseFilm(senderName, pin) {
+      if (isUnlocked) return;
+      const sClean = String(senderName || "").toLowerCase();
+      const isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+      const isRakeshOrAdmin = isLocalHost || sClean.includes("rakesh") || pin === "1212" || pin === "Vanshika170926" || window.location.search.includes("admin_preview=1");
+      const now = new Date();
+      const isDec12 = (now.getMonth() === 11 && now.getDate() >= 12) || now.getFullYear() > 2026;
+      if (!isRakeshOrAdmin && !isDec12) {
+        let released = false;
+        try {
+          const r = await fetch("/api/presence/birthday-status");
+          const d = await r.json();
+          if (d && d.released) released = true;
+        } catch (e) {}
+        if (!released) {
+          gateErrorMsg.textContent = "🎂 Secret 12 Dec Promise unlocks on your Birthday! Come back on 12 December 💖";
+          return;
+        }
+      }
+      isUnlocked = true;
+      if (senderName && pin) {
+        try {
+          localStorage.setItem(SESSION_PIN_KEY, pin);
+          localStorage.setItem(SESSION_NAME_KEY, senderName);
+          localStorage.setItem("chat_user_name", senderName);
+          sessionStorage.setItem("chat_user_name", senderName);
+          sessionStorage.setItem("chat_user_pin", pin);
+        } catch (e) {}
+      }
+      if (gateOverlay) gateOverlay.classList.add("unlocked");
+      bootFilm();
+    }
+
+    gateRoleVanshika.addEventListener("click", () => {
+      gateSelectedSender = "Vanshika 👸";
+      gateRoleVanshika.classList.add("active");
+      gateRoleRakesh.classList.remove("active");
+    });
+
+    gateRoleRakesh.addEventListener("click", () => {
+      gateSelectedSender = "Rakesh 🤵";
+      gateRoleRakesh.classList.add("active");
+      gateRoleVanshika.classList.remove("active");
+    });
+
+    async function handleGateSubmit() {
+      const pin = gatePinInput.value.trim();
+      if (!pin) { gateErrorMsg.textContent = "Please enter our secret passcode."; gatePinInput.focus(); return; }
+      if (isKnownValidPin(pin)) {
+        const sender = resolveSenderFromPin(pin);
+        gateErrorMsg.textContent = "";
+        unlockPromiseFilm(sender, pin);
+        fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sender, pin, failed: false }) }).catch(() => {});
+        return;
+      }
+      try {
+        const res = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sender: gateSelectedSender, pin, failed: false }) });
+        const d = await res.json();
+        if (res.ok && d && d.success) { unlockPromiseFilm(d.sender || gateSelectedSender, pin); return; }
+      } catch (e) {}
+      gateErrorMsg.textContent = "Wrong passcode. Only You & Me allowed ❤️";
+    }
+
+    gateSubmitBtn.addEventListener("click", handleGateSubmit);
+    gatePinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") handleGateSubmit(); });
+
+    /* =========================================================================
+       MUSIC ENGINE
+       ========================================================================= */
+    const FEATURED_SONG_KEY = "love_vault_featured_song";
+    const PLAYLIST_STORAGE_KEY = "love_vault_playlist";
+    const FIREBASE_FEATURED_URL = "https://memory-vault-e88b0-default-rtdb.firebaseio.com/vault_featured_song.json";
+    const btnMusic = document.getElementById("btn-music");
+    const musicIcon = document.getElementById("music-icon");
+    const musicLabel = document.getElementById("music-label");
+    const bgAudio = document.getElementById("bg-audio");
+
+    let musicOn = true;
+    let activeSong = null;
+    let ytPlayer = null;
+    let ytReady = false;
+    let needsGesture = false;
+
+    function resolveSong() {
+      try { const s = JSON.parse(localStorage.getItem(FEATURED_SONG_KEY) || "null"); if (s && (s.videoId || s.url)) return s; } catch (e) {}
+      try { const l = JSON.parse(localStorage.getItem(PLAYLIST_STORAGE_KEY) || "null"); if (Array.isArray(l) && l[0] && (l[0].videoId || l[0].url)) return l[0]; } catch (e) {}
+      return { title: "Romantic Love Melody", type: "audio_url", url: "music/keshariyaa.mp3" };
+    }
+
+    function updateMusicUI() {
+      const t = (activeSong && activeSong.title) ? activeSong.title : "Love Song";
+      const short = t.length > 20 ? t.slice(0, 18) + "…" : t;
+      if (musicOn) {
+        btnMusic.classList.add("music-on");
+        musicIcon.textContent = "♫";
+        musicLabel.textContent = short;
+      } else {
+        btnMusic.classList.remove("music-on");
+        musicIcon.textContent = "♪";
+        musicLabel.textContent = "Music Off";
+      }
+    }
+
+    function preloadYT() {
+      if (IS_EMBEDDED || window._ytPromiseReq) return;
+      window._ytPromiseReq = true;
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    }
+
+    if (!IS_EMBEDDED) preloadYT();
+
+    function mountYT(vid) {
+      if (IS_EMBEDDED || !vid) return;
+      if (ytPlayer && ytReady) {
+        try { ytPlayer.loadVideoById(vid); ytPlayer.unMute(); ytPlayer.setVolume(70); ytPlayer.playVideo(); } catch (e) {}
+        return;
+      }
+      if (!window.YT || !window.YT.Player) { preloadYT(); return; }
+      try {
+        ytPlayer = new YT.Player("yt-promise-player", {
+          height: "140", width: "240", videoId: vid,
+          playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: vid, playsinline: 1, origin: window.location.origin },
+          events: {
+            onReady: () => {
+              ytReady = true;
+              try { ytPlayer.unMute(); ytPlayer.setVolume(70); if (musicOn) ytPlayer.playVideo(); } catch (e) {}
+              setTimeout(() => { if (ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() !== 1) needsGesture = true; }, 900);
+            },
+            onStateChange: (ev) => {
+              if (ev.data === YT.PlayerState.PLAYING) needsGesture = false;
+              else if (ev.data === YT.PlayerState.ENDED && musicOn) try { ytPlayer.playVideo(); } catch (e) {}
+            },
+            onError: () => { if (musicOn) playNativeAudio(); }
+          }
+        });
+      } catch (e) {}
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      if (!IS_EMBEDDED && musicOn && activeSong && activeSong.type === "youtube" && activeSong.videoId) mountYT(activeSong.videoId);
+    };
+
+    function playNativeAudio() {
+      if (IS_EMBEDDED || !musicOn) return;
+      const url = (activeSong && activeSong.type !== "youtube" && activeSong.url) ? activeSong.url : "music/keshariyaa.mp3";
+      if (!bgAudio.getAttribute("src") || !bgAudio.getAttribute("src").endsWith(url)) bgAudio.src = url;
+      bgAudio.volume = 0.5;
+      bgAudio.muted = false;
+      bgAudio.play().then(() => { needsGesture = false; }).catch(() => { needsGesture = true; });
+    }
+
+    function startPromiseMusic() {
+      activeSong = resolveSong();
+      musicOn = true;
+      updateMusicUI();
+      if (IS_EMBEDDED) {
+        try { window.parent.postMessage({ type: "EXPERIENCE_READY" }, window.location.origin); } catch (e) {}
+        return;
+      }
+      if (activeSong && activeSong.type === "youtube" && activeSong.videoId) { preloadYT(); mountYT(activeSong.videoId); }
+      else playNativeAudio();
+
+      fetch(FIREBASE_FEATURED_URL).then((r) => (r.ok ? r.json() : null)).then((rem) => {
+        if (!rem || (!rem.videoId && !rem.url)) return;
+        try { localStorage.setItem(FEATURED_SONG_KEY, JSON.stringify(rem)); } catch (e) {}
+        if (!activeSong || activeSong.id !== rem.id || activeSong.videoId !== rem.videoId) {
+          activeSong = rem;
+          updateMusicUI();
+          if (musicOn) {
+            if (rem.type === "youtube" && rem.videoId) { try { bgAudio.pause(); } catch (e) {} mountYT(rem.videoId); }
+            else playNativeAudio();
+          }
+        }
+      }).catch(() => {});
+    }
+
+    ["pointerdown", "touchstart", "click"].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (IS_EMBEDDED || !isUnlocked || !musicOn || !needsGesture) return;
+        if (e.target && e.target.closest && e.target.closest("#btn-music")) return;
+        if (activeSong && activeSong.type === "youtube" && activeSong.videoId && ytPlayer && ytReady) {
+          try { ytPlayer.unMute(); ytPlayer.setVolume(70); ytPlayer.playVideo(); needsGesture = false; } catch (err) {}
+        } else {
+          playNativeAudio();
+        }
+      }, { passive: true });
+    });
+
+    btnMusic.addEventListener("click", () => {
+      if (!isUnlocked) return;
+      if (IS_EMBEDDED) {
+        try { window.parent.postMessage({ type: "TOGGLE_EXPERIENCE_MUSIC" }, window.location.origin); } catch (e) {}
+        return;
+      }
+      if (musicOn) {
+        musicOn = false;
+        updateMusicUI();
+        if (ytPlayer && ytPlayer.pauseVideo) try { ytPlayer.pauseVideo(); } catch (e) {}
+        try { bgAudio.pause(); } catch (e) {}
+      } else {
+        musicOn = true;
+        updateMusicUI();
+        if (activeSong && activeSong.type === "youtube" && activeSong.videoId) mountYT(activeSong.videoId);
+        else playNativeAudio();
+      }
+    });
+
+    window.addEventListener("message", (ev) => {
+      if (ev.origin !== window.location.origin || !ev.data) return;
+      if (ev.data.type === "EXPERIENCE_MUSIC_STATE") {
+        musicOn = Boolean(ev.data.playing);
+        if (ev.data.title) activeSong = Object.assign({}, activeSong || {}, { title: ev.data.title });
+        updateMusicUI();
+      }
+    });
+
+    /* =========================================================================
+       100% ORIGINAL 7-CHAPTER RAKESH & VANSHIKA PROMISE FILM (MODERN CANVAS)
+       ========================================================================= */
+    const SCENES = [
+      {
+        id: "fear",
+        shortLabel: "1. The Fear",
+        badge: "CHAPTER I • TWO HEARTS IN LOVE",
+        kicker: "I LOVE YOU SO DEEPLY, VANSHIKA",
+        title: "YOU LOVE ME — YET YOUR PAST STILL SCARES YOU.",
+        sub: "My heart chose only you, yet old scars make you afraid that someday I might walk away too.",
+        duration: 6200
+      },
+      {
+        id: "question",
+        shortLabel: "2. Honest",
+        badge: "CHAPTER II • WHAT YOUR HEART WHISPERS",
+        kicker: "THE THOUGHT YOU HIDE BEHIND YOUR SMILE",
+        title: "WHAT IF YOU CHANGE LIKE EVERYONE ELSE?",
+        sub: "Your past taught you that love can turn cold overnight...",
+        duration: 5800
+      },
+      {
+        id: "proof",
+        shortLabel: "3. Proof",
+        badge: "CHAPTER III • HOW I LOVED YOU FIRST",
+        kicker: "3RD MARCH • MY SILENT CHOICE",
+        title: "I WORRIED FOR YOU BEFORE YOU EVEN KNEW ME.",
+        sub: "Near the gym & More Shop, I saw sadness in your eyes and silently wished I could take all your pain.",
+        duration: 7800
+      },
+      {
+        id: "vows",
+        shortLabel: "4. Vows",
+        badge: "CHAPTER IV • MY THREE REAL PROMISES",
+        kicker: "NOT EMPTY LINES — MY CHARACTER",
+        title: "THREE THINGS THAT WILL NEVER CHANGE",
+        sub: "When things get tough, I stay closer. I never walk out on the girl I chose.",
+        duration: 5800
+      },
+      {
+        id: "melt",
+        shortLabel: "5. Light",
+        badge: "CHAPTER V • MY HEART BREAKS YOUR FEAR",
+        kicker: "LET MY LOVE BURN EVERY DOUBT AWAY",
+        title: "YOUR PAST SHADOWS END WITH ME.",
+        sub: "I didn't ask for an easy day — I asked for your whole life, tears and smiles together.",
+        duration: 6800
+      },
+      {
+        id: "home",
+        shortLabel: "6. Us Always",
+        badge: "CHAPTER VI • CONSTELLATION OF US",
+        kicker: "17TH SEPTEMBER → 12TH DECEMBER → FOREVER",
+        title: "I AM NOT YOUR PAST. I AM YOUR HOME.",
+        sub: "Look in my eyes — two beating hearts walking forward together, never letting go.",
+        duration: 6000
+      },
+      {
+        id: "birthday-vow",
+        shortLabel: "7. 12 Dec",
+        badge: "FINALE • HAPPY BIRTHDAY VANSHIKA 👑",
+        kicker: "12 DECEMBER BIRTHDAY PROMISE",
+        title: "ALWAYS BY YOUR SIDE, IN EVERY LIFETIME.",
+        sub: "You will never have to face tomorrow alone again.",
+        duration: 9999999
+      }
+    ];
+
+    const stage = document.getElementById("promise-stage");
+    const ctx = stage.getContext("2d", { alpha: false });
+    const timelineRow = document.getElementById("timeline-row");
+    const sceneBadge = document.getElementById("scene-badge");
+    const capKicker = document.getElementById("cap-kicker");
+    const capTitle = document.getElementById("cap-title");
+    const capSub = document.getElementById("cap-sub");
+    const finaleCardWrap = document.getElementById("finale-card-wrap");
+    const btnPlayPause = document.getElementById("btn-play-pause");
+    const btnSeal = document.getElementById("btn-seal-promise");
+
+    let cw = 0;
+    let ch = 0;
+    let dpr = 1;
+    let currentSceneIdx = 0;
+    let sceneElapsed = 0;
+    let isPlaying = true;
+    let lastFrameTs = 0;
+    let totalClock = 0;
+    let promiseSealed = false;
+    let lastRenderedSubKey = "";
+
+    const stars = [];
+    const fireflies = [];
+    const burstParticles = [];
+    const floatingHearts = [];
+    const petals = [];
+    const tears = [];
+
+    function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function easeOutCubic(t) { return 1 - Math.pow(1 - clamp01(t), 3); }
+    function easeInOutCubic(t) {
+      t = clamp01(t);
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function lerpColor(c1, c2, t) {
+      t = clamp01(t);
+      return `rgb(${Math.round(lerp(c1[0], c2[0], t))},${Math.round(lerp(c1[1], c2[1], t))},${Math.round(lerp(c1[2], c2[2], t))})`;
+    }
+
+    function initCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      stage.width = Math.floor(cw * dpr);
+      stage.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      stars.length = 0;
+      for (let i = 0; i < 95; i++) {
+        stars.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch * 0.68,
+          r: 0.7 + Math.random() * 1.9,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.7 + Math.random() * 1.8
+        });
+      }
+
+      fireflies.length = 0;
+      for (let i = 0; i < 28; i++) {
+        fireflies.push({
+          x: Math.random() * cw,
+          y: ch * (0.25 + Math.random() * 0.56),
+          r: 1.5 + Math.random() * 2.6,
+          vx: (Math.random() - 0.5) * 18,
+          vy: -6 - Math.random() * 14,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      petals.length = 0;
+      for (let i = 0; i < 16; i++) {
+        petals.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch * 0.7,
+          vx: 8 + Math.random() * 16,
+          vy: 14 + Math.random() * 20,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 1.6,
+          size: 4 + Math.random() * 4.5
+        });
+      }
+    }
+
+    function spawnBurst(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 48 + Math.random() * 165;
+        burstParticles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 36,
+          life: 1,
+          decay: 0.72 + Math.random() * 0.65,
+          size: 2.1 + Math.random() * 3.6,
+          color
+        });
+      }
+    }
+
+    function spawnHeart(x, y, scale) {
+      floatingHearts.push({
+        x: x + (Math.random() - 0.5) * 34,
+        y,
+        vy: -38 - Math.random() * 30,
+        swayPhase: Math.random() * Math.PI * 2,
+        life: 1,
+        scale: (scale || 1) * (0.72 + Math.random() * 0.55),
+        hue: Math.random() > 0.35 ? "#ff6b96" : "#ffd984"
+      });
+    }
+
+    function spawnTear(x, y) {
+      tears.push({ x, y, vy: 52 + Math.random() * 26, life: 1 });
+    }
+
+    function buildTimelineUI() {
+      timelineRow.innerHTML = SCENES.map((s, idx) => `
+        <button type="button" class="seg-btn" id="seg-${idx}" onclick="jumpToScene(${idx})">
+          <div class="seg-track"><div class="seg-fill" id="seg-fill-${idx}"></div></div>
+          <div class="seg-label">${s.shortLabel}</div>
+        </button>
+      `).join("");
+    }
+
+    function setCaption(kicker, title, sub) {
+      const key = kicker + "|" + title + "|" + sub;
+      if (key === lastRenderedSubKey) return;
+      lastRenderedSubKey = key;
+      capKicker.classList.add("caption-fade");
+      capTitle.classList.add("caption-fade");
+      capSub.classList.add("caption-fade");
+      setTimeout(() => {
+        capKicker.textContent = kicker;
+        capTitle.textContent = title;
+        capSub.textContent = sub;
+        capKicker.classList.remove("caption-fade");
+        capTitle.classList.remove("caption-fade");
+        capSub.classList.remove("caption-fade");
+      }, 160);
+    }
+
+    function updateSceneChrome(idx) {
+      const s = SCENES[idx];
+      sceneBadge.textContent = s.badge;
+      setCaption(s.kicker, s.title, s.sub);
+
+      for (let i = 0; i < SCENES.length; i++) {
+        const el = document.getElementById("seg-" + i);
+        const fill = document.getElementById("seg-fill-" + i);
+        if (!el || !fill) continue;
+        el.classList.remove("active", "done");
+        if (i < idx) {
+          el.classList.add("done");
+          fill.style.width = "100%";
+        } else if (i === idx) {
+          el.classList.add("active");
+          fill.style.width = idx === SCENES.length - 1 ? "100%" : "0%";
+        } else {
+          fill.style.width = "0%";
+        }
+      }
+
+      if (idx === SCENES.length - 1) finaleCardWrap.classList.add("visible");
+      else finaleCardWrap.classList.remove("visible");
+    }
+
+    function jumpToScene(idx) {
+      currentSceneIdx = Math.max(0, Math.min(SCENES.length - 1, idx));
+      sceneElapsed = 0;
+      beatTriggered = { a: false, b: false, c: false };
+      updateSceneChrome(currentSceneIdx);
+    }
+
+    function stepScene(delta) { jumpToScene(currentSceneIdx + delta); }
+
+    function togglePlayPause() {
+      isPlaying = !isPlaying;
+      btnPlayPause.textContent = isPlaying ? "❚❚ Pause" : "▶ Play";
+    }
+
+    function replayFilm() {
+      promiseSealed = false;
+      btnSeal.classList.remove("sealed");
+      btnSeal.innerHTML = "🤝 Hold My Hand Forever ❤️";
+      isPlaying = true;
+      btnPlayPause.textContent = "❚❚ Pause";
+      jumpToScene(0);
+    }
+
+    function sealPromiseForever() {
+      promiseSealed = true;
+      btnSeal.classList.add("sealed");
+      btnSeal.innerHTML = "💖 12 Dec Forever Sealed — Rakesh ♥ Vanshika";
+      for (let i = 0; i < 7; i++) {
+        setTimeout(() => {
+          spawnBurst(cw * (0.24 + Math.random() * 0.52), ch * (0.26 + Math.random() * 0.3), i % 2 === 0 ? "#ffd984" : "#ff6b96", 26);
+          spawnHeart(cw * 0.5, ch * 0.52, 1.4);
+          spawnHeart(cw * 0.44, ch * 0.54, 1.15);
+          spawnHeart(cw * 0.56, ch * 0.54, 1.2);
+        }, i * 165);
+      }
+      if (navigator.vibrate) try { navigator.vibrate([45, 45, 95]); } catch (e) {}
+    }
+
+    /* =========================================================================
+       MODERN RENDERING HELPERS (AURORA, EXPRESSIVE CHARACTERS, CROWN, RINGS)
+       ========================================================================= */
+    function drawHeartShape(x, y, size, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(size, size);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(0, 6);
+      ctx.bezierCurveTo(-10, -2, -14, -12, -6, -15);
+      ctx.bezierCurveTo(-1, -17, 0, -11, 0, -10);
+      ctx.bezierCurveTo(0, -11, 1, -17, 6, -15);
+      ctx.bezierCurveTo(14, -12, 10, -2, 0, 6);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawAuroraWaves(warmth) {
+      ctx.save();
+      const waveCount = 2;
+      for (let w = 0; w < waveCount; w++) {
+        const grad = ctx.createLinearGradient(0, ch * 0.14, cw, ch * 0.52);
+        grad.addColorStop(0, `rgba(255, 94, 144, ${0.06 + warmth * 0.08})`);
+        grad.addColorStop(0.5, `rgba(167, 139, 250, ${0.07 + warmth * 0.06})`);
+        grad.addColorStop(1, `rgba(255, 217, 132, ${0.05 + warmth * 0.1})`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        const baseY = ch * (0.28 + w * 0.09);
+        ctx.moveTo(0, baseY);
+        for (let x = 0; x <= cw; x += 48) {
+          const dy = Math.sin(x * 0.0045 + totalClock * (0.45 + w * 0.2) + w * 2) * 32;
+          ctx.lineTo(x, baseY + dy);
+        }
+        ctx.lineTo(cw, baseY + 120);
+        ctx.lineTo(0, baseY + 120);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawPastStormCloud(x, groundY, scale, alpha, showLabel) {
+      if (alpha <= 0.02) return;
+      ctx.save();
+      ctx.translate(x, groundY);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = alpha;
+
+      // Swirling misty shadow silhouette instead of rigid cartoon box
+      const puffDrift = Math.sin(totalClock * 1.4) * 4;
+      const halo = ctx.createRadialGradient(0, -135, 10, 0, -135, 115);
+      halo.addColorStop(0, "rgba(18, 10, 38, 0.92)");
+      halo.addColorStop(0.65, "rgba(35, 14, 54, 0.55)");
+      halo.addColorStop(1, "rgba(12, 8, 28, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(0, -135, 115, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(10, 6, 22, 0.9)";
+      ctx.beginPath();
+      ctx.moveTo(-58, 0);
+      ctx.quadraticCurveTo(-52, -110, -28 + puffDrift, -165);
+      ctx.quadraticCurveTo(0, -205, 28 + puffDrift, -165);
+      ctx.quadraticCurveTo(52, -110, 58, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // Faint worried memory mist label
+      if (showLabel > 0.05) {
+        ctx.globalAlpha = alpha * showLabel;
+        ctx.font = "800 12px 'Cinzel', serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(255, 190, 157, 0.78)";
+        ctx.fillText("OLD WOUNDS", 0, -206);
+      }
+      ctx.restore();
+    }
+
+    function drawMemoryRibbon(x1, y1, x2, y2, dissolveT, textLabel) {
+      const alpha = 1 - clamp01((dissolveT - 0.2) / 0.8);
+      if (alpha <= 0.02) return;
+      ctx.save();
+      ctx.globalAlpha = alpha * 0.85;
+      const mx = lerp(x1, x2, 0.5);
+      const my = lerp(y1, y2, 0.5) + 22 + dissolveT * 40;
+
+      const grad = ctx.createLinearGradient(x1, y1, x2, y2);
+      grad.addColorStop(0, "rgba(190, 60, 110, 0.35)");
+      grad.addColorStop(1, dissolveT > 0.25 ? "rgba(255, 217, 132, 0.85)" : "rgba(251, 113, 133, 0.85)");
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2.4;
+      ctx.setLineDash([7, 5]);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.quadraticCurveTo(mx, my, x2, y2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (textLabel && dissolveT < 0.45) {
+        ctx.globalAlpha = alpha * (1 - dissolveT * 2);
+        ctx.font = "600 11px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = "#fda4af";
+        ctx.textAlign = "center";
+        ctx.fillText(textLabel, mx, my - 9);
+      }
+      ctx.restore();
+    }
+
+    function drawPromiseRingEmblem(x, y, scale, titleText, subText, glow) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      const g = ctx.createRadialGradient(0, 0, 4, 0, 0, 56);
+      g.addColorStop(0, `rgba(255, 217, 132, ${0.42 * glow})`);
+      g.addColorStop(0.55, `rgba(255, 94, 144, ${0.22 * glow})`);
+      g.addColorStop(1, "rgba(255, 94, 144, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(0, 0, 56, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Golden infinity ring
+      ctx.strokeStyle = "#ffd984";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, 26, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(255, 190, 157, 0.7)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, 32, totalClock * 0.9, totalClock * 0.9 + Math.PI * 1.4);
+      ctx.stroke();
+
+      drawHeartShape(0, 1, 0.68, "#ff6b96", glow);
+
+      ctx.restore();
+
+      if (titleText) {
+        ctx.save();
+        ctx.globalAlpha = glow;
+        ctx.font = "800 11px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#ffe6b3";
+        ctx.fillText(titleText, x, y + 52 * scale);
+        if (subText) {
+          ctx.font = "500 10px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillStyle = "rgba(255, 232, 224, 0.76)";
+          ctx.fillText(subText, x, y + 67 * scale);
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawCrownAbove(x, y, scale, alpha) {
+      if (alpha <= 0.02) return;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = "#ffd984";
+      ctx.fillStyle = "rgba(255, 217, 132, 0.26)";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-13, 6);
+      ctx.lineTo(-15, -6);
+      ctx.lineTo(-5, 0);
+      ctx.lineTo(0, -10);
+      ctx.lineTo(5, 0);
+      ctx.lineTo(15, -6);
+      ctx.lineTo(13, 6);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawCharacter(opts) {
+      const {
+        x, groundY, scale, isGirl, facing,
+        mood, pose, reachAmount, blink,
+        outlineColor, bodyTint, shoeColor, labelName, crownAlpha, heartLantern
+      } = opts;
+
+      ctx.save();
+      ctx.translate(x, groundY);
+      ctx.scale(scale, scale);
+
+      const sDir = facing;
+      const breath = Math.sin(totalClock * 2.3 + (isGirl ? 0 : 1.4)) * 1.6;
+
+      // Ambient warm halo around character
+      const aura = ctx.createRadialGradient(0, -76, 6, 0, -76, 68);
+      aura.addColorStop(0, isGirl ? "rgba(255, 158, 109, 0.18)" : "rgba(125, 211, 252, 0.18)");
+      aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(0, -76, 68, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ground reflection ellipse
+      ctx.fillStyle = isGirl ? "rgba(255, 158, 109, 0.14)" : "rgba(125, 211, 252, 0.14)";
+      ctx.beginPath();
+      ctx.ellipse(0, 4, 24, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      let hipY = -52;
+      let torsoTopY = -104 + breath;
+      let headY = -128 + breath;
+      let headX = sDir * 2;
+
+      if (pose === "sit") {
+        hipY = -30;
+        torsoTopY = -82 + breath;
+        headY = -106 + breath;
+        ctx.fillStyle = "#191334";
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-16, -34, 34, 34, 9);
+        ctx.fill();
+        ctx.stroke();
+      } else if (pose === "kneel") {
+        hipY = -36;
+        torsoTopY = -88 + breath;
+        headY = -112 + breath;
+      }
+
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      const drawLimb = (x1, y1, x2, y2, w) => {
+        ctx.strokeStyle = bodyTint || "#0b081b";
+        ctx.lineWidth = w + 3.4;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        ctx.strokeStyle = outlineColor;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      };
+
+      if (pose === "sit") {
+        drawLimb(-4, hipY, sDir * 16, -18, 9);
+        drawLimb(sDir * 16, -18, sDir * 14, -3, 8.5);
+        ctx.fillStyle = shoeColor;
+        ctx.beginPath();
+        ctx.ellipse(sDir * 18, -2, 8, 4.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (pose === "kneel") {
+        drawLimb(-sDir * 5, hipY, -sDir * 14, -14, 9);
+        drawLimb(-sDir * 14, -14, -sDir * 26, -3, 8.5);
+        drawLimb(sDir * 5, hipY, sDir * 18, -20, 9);
+        drawLimb(sDir * 18, -20, sDir * 17, -3, 8.5);
+        ctx.fillStyle = shoeColor;
+        ctx.beginPath();
+        ctx.ellipse(sDir * 21, -2, 8.5, 4.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        drawLimb(-5, hipY, -7, -2, 9);
+        drawLimb(5, hipY, 7, -2, 9);
+        ctx.fillStyle = shoeColor;
+        ctx.beginPath();
+        ctx.ellipse(-7 + sDir * 4, -2, 8.5, 4, 0, 0, Math.PI * 2);
+        ctx.ellipse(7 + sDir * 4, -2, 8.5, 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Flowing silky ponytail / hair for Vanshika
+      if (isGirl) {
+        const sway = Math.sin(totalClock * 2.1) * 3.5;
+        ctx.save();
+        ctx.translate(headX - sDir * 19, headY - 3);
+        ctx.fillStyle = bodyTint || "#0b081b";
+        ctx.strokeStyle = outlineColor;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(-sDir * 19, -4 + sway * 0.4, -sDir * 21, 26 + sway);
+        ctx.quadraticCurveTo(-sDir * 10, 30 + sway, -sDir * 4, 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Styled warm gradient torso
+      const torsoGrad = ctx.createLinearGradient(0, torsoTopY, 0, hipY);
+      torsoGrad.addColorStop(0, isGirl ? "#22102c" : "#0e1936");
+      torsoGrad.addColorStop(1, "#090616");
+      ctx.fillStyle = torsoGrad;
+      ctx.strokeStyle = outlineColor;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.roundRect(-13, torsoTopY, 26, hipY - torsoTopY + 7, 13);
+      ctx.fill();
+      ctx.stroke();
+
+      // Synced beating chest heart
+      const beatScale = 0.72 + 0.28 * Math.sin(totalClock * 4.8);
+      drawHeartShape(sDir * 2, torsoTopY + 18, 0.36 * beatScale, isGirl ? "#ff6b96" : "#7dd3fc", (mood === "sad" && isGirl) ? 0.38 : 0.85);
+
+      // Head
+      ctx.fillStyle = isGirl ? "#190c24" : "#0d1630";
+      ctx.strokeStyle = outlineColor;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(headX, headY, 21.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Soft Birthday Crown when happy/crowned
+      if (isGirl && crownAlpha > 0.05) {
+        drawCrownAbove(headX - sDir * 1, headY - 27, 0.9, crownAlpha);
+      }
+
+      // Expressive Big Eyes + Soft Blush
+      const eyeOffsetX = sDir * 6.5;
+      if (mood === "happy" || mood === "love" || mood === "hopeful") {
+        ctx.fillStyle = "rgba(255, 107, 150, 0.28)";
+        ctx.beginPath();
+        ctx.ellipse(headX + eyeOffsetX + sDir * 6, headY + 6, 4.5, 2.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const drawEye = (ex, ey, r) => {
+        if (blink > 0.7) {
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(ex - r, ey);
+          ctx.lineTo(ex + r, ey);
+          ctx.stroke();
+          return;
+        }
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.ellipse(ex, ey, r, r * 1.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const px = ex + sDir * 1.8;
+        const py = mood === "sad" ? ey + 1.5 : ey;
+        ctx.fillStyle = "#090616";
+        ctx.beginPath();
+        ctx.arc(px, py, r * 0.56, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(px - 1.1, py - 1.3, r * 0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = outlineColor;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        if (mood === "sad") {
+          ctx.moveTo(ex - r, ey - r - 2);
+          ctx.lineTo(ex + r, ey - r + 1.5);
+        } else {
+          ctx.arc(ex, ey - r - 1.6, r * 0.9, Math.PI * 1.15, Math.PI * 1.85);
+        }
+        ctx.stroke();
+      };
+
+      drawEye(headX + eyeOffsetX - 5.5, headY - 3, 5);
+      drawEye(headX + eyeOffsetX + 6.5, headY - 3, 4.7);
+
+      // Smile / Mouth
+      ctx.strokeStyle = "#fff5ec";
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      const mx = headX + eyeOffsetX + 0.5;
+      const my = headY + 9.5;
+      if (mood === "sad") {
+        ctx.arc(mx, my + 4, 5.2, Math.PI * 1.15, Math.PI * 1.85);
+      } else if (mood === "neutral") {
+        ctx.moveTo(mx - 4, my + 1);
+        ctx.lineTo(mx + 4, my + 1);
+      } else if (mood === "hopeful") {
+        ctx.arc(mx, my - 1, 5, 0.15 * Math.PI, 0.85 * Math.PI);
+      } else {
+        ctx.arc(mx, my - 2, 6.4, 0.12 * Math.PI, 0.88 * Math.PI);
+      }
+      ctx.stroke();
+
+      // Reached arm
+      const reach = clamp01(reachAmount || 0);
+      const shoulderY = torsoTopY + 12;
+      const elbowX = lerp(sDir * 4, sDir * 22, reach);
+      const elbowY = lerp(shoulderY + 20, shoulderY + 6, reach);
+      const handX = lerp(sDir * 6, sDir * 40, reach);
+      const handY = lerp(shoulderY + 34, shoulderY + 2, reach);
+
+      drawLimb(0, shoulderY, elbowX, elbowY, 7.5);
+      drawLimb(elbowX, elbowY, handX, handY, 7);
+
+      // Rakesh's warm golden lantern heart in his hand
+      if (heartLantern > 0.05) {
+        const lg = ctx.createRadialGradient(handX, handY, 2, handX, handY, 34);
+        lg.addColorStop(0, `rgba(255, 217, 132, ${0.72 * heartLantern})`);
+        lg.addColorStop(1, "rgba(255, 107, 150, 0)");
+        ctx.fillStyle = lg;
+        ctx.beginPath();
+        ctx.arc(handX, handY, 34, 0, Math.PI * 2);
+        ctx.fill();
+        drawHeartShape(handX, handY + 1, 0.55, "#ffd984", heartLantern);
+      }
+
+      if (labelName) {
+        ctx.font = "700 11px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = outlineColor;
+        ctx.textAlign = "center";
+        ctx.fillText(labelName, 0, 21);
+      }
+
+      const worldHandX = x + handX * scale;
+      const worldHandY = groundY + handY * scale;
+      const worldAnkleX = x + (-sDir * 10) * scale;
+      const worldAnkleY = groundY - 8 * scale;
+      const worldEyeX = x + (headX + eyeOffsetX + 3) * scale;
+      const worldEyeY = groundY + (headY + 2) * scale;
+
+      ctx.restore();
+
+      return { handX: worldHandX, handY: worldHandY, ankleX: worldAnkleX, ankleY: worldAnkleY, eyeX: worldEyeX, eyeY: worldEyeY };
+    }
+
+    function drawConstellationHeart(cx, cy, size, progress) {
+      if (progress <= 0.05) return;
+      ctx.save();
+      ctx.globalAlpha = easeOutCubic(progress) * 0.88;
+      ctx.strokeStyle = "#ffd984";
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 5]);
+      ctx.beginPath();
+      const steps = 42;
+      for (let i = 0; i <= Math.floor(steps * progress); i++) {
+        const a = (i / steps) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(a), 3);
+        const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+        const px = cx + hx * size;
+        const py = cy + hy * size;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (progress > 0.7) {
+        ctx.font = "700 12px 'Cinzel', serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#ffe6b3";
+        ctx.fillText("R ♥ V • ALWAYS", cx, cy + 2);
+      }
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       MAIN 60FPS RENDER LOOP
+       ========================================================================= */
+    let beatTriggered = { a: false, b: false, c: false };
+    let lastHeartSpawn = 0;
+    let lastTearSpawn = 0;
+
+    function renderFrame(ts) {
+      if (!lastFrameTs) lastFrameTs = ts;
+      const dt = Math.min(0.05, (ts - lastFrameTs) / 1000);
+      lastFrameTs = ts;
+      totalClock += dt;
+
+      const scene = SCENES[currentSceneIdx];
+      if (isPlaying && currentSceneIdx < SCENES.length - 1) {
+        sceneElapsed += dt * 1000;
+        const fill = document.getElementById("seg-fill-" + currentSceneIdx);
+        if (fill) fill.style.width = clamp01(sceneElapsed / scene.duration) * 100 + "%";
+        if (sceneElapsed >= scene.duration) {
+          currentSceneIdx++;
+          sceneElapsed = 0;
+          beatTriggered = { a: false, b: false, c: false };
+          updateSceneChrome(currentSceneIdx);
+        }
+      }
+
+      const t = currentSceneIdx === SCENES.length - 1 ? 1 : clamp01(sceneElapsed / scene.duration);
+      const warmth = clamp01((currentSceneIdx + t - 0.8) / 5.2);
+
+      // 1. Aurora Twilight -> Golden 12 Dec Sunrise Sky
+      const topSky = lerpColor([7, 8, 26], [30, 11, 48], warmth);
+      const midSky = lerpColor([22, 23, 58], [94, 32, 74], warmth);
+      const horSky = lerpColor([44, 38, 72], [255, 168, 118], Math.pow(warmth, 1.35));
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, ch * 0.78);
+      skyGrad.addColorStop(0, topSky);
+      skyGrad.addColorStop(0.58, midSky);
+      skyGrad.addColorStop(1, horSky);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      drawAuroraWaves(warmth);
+
+      // Sunrise Glow in final acts
+      const sunVis = currentSceneIdx >= 4 ? (currentSceneIdx === 4 ? easeOutCubic(t) * 0.75 : 1) : 0.14;
+      const sunY = lerp(ch * 0.77, ch * 0.6, currentSceneIdx >= 5 ? 1 : t);
+      const sunHalo = ctx.createRadialGradient(cw * 0.5, sunY, 10, cw * 0.5, sunY, Math.min(cw, ch) * 0.44);
+      sunHalo.addColorStop(0, `rgba(255, 224, 152, ${0.72 * sunVis})`);
+      sunHalo.addColorStop(0.45, `rgba(255, 120, 155, ${0.32 * sunVis})`);
+      sunHalo.addColorStop(1, "rgba(255, 120, 155, 0)");
+      ctx.fillStyle = sunHalo;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Stars
+      for (let i = 0; i < stars.length; i++) {
+        const st = stars[i];
+        const a = (0.25 + 0.58 * (0.5 + 0.5 * Math.sin(totalClock * st.speed + st.phase))) * (1 - warmth * 0.42);
+        ctx.fillStyle = `rgba(255, 246, 232, ${a})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Mirror Water / Ground Horizon
+      const groundY = ch * (currentSceneIdx === 6 ? 0.63 : 0.76);
+      const dockGrad = ctx.createLinearGradient(0, groundY, 0, ch);
+      dockGrad.addColorStop(0, lerpColor([16, 18, 42], [62, 24, 52], warmth));
+      dockGrad.addColorStop(1, "#05030d");
+      ctx.fillStyle = dockGrad;
+      ctx.fillRect(0, groundY, cw, ch - groundY);
+
+      ctx.fillStyle = `rgba(255, 200, 165, ${0.18 + warmth * 0.34})`;
+      ctx.fillRect(0, groundY, cw, 2);
+
+      // 2. Scene Choreography
+      const baseScale = Math.min(1.12, Math.max(0.72, cw / 720));
+      const blink = Math.sin(totalClock * 1.45) > 0.96 ? 1 : 0;
+
+      if (currentSceneIdx === 0) {
+        const pastX = cw * 0.21;
+        const girlX = cw * 0.48;
+        const boyX = cw * 0.68;
+
+        drawPastStormCloud(pastX, groundY, baseScale, 0.94, 1);
+        const gA = drawCharacter({
+          x: girlX, groundY, scale: baseScale, isGirl: true, facing: 1,
+          mood: "sad", pose: "stand", reachAmount: 0.3, blink,
+          outlineColor: "#ff9e6d", shoeColor: "#f97316", labelName: "Vanshika"
+        });
+        drawCharacter({
+          x: boyX, groundY, scale: baseScale, isGirl: false, facing: -1,
+          mood: "hopeful", pose: "stand", reachAmount: 0.55, blink,
+          outlineColor: "#7dd3fc", shoeColor: "#e2e8f0", labelName: "Rakesh", heartLantern: 0.85
+        });
+
+        drawMemoryRibbon(pastX + 24 * baseScale, groundY - 96 * baseScale, gA.handX - 18, gA.handY, 0, "Old Broken Promises");
+        drawMemoryRibbon(pastX + 34 * baseScale, groundY - 14 * baseScale, gA.ankleX, gA.ankleY, 0, "Fear of Being Left");
+      } else if (currentSceneIdx === 1) {
+        if (t < 0.5) {
+          setCaption("THE THOUGHT YOU HIDE BEHIND YOUR SMILE", "WHAT IF YOU CHANGE LIKE EVERYONE ELSE?", "Even when we love truly, your heart still worries: what if one day you leave me alone too?");
+          const gA = drawCharacter({
+            x: cw * 0.5, groundY: groundY + 16, scale: baseScale * 1.4, isGirl: true, facing: 1,
+            mood: "sad", pose: "stand", reachAmount: 0.14, blink: 0,
+            outlineColor: "#ff9e6d", shoeColor: "#f97316", labelName: "Vanshika"
+          });
+          if (totalClock - lastTearSpawn > 0.52) {
+            lastTearSpawn = totalClock;
+            spawnTear(gA.eyeX, gA.eyeY + 3);
+          }
+        } else {
+          setCaption("MY ANSWER FROM THE HEART", "LOOK AT ME — I AM NOT GOING ANYWHERE.", "People who leave never loved you the way I do. My place is right here beside you, Vanshika.");
+          drawCharacter({
+            x: cw * 0.5, groundY: groundY + 16, scale: baseScale * 1.4, isGirl: false, facing: -1,
+            mood: "happy", pose: "stand", reachAmount: 0.55, blink,
+            outlineColor: "#7dd3fc", shoeColor: "#e2e8f0", labelName: "Rakesh", heartLantern: 1
+          });
+        }
+      } else if (currentSceneIdx === 2) {
+        if (t < 0.34) {
+          setCaption("3RD MARCH • WHEN YOU DIDN'T EVEN KNOW ME", "I WORRIED FOR YOUR SADNESS FIRST.", "Near the gym & More Shop, seeing your quiet pain made me want to protect your smile forever.");
+        } else if (t < 0.68) {
+          setCaption("14 GYM EVENINGS • WITHOUT EXPECTING ANYTHING", "I WALKED BEHIND YOU JUST FOR YOUR SAFETY.", "Fourteen evenings walking 10 steps behind till the main road — because your safety meant everything.");
+        } else {
+          setCaption("17TH SEPTEMBER • THE DAY YOU TRUSTED ME", "YOU DIDN'T JUST SAY YES — YOU GAVE ME YOUR HEART.", "Since that day, choosing you every morning and every night became my life's biggest blessing.");
+        }
+
+        const pastX = cw * 0.19;
+        const girlX = cw * 0.45;
+        const boyX = cw * 0.65;
+        const girlMood = t < 0.38 ? "sad" : t < 0.7 ? "neutral" : "hopeful";
+
+        drawPastStormCloud(pastX, groundY, baseScale, lerp(0.88, 0.5, t), 1 - t * 0.5);
+        const gA = drawCharacter({
+          x: girlX, groundY, scale: baseScale, isGirl: true, facing: 1,
+          mood: girlMood, pose: "stand", reachAmount: lerp(0.15, 0.45, t), blink,
+          outlineColor: "#ff9e6d", shoeColor: "#f97316", labelName: "Vanshika"
+        });
+        drawCharacter({
+          x: boyX, groundY, scale: baseScale, isGirl: false, facing: -1,
+          mood: "happy", pose: "sit", reachAmount: 0.42, blink,
+          outlineColor: "#7dd3fc", shoeColor: "#e2e8f0", labelName: "Rakesh", heartLantern: 0.9
+        });
+        drawMemoryRibbon(pastX + 24 * baseScale, groundY - 96 * baseScale, gA.handX - 16, gA.handY, t * 0.35, "Old Doubts Fading");
+      } else if (currentSceneIdx === 3) {
+        const spacing = Math.min(205, cw * 0.29);
+        const cy = ch * 0.52;
+        const a1 = easeOutCubic(clamp01(t * 2.5));
+        const a2 = easeOutCubic(clamp01((t - 0.18) * 2.5));
+        const a3 = easeOutCubic(clamp01((t - 0.36) * 2.5));
+
+        if (a1 > 0.05) {
+          if (!beatTriggered.a) { beatTriggered.a = true; spawnBurst(cw * 0.5 - spacing, cy, "#ffd984", 16); }
+          drawPromiseRingEmblem(cw * 0.5 - spacing, cy + Math.sin(totalClock * 2.1) * 6, a1 * 1.05, "STAY IN EVERY STORM", "Fix problems, never leave", a1);
+        }
+        if (a2 > 0.05) {
+          if (!beatTriggered.b) { beatTriggered.b = true; spawnBurst(cw * 0.5, cy - 16, "#ff8cb2", 18); }
+          drawPromiseRingEmblem(cw * 0.5, cy - 16 + Math.sin(totalClock * 2.1 + 1) * 6, a2 * 1.12, "PURE LOYALTY", "Zero secrets, only yours", a2);
+        }
+        if (a3 > 0.05) {
+          if (!beatTriggered.c) { beatTriggered.c = true; spawnBurst(cw * 0.5 + spacing, cy, "#ffd984", 16); }
+          drawPromiseRingEmblem(cw * 0.5 + spacing, cy + Math.sin(totalClock * 2.1 + 2) * 6, a3 * 1.05, "GUARD YOUR PEACE", "Your smile first, always", a3);
+        }
+      } else if (currentSceneIdx === 4) {
+        const pastX = cw * 0.18;
+        const girlX = cw * 0.58;
+        const boyX = cw * 0.42;
+        const dissolve = clamp01((t - 0.14) / 0.58);
+        const pastFade = 1 - easeInOutCubic(clamp01((t - 0.42) / 0.5));
+
+        if (dissolve > 0.45 && !beatTriggered.a) {
+          beatTriggered.a = true;
+          spawnBurst(girlX - 20 * baseScale, groundY - 80 * baseScale, "#ffd984", 26);
+          spawnBurst(pastX, groundY - 120 * baseScale, "#ff8cb2", 24);
+        }
+
+        drawPastStormCloud(pastX, groundY, baseScale * lerp(1, 0.35, 1 - pastFade), pastFade, pastFade);
+        const gA = drawCharacter({
+          x: girlX, groundY, scale: baseScale, isGirl: true, facing: -1,
+          mood: dissolve > 0.45 ? "happy" : "hopeful", pose: "stand",
+          reachAmount: lerp(0.2, 0.72, dissolve), blink,
+          outlineColor: "#ff9e6d", shoeColor: "#f97316", labelName: "Vanshika", crownAlpha: easeOutCubic(clamp01((t - 0.55) / 0.4))
+        });
+        drawCharacter({
+          x: boyX, groundY, scale: baseScale, isGirl: false, facing: 1,
+          mood: "happy", pose: "kneel", reachAmount: 0.94, blink,
+          outlineColor: "#7dd3fc", shoeColor: "#e2e8f0", labelName: "Rakesh", heartLantern: 1
+        });
+        drawMemoryRibbon(pastX + 24 * baseScale, groundY - 96 * baseScale, gA.handX - 10, gA.handY, dissolve, "Gone Forever");
+      } else if (currentSceneIdx === 5 || currentSceneIdx === 6) {
+        const walkProgress = currentSceneIdx === 6 ? 1 : easeInOutCubic(clamp01(t / 0.58));
+        const gap = lerp(104 * baseScale, 42 * baseScale, walkProgress);
+        const boyX = cw * 0.5 - gap * 0.5;
+        const girlX = cw * 0.5 + gap * 0.5;
+
+        drawConstellationHeart(cw * 0.5, groundY - 210 * baseScale, baseScale * 2.15, currentSceneIdx === 6 ? 1 : clamp01(t * 1.4));
+
+        drawCharacter({
+          x: boyX, groundY, scale: baseScale * (currentSceneIdx === 6 ? 0.94 : 1.05),
+          isGirl: false, facing: 1, mood: "love", pose: "stand", reachAmount: 0.96, blink,
+          outlineColor: "#7dd3fc", shoeColor: "#e2e8f0", labelName: "Rakesh", heartLantern: 0.65
+        });
+        drawCharacter({
+          x: girlX, groundY, scale: baseScale * (currentSceneIdx === 6 ? 0.94 : 1.05),
+          isGirl: true, facing: -1, mood: "love", pose: "stand", reachAmount: 0.96, blink,
+          outlineColor: "#ff9e6d", shoeColor: "#f97316", labelName: "Vanshika", crownAlpha: 1
+        });
+
+        if (totalClock - lastHeartSpawn > (promiseSealed ? 0.2 : 0.44)) {
+          lastHeartSpawn = totalClock;
+          spawnHeart(cw * 0.5, groundY - 125 * baseScale, 0.88);
+        }
+      }
+
+      // 3. Soft Rose Petals (Acts IV-VII) & Fireflies
+      if (currentSceneIdx >= 3) {
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vrot * dt;
+          if (p.y > groundY + 12) { p.y = -12; p.x = Math.random() * cw; }
+          if (p.x > cw + 12) p.x = -12;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = "rgba(255, 118, 160, 0.58)";
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      for (let i = 0; i < fireflies.length; i++) {
+        const f = fireflies[i];
+        f.x += f.vx * dt;
+        f.y += f.vy * dt;
+        if (f.y < ch * 0.14) { f.y = groundY + 10; f.x = Math.random() * cw; }
+        if (f.x < 0) f.x = cw;
+        if (f.x > cw) f.x = 0;
+        const glow = 0.28 + 0.58 * (0.5 + 0.5 * Math.sin(totalClock * 3 + f.phase));
+        ctx.fillStyle = `rgba(255, 217, 132, ${glow})`;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = tears.length - 1; i >= 0; i--) {
+        const r = tears[i];
+        r.y += r.vy * dt;
+        r.life -= dt * 0.55;
+        if (r.life <= 0 || r.y > groundY) { tears.splice(i, 1); continue; }
+        ctx.fillStyle = `rgba(147, 197, 253, ${r.life * 0.9})`;
+        ctx.beginPath();
+        ctx.ellipse(r.x, r.y, 2.5, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const p = burstParticles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 120 * dt;
+        p.life -= p.decay * dt;
+        if (p.life <= 0) { burstParticles.splice(i, 1); continue; }
+        ctx.globalAlpha = clamp01(p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      for (let i = floatingHearts.length - 1; i >= 0; i--) {
+        const h = floatingHearts[i];
+        h.y += h.vy * dt;
+        h.x += Math.sin(totalClock * 3 + h.swayPhase) * 16 * dt;
+        h.life -= dt * 0.34;
+        if (h.life <= 0) { floatingHearts.splice(i, 1); continue; }
+        drawHeartShape(h.x, h.y, h.scale, h.hue, clamp01(h.life));
+      }
+
+      requestAnimationFrame(renderFrame);
+    }
+
+    function bootFilm() {
+      if (bootStarted) return;
+      bootStarted = true;
+      buildTimelineUI();
+      initCanvas();
+      updateSceneChrome(0);
+      startPromiseMusic();
+      window.addEventListener("resize", initCanvas);
+      requestAnimationFrame(renderFrame);
+    }
+
+    if (hasActiveVaultSession()) {
+      unlockPromiseFilm(
+        localStorage.getItem(SESSION_NAME_KEY) || sessionStorage.getItem("chat_user_name"),
+        localStorage.getItem(SESSION_PIN_KEY) || sessionStorage.getItem("chat_user_pin")
+      );
+    } else {
+      setTimeout(() => { try { gatePinInput.focus(); } catch (e) {} }, 150);
+    }
+  </script>
+</body>
+</html>

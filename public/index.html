@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="prefetch" href="birthday.html">
   <link rel="prefetch" href="ourstory.html">
+  <link rel="prefetch" href="mypromise.html">
   <link rel="prefetch" href="droneshow.html">
 
   <!-- Critical Fonts: Only load weights we actually use -->
@@ -379,6 +380,11 @@
           <span>💑</span> <span>Our Real Story</span>
         </a>
 
+        <!-- 12 Dec Animated Trust & Forever Promise Film (Hidden until 12 Dec or Admin Release) -->
+        <a id="nav-mypromise-link" href="mypromise.html" onclick="return openVaultExperience(event, 'mypromise.html?embedded=1')" class="hidden btn-glass px-3.5 py-2 rounded-full text-xs font-bold text-rose-200 hover:text-white border-rose-400/60 hover:border-amber-300 items-center gap-1 shadow-md shadow-rose-950/50 cursor-pointer">
+          <span>🤝</span> <span>My Promise</span>
+        </a>
+
         <!-- Sky Drone Show (Protected Private Surprise) -->
         <a id="nav-droneshow-link" href="droneshow.html" onclick="return openVaultExperience(event, 'droneshow.html?embedded=1')" class="btn-glass px-3.5 py-2 rounded-full text-xs font-bold text-amber-200 hover:text-white border-amber-400/50 hover:border-amber-300 flex items-center gap-1 shadow-md shadow-amber-950/40 cursor-pointer">
           <span>✨</span> <span>Sky Drone Show</span>
@@ -388,11 +394,6 @@
         <a href="/admin" target="_blank" class="btn-glass px-3 py-2 rounded-full text-xs font-semibold text-amber-300 hover:text-white">
           📥 Admin Inbox
         </a>
-
-        <!-- Instant Phone Push Alerts Setup -->
-        <button type="button" onclick="openPhoneAlertModal()" class="btn-glass px-3 py-2 rounded-full text-xs font-semibold text-emerald-300 hover:text-white border-emerald-400/40 cursor-pointer" title="Setup Phone Push Notifications">
-          🔔 Alerts
-        </button>
       </div>
     </nav>
 
@@ -446,6 +447,12 @@
         </button>
         <button type="button" onclick="openVaultExperience(event, 'ourstory.html?embedded=1')" class="px-4 py-2.5 rounded-full bg-purple-900/70 border border-pink-400/60 text-pink-100 text-xs font-bold hover:bg-rose-600/80 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer">
           <span>💑</span> <span>Our Real Story (3 Mar → ∞)</span>
+        </button>
+        <button type="button" onclick="openVaultExperience(event, 'mypromise.html?embedded=1')" class="px-4 py-2.5 rounded-full bg-rose-950/80 border border-amber-300/60 text-amber-100 text-xs font-bold hover:bg-rose-600/85 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer">
+          <span>🤝</span> <span>My Promise Film</span>
+        </button>
+        <button type="button" onclick="openBirthdayGrandEntrance(true)" class="px-4 py-2.5 rounded-full bg-amber-400/20 border border-amber-300/70 text-amber-200 text-xs font-bold hover:bg-amber-400/30 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer">
+          <span>🎆</span> <span>Birthday Intro</span>
         </button>
       </div>
     </div>
@@ -4491,6 +4498,167 @@ Rakesh 💕`;
   </div>
 
 
+  <!-- GRAND 12 DECEMBER BIRTHDAY ENTRANCE & 1-BY-1 SURPRISE SHOWCASE -->
+  <div id="bday-grand-entrance" class="fixed inset-0 z-[205] hidden flex-col items-center justify-start overflow-y-auto bg-[#050311] px-4 py-6 sm:py-8">
+    <style>
+      #bday-grand-entrance.flex { display: flex; animation: bdayFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      @keyframes bdayFadeIn { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes bdayCrownFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.06); } }
+      @keyframes bdayOrbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes bdayShimmerText {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      @keyframes bdayCardPop {
+        from { opacity: 0; transform: translateY(22px) scale(0.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .bday-crown-seal {
+        position: relative; width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;
+      }
+      .bday-orbit-ring {
+        position: absolute; inset: 0; border-radius: 999px;
+        border: 2px dashed rgba(255, 217, 132, 0.55);
+        box-shadow: 0 0 28px rgba(255, 107, 150, 0.32), inset 0 0 22px rgba(255, 217, 132, 0.16);
+        animation: bdayOrbitSpin 14s linear infinite;
+      }
+      .bday-crown-emoji { font-size: 40px; animation: bdayCrownFloat 2.8s ease-in-out infinite; filter: drop-shadow(0 0 18px rgba(255, 217, 132, 0.65)); }
+      .bday-shimmer-headline {
+        background: linear-gradient(120deg, #fff5ec 0%, #ffd984 30%, #ff6b96 65%, #fff5ec 100%);
+        background-size: 220% 220%;
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        animation: bdayShimmerText 5.5s ease infinite;
+      }
+      .bday-step-card {
+        opacity: 0;
+        background: linear-gradient(155deg, rgba(24, 12, 48, 0.86), rgba(10, 6, 24, 0.94));
+        border: 1px solid rgba(255, 198, 165, 0.24);
+        backdrop-filter: blur(16px);
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      }
+      #bday-grand-entrance.stage-ready .bday-step-card { animation: bdayCardPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      #bday-grand-entrance.stage-ready .bday-step-card:nth-child(1) { animation-delay: 0.08s; }
+      #bday-grand-entrance.stage-ready .bday-step-card:nth-child(2) { animation-delay: 0.2s; }
+      #bday-grand-entrance.stage-ready .bday-step-card:nth-child(3) { animation-delay: 0.32s; }
+      #bday-grand-entrance.stage-ready .bday-step-card:nth-child(4) { animation-delay: 0.44s; }
+      .bday-step-card:hover { transform: translateY(-4px); border-color: rgba(255, 217, 132, 0.62); }
+      .bday-step-card.is-next {
+        border-color: rgba(255, 217, 132, 0.85);
+        box-shadow: 0 0 32px rgba(255, 107, 150, 0.28), 0 12px 30px rgba(0, 0, 0, 0.5);
+      }
+      .bday-step-card.is-done {
+        border-color: rgba(52, 211, 153, 0.55);
+      }
+    </style>
+
+    <canvas id="bday-entrance-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center my-auto py-2">
+      <!-- Top Row: Music + Skip -->
+      <div class="w-full flex items-center justify-between gap-2 mb-4">
+        <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-[10px] font-black uppercase tracking-widest">
+          🎂 12 December • Royal Birthday Edition
+        </span>
+        <button type="button" onclick="closeBirthdayGrandEntrance()" class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-rose-100 hover:bg-white/20 transition-all cursor-pointer">
+          Enter Vault Home →
+        </button>
+      </div>
+
+      <!-- Stage 1: Animated Crown & Grand Happy Birthday Title -->
+      <div class="bday-crown-seal">
+        <div class="bday-orbit-ring"></div>
+        <div class="bday-crown-emoji">👑</div>
+      </div>
+
+      <p class="font-sacramento text-3xl sm:text-4xl text-rose-300 mb-1 drop-shadow">
+        Happy Birthday My Queen...
+      </p>
+      <h2 class="font-cinzel text-3xl sm:text-5xl md:text-6xl font-black tracking-wide bday-shimmer-headline mb-3">
+        VANSHIKA 💖🎂
+      </h2>
+      <p class="text-xs sm:text-sm text-rose-100/85 max-w-xl leading-relaxed mb-5 px-2">
+        Every year on <strong class="text-amber-300">12th December</strong> the world got a little brighter — because you were born, and from <strong class="text-pink-300">17th September</strong> onward you became my entire universe. Unwrap your 4 birthday surprises one by one below:
+      </p>
+
+      <!-- Progress Badge -->
+      <div id="bday-unwrap-progress" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-950/75 border border-rose-400/45 text-xs font-bold text-amber-200 mb-4 shadow-lg">
+        ✨ Gift Progress: <span id="bday-progress-count">0 / 4</span> Unwrapped
+      </div>
+
+      <!-- Stage 2: Sequential 1-by-1 Surprises Showcase Grid -->
+      <div id="bday-surprises-grid" class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left mb-6">
+        <button type="button" onclick="openBirthdayStep(1, 'birthday.html?embedded=1')" id="bday-card-1" class="bday-step-card is-next rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-black uppercase tracking-wider">Surprise 01</span>
+              <span id="bday-badge-1" class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black uppercase tracking-wider animate-pulse">✨ Start Here</span>
+            </div>
+            <h3 class="font-cinzel font-bold text-base sm:text-lg text-amber-100 mb-1 flex items-center gap-2">
+              <span>🎂</span> <span>3D Birthday Universe</span>
+            </h3>
+            <p class="text-xs text-rose-100/75 leading-relaxed mb-3">
+              5-Chapter 3D Portal, 67 Photo Memories Carousel, Interactive Blow-Candles Cake &amp; Beating 3D Heart.
+            </p>
+          </div>
+          <div class="text-xs font-extrabold text-amber-300 group-hover:translate-x-1 transition-transform">Open Surprise #1 →</div>
+        </button>
+
+        <button type="button" onclick="openBirthdayStep(2, 'ourstory.html?embedded=1')" id="bday-card-2" class="bday-step-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-pink-400/20 border border-pink-300/40 text-pink-200 text-[10px] font-black uppercase tracking-wider">Surprise 02</span>
+              <span id="bday-badge-2" class="px-2.5 py-0.5 rounded-full bg-white/10 text-rose-200 text-[10px] font-bold">Chapter 2</span>
+            </div>
+            <h3 class="font-cinzel font-bold text-base sm:text-lg text-pink-100 mb-1 flex items-center gap-2">
+              <span>💑</span> <span>Our Real Story (3 Mar → ∞)</span>
+            </h3>
+            <p class="text-xs text-rose-100/75 leading-relaxed mb-3">
+              From Hospital nervousness &amp; 14 Gym walks to 17 Sept YES &amp; our eternal future promise.
+            </p>
+          </div>
+          <div class="text-xs font-extrabold text-pink-300 group-hover:translate-x-1 transition-transform">Open Surprise #2 →</div>
+        </button>
+
+        <button type="button" onclick="openBirthdayStep(3, 'mypromise.html?embedded=1')" id="bday-card-3" class="bday-step-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-400/20 border border-rose-300/40 text-rose-200 text-[10px] font-black uppercase tracking-wider">Surprise 03</span>
+              <span id="bday-badge-3" class="px-2.5 py-0.5 rounded-full bg-white/10 text-rose-200 text-[10px] font-bold">Chapter 3</span>
+            </div>
+            <h3 class="font-cinzel font-bold text-base sm:text-lg text-rose-100 mb-1 flex items-center gap-2">
+              <span>🤝</span> <span>My Forever Promise Film</span>
+            </h3>
+            <p class="text-xs text-rose-100/75 leading-relaxed mb-3">
+              An original animated promise showing why you will NEVER be left alone like your past.
+            </p>
+          </div>
+          <div class="text-xs font-extrabold text-rose-300 group-hover:translate-x-1 transition-transform">Open Surprise #3 →</div>
+        </button>
+
+        <button type="button" onclick="openBirthdayStep(4, 'droneshow.html?embedded=1')" id="bday-card-4" class="bday-step-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-purple-400/20 border border-purple-300/40 text-purple-200 text-[10px] font-black uppercase tracking-wider">Surprise 04</span>
+              <span id="bday-badge-4" class="px-2.5 py-0.5 rounded-full bg-white/10 text-rose-200 text-[10px] font-bold">Finale</span>
+            </div>
+            <h3 class="font-cinzel font-bold text-base sm:text-lg text-amber-100 mb-1 flex items-center gap-2">
+              <span>✨</span> <span>Midnight Sky Drone Show</span>
+            </h3>
+            <p class="text-xs text-rose-100/75 leading-relaxed mb-3">
+              Look up at thousands of glowing star-drones spelling our love story across the night sky.
+            </p>
+          </div>
+          <div class="text-xs font-extrabold text-amber-200 group-hover:translate-x-1 transition-transform">Open Surprise #4 →</div>
+        </button>
+      </div>
+
+      <button type="button" onclick="closeBirthdayGrandEntrance()" class="px-6 py-3 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-xl shadow-rose-500/35 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+        💖 Continue To Our Memory Vault Home
+      </button>
+    </div>
+  </div>
+
   <!-- FULLSCREEN 3D EXPERIENCE OVERLAY (Instant Launch + Romantic Love Loader + Mobile/Desktop Autoplay) -->
   <div id="vault-experience-overlay" class="fixed inset-0 z-[220] bg-[#040714] hidden" style="height: 100dvh;">
     <div id="vault-exp-loader" class="vault-exp-loader">
@@ -4505,60 +4673,6 @@ Rakesh 💕`;
       </div>
     </div>
     <iframe id="vault-experience-iframe" class="w-full h-full border-0 block" allow="autoplay; encrypted-media; fullscreen; microphone" title="Private Love Experience"></iframe>
-  </div>
-
-  <!-- 2-WAY PHONE PUSH NOTIFICATIONS SETUP MODAL (Rakesh / Admin Only) -->
-  <div id="phone-alerts-modal" class="fixed inset-0 z-[230] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target===this) closePhoneAlertModal()">
-    <div class="glass-box p-6 max-w-md w-full border border-emerald-400/45 text-left relative shadow-2xl space-y-3.5 max-h-[92dvh] overflow-y-auto">
-      <button type="button" onclick="closePhoneAlertModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
-      <div class="flex items-center gap-3">
-        <span class="text-3xl">🔔</span>
-        <div>
-          <h3 class="font-cinzel text-lg font-bold text-amber-200">2-Way Private Phone Alerts</h3>
-          <p class="text-[11px] text-rose-200/80">Separate encrypted channels — only for You 🤵 &amp; Vanshika 👸</p>
-        </div>
-      </div>
-
-      <div class="p-3 rounded-xl bg-slate-900/80 border border-emerald-500/30 text-xs text-slate-200 space-y-1">
-        <p class="font-bold text-emerald-300">Setup Guide (Free ntfy app):</p>
-        <p>1. Install free <strong class="text-white">ntfy</strong> app (Play Store / App Store) on phone.</p>
-        <p>2. Subscribe to your own secret channel below (keep Doze instant delivery ON).</p>
-      </div>
-
-      <!-- Rakesh Channel -->
-      <div class="p-3 rounded-xl bg-slate-900/60 border border-amber-400/30 space-y-2">
-        <div class="flex items-center justify-between">
-          <label class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">🤵 Your Phone (Alerts from Vanshika)</label>
-          <button type="button" onclick="generateSecretAlertChannel('rakesh')" class="text-[11px] font-bold text-emerald-300 hover:text-emerald-200 underline cursor-pointer">🎲 Generate Secret</button>
-        </div>
-        <div class="flex gap-2">
-          <input type="text" id="phone-alert-topic-input" placeholder="Your secret rv_... channel" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-rose-500/40 text-xs text-white font-mono focus:outline-none focus:border-emerald-400" />
-          <button type="button" onclick="saveAndTestPhoneAlert('rakesh')" class="px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 font-bold text-[11px] cursor-pointer">Test 📱</button>
-        </div>
-      </div>
-
-      <!-- Vanshika Channel -->
-      <div class="p-3 rounded-xl bg-slate-900/60 border border-pink-400/30 space-y-2">
-        <div class="flex items-center justify-between">
-          <label class="text-[11px] font-bold text-pink-300 uppercase tracking-wider">👸 Vanshika's Phone (Alerts from You)</label>
-          <button type="button" onclick="generateSecretAlertChannel('vanshika')" class="text-[11px] font-bold text-pink-300 hover:text-pink-200 underline cursor-pointer">🎲 Generate Secret</button>
-        </div>
-        <div class="flex gap-2">
-          <input type="text" id="phone-alert-vanshika-input" placeholder="Vanshika secret vn_... channel" class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-pink-500/40 text-xs text-white font-mono focus:outline-none focus:border-pink-400" />
-          <button type="button" onclick="saveAndTestPhoneAlert('vanshika')" class="px-3 py-2 rounded-xl bg-pink-500/20 border border-pink-400/50 text-pink-200 font-bold text-[11px] cursor-pointer">Test 💖</button>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="saveAndTestPhoneAlert('both')" class="flex-1 py-2.5 px-4 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg cursor-pointer">
-          💾 Save Both Channels
-        </button>
-        <button type="button" onclick="enableBrowserAlerts()" class="py-2.5 px-4 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-200 font-bold text-xs cursor-pointer">
-          🌐 Browser Alerts
-        </button>
-      </div>
-      <div id="phone-alert-status" class="text-xs text-center min-h-[18px] text-emerald-300 font-semibold"></div>
-    </div>
   </div>
 
   <!-- =====================================================
@@ -4656,6 +4770,9 @@ Rakesh 💕`;
           if (url.indexOf('ourstory') !== -1) {
             lTitle.textContent = 'Opening Our Real Story 💖';
             lSub.textContent = 'Rewinding from 3rd March to Eternity...';
+          } else if (url.indexOf('mypromise') !== -1) {
+            lTitle.textContent = 'Opening My Forever Promise 🤝';
+            lSub.textContent = 'Patience, Honesty & Time for my Queen Vanshika...';
           } else if (url.indexOf('droneshow') !== -1) {
             lTitle.textContent = 'Lighting Up The Night Sky ✨';
             lSub.textContent = 'Arranging thousands of glowing drones for Vanshika...';
@@ -4690,161 +4807,16 @@ Rakesh 💕`;
         iframe.src = 'about:blank';
       }
       hideExperienceLoader();
-      window._pauseBgHearts = false;
-      document.body.style.overflow = '';
-    }
-
-    // Phone Push Notification Setup (Strictly Private — No hardcoded channel in HTML/JS)
-    function getSavedNotifyTopic() {
-      try {
-        return localStorage.getItem('rakesh_ntfy_topic') || '';
-      } catch (e) {
-        return '';
-      }
-    }
-
-    function sendClientPhoneAlertFallback(title, body) {
-      var topic = getSavedNotifyTopic();
-      if (!topic) return;
-      try {
-        fetch('https://ntfy.sh/' + encodeURIComponent(topic), {
-          method: 'POST',
-          headers: { 'Title': String(title || 'Memory Vault').slice(0, 60), 'Priority': 'high', 'Tags': 'heart' },
-          body: String(body || 'New alert').slice(0, 350)
-        }).catch(function() {});
-      } catch (e) {}
-    }
-
-    function generateSecretAlertChannel(role) {
-      var arr = new Uint8Array(10);
-      try {
-        crypto.getRandomValues(arr);
-      } catch (e) {
-        for (var i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
-      }
-      var hex = Array.from(arr, function(b) { return b.toString(16).padStart(2, '0'); }).join('');
-      var isHer = role === 'vanshika';
-      var topic = (isHer ? 'vn_' : 'rv_') + hex;
-      var input = document.getElementById(isHer ? 'phone-alert-vanshika-input' : 'phone-alert-topic-input');
-      if (input) input.value = topic;
-      var status = document.getElementById('phone-alert-status');
-      if (status) {
-        status.textContent = isHer
-          ? '💖 Generated Vanshika secret channel! Subscribe on her phone, then click Save Both.'
-          : '🔒 Generated your secret channel! Subscribe on your phone, then click Save Both.';
-      }
-    }
-
-    async function openPhoneAlertModal() {
-      var modal = document.getElementById('phone-alerts-modal');
-      var rInput = document.getElementById('phone-alert-topic-input');
-      var vInput = document.getElementById('phone-alert-vanshika-input');
-      var status = document.getElementById('phone-alert-status');
-      var pin = (typeof currentChatPin !== 'undefined' && currentChatPin) ? currentChatPin : '';
-      var sender = (typeof currentChatSender !== 'undefined' && currentChatSender) ? currentChatSender : '';
-      if (!pin || !sender.toLowerCase().includes('rakesh')) {
-        alert('🔒 Private Setting: Please log in as Rakesh first to configure phone notifications.');
-        return;
-      }
-      if (rInput) rInput.value = getSavedNotifyTopic();
-      if (vInput) {
-        try { vInput.value = localStorage.getItem('vanshika_ntfy_topic') || ''; } catch (e) {}
-      }
-      if (status) status.textContent = '';
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-      try {
-        var r = await fetch('/api/presence/notify-config', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ pin: pin, sender: sender })
-        });
-        var d = await r.json();
-        if (d && d.success) {
-          if (d.rakeshTopic && rInput && !rInput.value) rInput.value = d.rakeshTopic;
-          if (d.vanshikaTopic && vInput && !vInput.value) vInput.value = d.vanshikaTopic;
-        }
-      } catch (e) {}
-    }
-
-    function closePhoneAlertModal() {
-      var modal = document.getElementById('phone-alerts-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function enableBrowserAlerts() {
-      var status = document.getElementById('phone-alert-status');
-      if (!('Notification' in window)) {
-        if (status) status.textContent = 'Browser notifications unavailable here — use ntfy phone alerts!';
-        return;
-      }
-      Notification.requestPermission().then(function(p) {
-        if (status) {
-          status.textContent = p === 'granted'
-            ? '✅ Browser alerts activated for messages & sky wishes!'
-            : '⚠️ Permission denied in browser — use ntfy app for reliable mobile alerts.';
-        }
-      });
-    }
-
-    async function saveAndTestPhoneAlert(mode) {
-      var rInput = document.getElementById('phone-alert-topic-input');
-      var vInput = document.getElementById('phone-alert-vanshika-input');
-      var status = document.getElementById('phone-alert-status');
-      var rTopic = ((rInput && rInput.value) ? rInput.value : '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-      var vTopic = ((vInput && vInput.value) ? vInput.value : '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-
-      if (!rTopic && !vTopic) {
-        if (status) status.textContent = '⚠️ Please generate or enter at least one secret channel first!';
-        return;
-      }
-      if (rInput) rInput.value = rTopic;
-      if (vInput) vInput.value = vTopic;
-      try {
-        if (rTopic) localStorage.setItem('rakesh_ntfy_topic', rTopic);
-        if (vTopic) localStorage.setItem('vanshika_ntfy_topic', vTopic);
-      } catch (e) {}
-
-      var pin = (typeof currentChatPin !== 'undefined' && currentChatPin) ? currentChatPin : '';
-      var sender = (typeof currentChatSender !== 'undefined' && currentChatSender) ? currentChatSender : 'Rakesh 🤵';
-      if (status) status.textContent = '💖 Saving private channels...';
-
-      try {
-        await fetch('/api/presence/notify-config', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ rakeshTopic: rTopic, vanshikaTopic: vTopic, pin: pin, sender: sender })
-        });
-        if (mode === 'rakesh' || mode === 'vanshika') {
-          var chosen = mode === 'vanshika' ? vTopic : rTopic;
-          var res = await fetch('/api/presence/notify-test', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ target: mode, topic: chosen, pin: pin, sender: sender })
-          });
-          var d = await res.json();
-          if (status) {
-            status.textContent = d && d.success
-              ? (mode === 'vanshika' ? '✅ Test sent to Vanshika\'s ntfy channel!' : '✅ Test sent to your phone ntfy channel!')
-              : '⚠️ Please enter a valid secret channel and subscribe in ntfy first.';
-          }
-        } else {
-          if (status) status.textContent = '✅ Both private alert channels saved securely!';
-        }
-      } catch (e) {
-        if (status) status.textContent = '⚠️ Server unreachable — make sure npm start is running cleanly.';
-      }
+      var ent = document.getElementById('bday-grand-entrance');
+      var entVisible = ent && !ent.classList.contains('hidden');
+      window._pauseBgHearts = Boolean(entVisible);
+      document.body.style.overflow = entVisible ? 'hidden' : '';
     }
 
     window.addEventListener('message', function(ev) {
       if (ev.origin !== window.location.origin || !ev.data) return;
       var t = ev.data.type;
-      if (t === 'CLOSE_EXPERIENCE_OVERLAY' || t === 'CLOSE_DRONE_SHOW') {
+      if (t === 'CLOSE_EXPERIENCE_OVERLAY' || t === 'CLOSE_EXPERIENCE' || t === 'CLOSE_DRONE_SHOW') {
         closeVaultExperience();
       } else if (t === 'TOGGLE_EXPERIENCE_MUSIC' || t === 'TOGGLE_DRONE_MUSIC') {
         if (typeof toggleRomanticMusic === 'function') {
@@ -4859,27 +4831,203 @@ Rakesh 💕`;
 
     window.addEventListener('vault-music-state', syncExperienceMusicState);
 
-    // Hide 12 Dec Birthday & Our Real Story until Dec 12 (or Admin Preview / Early Release)
+    // Hide 12 Dec Birthday & Our Real Story until Dec 12 (or Localhost Testing / Admin Preview / Early Release)
+    window._isBirthdayUnlocked = false;
+    var _bdayEntranceAnimId = null;
+    var _bdayStepsDone = [];
+
+    try {
+      var savedSteps = JSON.parse(localStorage.getItem('vanshika_bday_steps_done') || '[]');
+      if (Array.isArray(savedSteps)) _bdayStepsDone = savedSteps;
+    } catch (e) {}
+
+    function refreshBirthdayStepsUI() {
+      var countEl = document.getElementById('bday-progress-count');
+      if (countEl) countEl.textContent = _bdayStepsDone.length + ' / 4';
+      var nextFound = false;
+      for (var i = 1; i <= 4; i++) {
+        var card = document.getElementById('bday-card-' + i);
+        var badge = document.getElementById('bday-badge-' + i);
+        if (!card || !badge) continue;
+        var done = _bdayStepsDone.indexOf(i) !== -1;
+        card.classList.remove('is-next', 'is-done');
+        if (done) {
+          card.classList.add('is-done');
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[10px] font-bold';
+          badge.textContent = '✓ Unwrapped';
+        } else if (!nextFound) {
+          nextFound = true;
+          card.classList.add('is-next');
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black uppercase tracking-wider animate-pulse';
+          badge.textContent = i === 1 ? '✨ Start Here' : '👉 Open Next';
+        } else {
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-white/10 text-rose-200 text-[10px] font-bold';
+          badge.textContent = i === 4 ? 'Finale' : 'Chapter ' + i;
+        }
+      }
+    }
+
+    function openBirthdayStep(stepNum, url) {
+      if (_bdayStepsDone.indexOf(stepNum) === -1) {
+        _bdayStepsDone.push(stepNum);
+        try { localStorage.setItem('vanshika_bday_steps_done', JSON.stringify(_bdayStepsDone)); } catch (e) {}
+      }
+      refreshBirthdayStepsUI();
+      openVaultExperience(null, url);
+    }
+
+    function startBirthdayEntranceCanvas() {
+      var canvas = document.getElementById('bday-entrance-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var cw = canvas.width = window.innerWidth;
+      var ch = canvas.height = window.innerHeight;
+      var sparks = [];
+      var hearts = [];
+      var lastBurst = 0;
+
+      function burstFirework(bx, by) {
+        var palette = ['#ffd984', '#ff6b96', '#f472b6', '#c084fc', '#fff5ec'];
+        var col = palette[Math.floor(Math.random() * palette.length)];
+        for (var i = 0; i < 38; i++) {
+          var ang = (Math.PI * 2 * i) / 38 + Math.random() * 0.2;
+          var spd = 70 + Math.random() * 170;
+          sparks.push({ x: bx, y: by, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, col: col, size: 1.8 + Math.random() * 2.2 });
+        }
+      }
+
+      burstFirework(cw * 0.28, ch * 0.26);
+      burstFirework(cw * 0.72, ch * 0.24);
+
+      var prevTs = 0;
+      function tick(ts) {
+        var ent = document.getElementById('bday-grand-entrance');
+        if (!ent || ent.classList.contains('hidden')) { _bdayEntranceAnimId = null; return; }
+        if (!prevTs) prevTs = ts;
+        var dt = Math.min(0.05, (ts - prevTs) / 1000);
+        prevTs = ts;
+
+        if (cw !== window.innerWidth || ch !== window.innerHeight) {
+          cw = canvas.width = window.innerWidth;
+          ch = canvas.height = window.innerHeight;
+        }
+
+        ctx.fillStyle = 'rgba(5, 3, 17, 0.22)';
+        ctx.fillRect(0, 0, cw, ch);
+
+        if (ts - lastBurst > 1350) {
+          lastBurst = ts;
+          burstFirework(cw * (0.15 + Math.random() * 0.7), ch * (0.14 + Math.random() * 0.36));
+          hearts.push({ x: cw * (0.1 + Math.random() * 0.8), y: ch + 20, vy: -45 - Math.random() * 45, size: 12 + Math.random() * 10, life: 1 });
+        }
+
+        for (var i = sparks.length - 1; i >= 0; i--) {
+          var p = sparks[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 85 * dt;
+          p.life -= dt * 0.72;
+          if (p.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.col;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+        for (var j = hearts.length - 1; j >= 0; j--) {
+          var h = hearts[j];
+          h.y += h.vy * dt;
+          h.life -= dt * 0.18;
+          if (h.life <= 0 || h.y < -30) { hearts.splice(j, 1); continue; }
+          ctx.save();
+          ctx.translate(h.x, h.y);
+          ctx.globalAlpha = h.life * 0.55;
+          ctx.fillStyle = '#ff6b96';
+          ctx.beginPath();
+          ctx.moveTo(0, h.size * 0.3);
+          ctx.bezierCurveTo(-h.size * 0.5, -h.size * 0.1, -h.size * 0.7, -h.size * 0.6, -h.size * 0.3, -h.size * 0.75);
+          ctx.bezierCurveTo(-h.size * 0.05, -h.size * 0.85, 0, -h.size * 0.55, 0, -h.size * 0.5);
+          ctx.bezierCurveTo(0, -h.size * 0.55, h.size * 0.05, -h.size * 0.85, h.size * 0.3, -h.size * 0.75);
+          ctx.bezierCurveTo(h.size * 0.7, -h.size * 0.6, h.size * 0.5, -h.size * 0.1, 0, h.size * 0.3);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        _bdayEntranceAnimId = requestAnimationFrame(tick);
+      }
+      if (_bdayEntranceAnimId) cancelAnimationFrame(_bdayEntranceAnimId);
+      _bdayEntranceAnimId = requestAnimationFrame(tick);
+    }
+
+    function openBirthdayGrandEntrance(isReplay) {
+      var ent = document.getElementById('bday-grand-entrance');
+      if (!ent) return;
+      try { sessionStorage.setItem('bday_entrance_seen', '1'); } catch (e) {}
+      if (isReplay) {
+        ent.classList.remove('stage-ready');
+      }
+      refreshBirthdayStepsUI();
+      ent.classList.remove('hidden');
+      ent.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      window._pauseBgHearts = true;
+      setTimeout(function() { ent.classList.add('stage-ready'); }, 350);
+      startBirthdayEntranceCanvas();
+    }
+
+    function closeBirthdayGrandEntrance() {
+      var ent = document.getElementById('bday-grand-entrance');
+      if (ent) {
+        ent.classList.add('hidden');
+        ent.classList.remove('flex', 'stage-ready');
+      }
+      if (_bdayEntranceAnimId) {
+        cancelAnimationFrame(_bdayEntranceAnimId);
+        _bdayEntranceAnimId = null;
+      }
+      window._pauseBgHearts = false;
+      document.body.style.overflow = '';
+    }
+
+    function maybeAutoLaunchBirthdayEntrance(fromLogin) {
+      if (!window._isBirthdayUnlocked) return;
+      var loginModal = document.getElementById('name-login-modal');
+      var isLoginVisible = loginModal && loginModal.style.display !== 'none' && !loginModal.classList.contains('hidden');
+      if (isLoginVisible && !fromLogin) return;
+      try {
+        if (!fromLogin && sessionStorage.getItem('bday_entrance_seen') === '1') return;
+      } catch (e) {}
+      openBirthdayGrandEntrance(false);
+    }
+
     function applyBirthdayVisibility(show) {
+      window._isBirthdayUnlocked = Boolean(show);
       var navB = document.getElementById('nav-birthday-link');
       var navS = document.getElementById('nav-ourstory-link');
+      var navP = document.getElementById('nav-mypromise-link');
       var ban = document.getElementById('birthday-dec12-banner');
       if (show) {
         if (navB) { navB.classList.remove('hidden'); navB.classList.add('flex'); }
         if (navS) { navS.classList.remove('hidden'); navS.classList.add('flex'); }
+        if (navP) { navP.classList.remove('hidden'); navP.classList.add('flex'); }
         if (ban) { ban.classList.remove('hidden'); ban.classList.add('flex'); }
+        maybeAutoLaunchBirthdayEntrance(false);
       } else {
         if (navB) { navB.classList.add('hidden'); navB.classList.remove('flex'); }
         if (navS) { navS.classList.add('hidden'); navS.classList.remove('flex'); }
+        if (navP) { navP.classList.add('hidden'); navP.classList.remove('flex'); }
         if (ban) { ban.classList.add('hidden'); ban.classList.remove('flex'); }
       }
     }
 
     async function syncBirthdayFeatureVisibility() {
       var preview = window.location.search.indexOf('bday_preview=1') !== -1;
+      var isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
       var now = new Date();
       var isDec12 = (now.getMonth() === 11 && now.getDate() >= 12) || now.getFullYear() > 2026;
-      if (preview || isDec12) {
+      if (preview || isDec12 || isLocalHost) {
         applyBirthdayVisibility(true);
         return;
       }

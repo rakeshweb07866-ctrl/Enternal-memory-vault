@@ -851,7 +851,7 @@ async function dispatchMessageToCloud(msg) {
     markMessageSent(msg.id);
   }
 
-  // 3. Server Disk Persistence & Mobile Push Trigger
+  // 3. Server Disk Persistence
   try {
     const res = await fetch('/api/messages', {
       method: 'POST',
@@ -863,19 +863,7 @@ async function dispatchMessageToCloud(msg) {
       throw new Error(data.error || 'Message API returned non-success');
     }
     markMessageSent(msg.id);
-    if (!data.notified && typeof sendClientPhoneAlertFallback === 'function') {
-      const sClean = String(msg.sender || '').toLowerCase();
-      if (!sClean.includes('rakesh')) {
-        sendClientPhoneAlertFallback('New Love Message from ' + (msg.sender || 'Vanshika'), msg.message || 'Sent media');
-      }
-    }
   } catch (e) {
-    if (typeof sendClientPhoneAlertFallback === 'function') {
-      const sClean = String(msg.sender || '').toLowerCase();
-      if (!sClean.includes('rakesh')) {
-        sendClientPhoneAlertFallback('New Love Message from ' + (msg.sender || 'Vanshika'), msg.message || 'Sent media');
-      }
-    }
     if (!socket || !socket.connected) {
       offlinePendingQueue.push(msg);
     }
