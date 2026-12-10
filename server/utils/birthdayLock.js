@@ -1,6 +1,6 @@
 // ==========================================
 // 12 DECEMBER BIRTHDAY VISIBILITY CONTROLLER
-// Auto-unlocks on 12 Dec IST, or via Admin / local config toggle
+// Strictly locked until 11 Dec 2026 11:59:59 PM IST (unlocks 12 Dec 00:00:00 AM IST)
 // ==========================================
 
 const fs = require('fs');
@@ -19,35 +19,35 @@ const DATA_DIR = (() => {
 
 const CONFIG_FILE = path.join(DATA_DIR, 'birthday_config.json');
 
-let birthdayReleased = process.env.BIRTHDAY_RELEASED === 'true';
+// 12 December 2026 00:00:00 IST == 11 December 2026 18:30:00 UTC
+const DEC_12_MIDNIGHT_IST_UTC_MS = Date.UTC(2026, 11, 11, 18, 30, 0);
 
-try {
-  if (fs.existsSync(CONFIG_FILE)) {
-    const parsed = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
-    if (parsed && typeof parsed.birthdayReleased === 'boolean') {
-      birthdayReleased = parsed.birthdayReleased;
-    }
-  }
-} catch (e) {}
-
-function isDec12OrLaterIST() {
+function readPersistedFlag() {
+  let flag = process.env.BIRTHDAY_RELEASED === 'true';
   try {
-    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
-    return (now.getMonth() === 11 && now.getDate() >= 12) || now.getFullYear() > 2026;
-  } catch (e) {
-    const now = new Date();
-    return (now.getMonth() === 11 && now.getDate() >= 12) || now.getFullYear() > 2026;
-  }
+    if (fs.existsSync(CONFIG_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
+      if (parsed && typeof parsed.birthdayReleased === 'boolean') {
+        flag = parsed.birthdayReleased;
+      }
+    }
+  } catch (e) {}
+  return flag;
+}
+
+function isDec12OrLaterIST(nowMs) {
+  const t = typeof nowMs === 'number' ? nowMs : Date.now();
+  return t >= DEC_12_MIDNIGHT_IST_UTC_MS;
 }
 
 function getBirthdayStatus() {
   const autoDate = isDec12OrLaterIST();
-  const manual = Boolean(birthdayReleased || process.env.BIRTHDAY_RELEASED === 'true');
-  return { released: autoDate || manual, manualOverride: manual, autoDate };
+  const manual = Boolean(readPersistedFlag() || process.env.BIRTHDAY_RELEASED === 'true');
+  return { released: autoDate || manual, manualOverride: manual, autoDate, lockV: 2 };
 }
 
 function setBirthdayReleased(flag) {
-  birthdayReleased = Boolean(flag);
+  const birthdayReleased = Boolean(flag);
   try {
     if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
     fs.writeFileSync(CONFIG_FILE, JSON.stringify({
@@ -60,5 +60,7 @@ function setBirthdayReleased(flag) {
 
 module.exports = {
   getBirthdayStatus,
-  setBirthdayReleased
+  setBirthdayReleased,
+  isDec12OrLaterIST,
+  DEC_12_MIDNIGHT_IST_UTC_MS
 };

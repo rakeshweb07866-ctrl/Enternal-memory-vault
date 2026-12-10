@@ -2132,9 +2132,19 @@
       return gateSelectedSender;
     }
 
+    function isPageReload() {
+      try {
+        const e = performance.getEntriesByType && performance.getEntriesByType("navigation");
+        if (e && e.length > 0 && e[0].type) return e[0].type === "reload" || e[0].type === "back_forward";
+      } catch (err) {}
+      return false;
+    }
+
     function hasActiveVaultSession() {
-      const savedPin = localStorage.getItem(SESSION_PIN_KEY) || sessionStorage.getItem("chat_user_pin");
-      const savedName = localStorage.getItem(SESSION_NAME_KEY) || sessionStorage.getItem("chat_user_name");
+      const isEmbedded = new URLSearchParams(window.location.search).get("embedded") === "1" || window.self !== window.top;
+      if (!isEmbedded && !isPageReload()) return false;
+      const savedPin = sessionStorage.getItem("chat_user_pin") || sessionStorage.getItem(SESSION_PIN_KEY);
+      const savedName = sessionStorage.getItem("chat_user_name") || sessionStorage.getItem(SESSION_NAME_KEY);
       return Boolean(savedPin && savedName && isKnownValidPin(savedPin));
     }
 
@@ -2144,11 +2154,11 @@
 
       if (senderName && pin) {
         try {
-          localStorage.setItem(SESSION_PIN_KEY, pin);
-          localStorage.setItem(SESSION_NAME_KEY, senderName);
-          localStorage.setItem("chat_user_name", senderName);
+          sessionStorage.setItem(SESSION_PIN_KEY, pin);
+          sessionStorage.setItem(SESSION_NAME_KEY, senderName);
           sessionStorage.setItem("chat_user_name", senderName);
           sessionStorage.setItem("chat_user_pin", pin);
+          localStorage.removeItem(SESSION_PIN_KEY);
         } catch (e) {}
       }
 
@@ -2248,8 +2258,8 @@
 
     if (hasActiveVaultSession()) {
       unlockSkyShow(
-        localStorage.getItem(SESSION_NAME_KEY) || sessionStorage.getItem("chat_user_name"),
-        localStorage.getItem(SESSION_PIN_KEY) || sessionStorage.getItem("chat_user_pin")
+        sessionStorage.getItem("chat_user_name") || sessionStorage.getItem(SESSION_NAME_KEY),
+        sessionStorage.getItem("chat_user_pin") || sessionStorage.getItem(SESSION_PIN_KEY)
       );
     } else {
       setTimeout(() => {

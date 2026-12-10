@@ -266,14 +266,43 @@
   <!-- Interactive Background Canvas for Heart Rain -->
   <canvas id="canvas-container"></canvas>
 
-  <!-- Strict Security Gate: Passcode ALWAYS Required on Every Load -->
+  <!-- Refresh-Only Session Shield: Stay logged in on Page Refresh (F5/Reload), ALWAYS require login on new tab or direct URL entry -->
   <script>
     (function() {
       try {
-        sessionStorage.removeItem('chat_user_pin');
+        // Clear any legacy localStorage auth PINs so opening a new tab/browser NEVER auto-logs in
+        localStorage.removeItem('vault_session_pin');
+        localStorage.removeItem('vault_verified_pin');
+        localStorage.removeItem('chat_user_pin');
         localStorage.removeItem('_mv_auth_key');
-        var fastGate = document.getElementById('auth-fast-gate');
-        if (fastGate) fastGate.remove();
+
+        var navType = 'navigate';
+        try {
+          var entries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+          if (entries && entries.length > 0 && entries[0].type) navType = entries[0].type;
+          else if (performance && performance.navigation) {
+            if (performance.navigation.type === 1) navType = 'reload';
+            else if (performance.navigation.type === 2) navType = 'back_forward';
+          }
+        } catch (e) {}
+
+        var isRefreshOrBack = (navType === 'reload' || navType === 'back_forward');
+        var savedPin = sessionStorage.getItem('chat_user_pin') || sessionStorage.getItem('vault_session_pin');
+        var savedName = sessionStorage.getItem('chat_user_name') || sessionStorage.getItem('vault_session_name');
+
+        if (isRefreshOrBack && savedPin && savedName) {
+          if (!document.getElementById('auth-fast-gate')) {
+            var style = document.createElement('style');
+            style.id = 'auth-fast-gate';
+            style.innerHTML = '#name-login-modal { display: none !important; }';
+            document.head.appendChild(style);
+          }
+        } else {
+          sessionStorage.removeItem('chat_user_pin');
+          sessionStorage.removeItem('vault_session_pin');
+          sessionStorage.removeItem('chat_session_id');
+          sessionStorage.removeItem('bday_entrance_seen');
+        }
       } catch(e) {}
     })();
   </script>
@@ -377,7 +406,7 @@
 
         <!-- Our Real Love Story (Hidden until 12 Dec or Admin Release) -->
         <a id="nav-ourstory-link" href="ourstory.html" onclick="return openVaultExperience(event, 'ourstory.html?embedded=1')" class="hidden btn-glass px-3.5 py-2 rounded-full text-xs font-bold text-pink-200 hover:text-white border-pink-400/60 hover:border-amber-300 items-center gap-1 shadow-md shadow-pink-950/50 cursor-pointer">
-          <span>💑</span> <span>Our Real Story</span>
+          <span>💑</span> <span>Our Journey</span>
         </a>
 
         <!-- 12 Dec Animated Trust & Forever Promise Film (Hidden until 12 Dec or Admin Release) -->
@@ -446,7 +475,7 @@
           <span>→</span>
         </button>
         <button type="button" onclick="openVaultExperience(event, 'ourstory.html?embedded=1')" class="px-4 py-2.5 rounded-full bg-purple-900/70 border border-pink-400/60 text-pink-100 text-xs font-bold hover:bg-rose-600/80 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer">
-          <span>💑</span> <span>Our Real Story (3 Mar → ∞)</span>
+          <span>💑</span> <span>Our Journey(3 Mar → ∞)</span>
         </button>
         <button type="button" onclick="openVaultExperience(event, 'mypromise.html?embedded=1')" class="px-4 py-2.5 rounded-full bg-rose-950/80 border border-amber-300/60 text-amber-100 text-xs font-bold hover:bg-rose-600/85 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer">
           <span>🤝</span> <span>My Promise Film</span>
@@ -4498,50 +4527,105 @@ Rakesh 💕`;
   </div>
 
 
-  <!-- GRAND 12 DECEMBER BIRTHDAY ENTRANCE & 1-BY-1 SURPRISE SHOWCASE -->
-  <div id="bday-grand-entrance" class="fixed inset-0 z-[205] hidden flex-col items-center justify-start overflow-y-auto bg-[#050311] px-4 py-6 sm:py-8">
+  <!-- GRAND 12 DECEMBER AATISHBAAZI FIREWORKS + PORTRAIT + 1-BY-1 SURPRISE SHOWCASE -->
+  <div id="bday-grand-entrance" class="fixed inset-0 z-[205] hidden flex-col items-center justify-start overflow-y-auto bg-[#03020a] px-3 sm:px-4 py-4 sm:py-6">
     <style>
-      #bday-grand-entrance.flex { display: flex; animation: bdayFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      #bday-grand-entrance.flex { display: flex; animation: bdayFadeIn 0.45s ease forwards; }
       @keyframes bdayFadeIn { from { opacity: 0; } to { opacity: 1; } }
-      @keyframes bdayCrownFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.06); } }
+      @keyframes bdayCrownFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.06); } }
       @keyframes bdayOrbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-      @keyframes bdayShimmerText {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
+      @keyframes bdayPhotoBloom {
+        from { opacity: 0; transform: scale(0.68) translateY(18px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
       }
       @keyframes bdayCardPop {
-        from { opacity: 0; transform: translateY(22px) scale(0.96); }
+        from { opacity: 0; transform: translateY(20px) scale(0.96); }
         to { opacity: 1; transform: translateY(0) scale(1); }
       }
-      .bday-crown-seal {
-        position: relative; width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;
+      #bday-prelude-stage {
+        transition: opacity 0.5s ease, transform 0.5s ease;
       }
-      .bday-orbit-ring {
-        position: absolute; inset: 0; border-radius: 999px;
-        border: 2px dashed rgba(255, 217, 132, 0.55);
-        box-shadow: 0 0 28px rgba(255, 107, 150, 0.32), inset 0 0 22px rgba(255, 217, 132, 0.16);
-        animation: bdayOrbitSpin 14s linear infinite;
+      #bday-prelude-stage.done {
+        display: none !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        opacity: 0;
+        pointer-events: none;
+        height: 0;
+        margin: 0;
+        overflow: hidden;
       }
-      .bday-crown-emoji { font-size: 40px; animation: bdayCrownFloat 2.8s ease-in-out infinite; filter: drop-shadow(0 0 18px rgba(255, 217, 132, 0.65)); }
-      .bday-shimmer-headline {
-        background: linear-gradient(120deg, #fff5ec 0%, #ffd984 30%, #ff6b96 65%, #fff5ec 100%);
-        background-size: 220% 220%;
-        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-        animation: bdayShimmerText 5.5s ease infinite;
+      @keyframes bdayMonthPop {
+        0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+        35% { opacity: 1; transform: translateY(0) scale(1.04); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes bdayCountZoom {
+        0% { opacity: 0; transform: scale(2.1); filter: blur(6px); }
+        30% { opacity: 1; transform: scale(1); filter: blur(0px); }
+        85% { opacity: 1; transform: scale(0.96); }
+        100% { opacity: 0.7; transform: scale(0.9); }
+      }
+      .bday-month-anim { animation: bdayMonthPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      .bday-count-anim { animation: bdayCountZoom 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      #bday-reveal-stage {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(18px);
+        transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #bday-grand-entrance.stage-ready #bday-reveal-stage {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      #bday-launching-pill { transition: opacity 0.4s ease; }
+      #bday-grand-entrance.stage-ready #bday-launching-pill,
+      #bday-grand-entrance.in-prelude #bday-launching-pill { opacity: 0; pointer-events: none; height: 0; margin: 0; overflow: hidden; }
+      #bday-grand-entrance.in-prelude #bday-sky-spacer { height: 18px !important; }
+      .bday-portrait-ring {
+        position: relative;
+        width: 146px;
+        height: 146px;
+        margin: 0 auto 10px;
+        border-radius: 999px;
+        padding: 4px;
+        background: linear-gradient(135deg, #ffd984, #ff5e90, #a855f7, #ffd984);
+        box-shadow: 0 0 38px rgba(255, 107, 150, 0.55), 0 0 70px rgba(255, 217, 132, 0.25);
+      }
+      #bday-grand-entrance.stage-ready .bday-portrait-ring {
+        animation: bdayPhotoBloom 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .bday-portrait-orbit {
+        position: absolute;
+        inset: -9px;
+        border-radius: 999px;
+        border: 2px dashed rgba(255, 217, 132, 0.65);
+        animation: bdayOrbitSpin 16s linear infinite;
+        pointer-events: none;
+      }
+      .bday-portrait-crown {
+        position: absolute;
+        top: -22px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 28px;
+        z-index: 4;
+        filter: drop-shadow(0 0 12px rgba(255, 217, 132, 0.85));
+        animation: bdayCrownFloat 2.6s ease-in-out infinite;
       }
       .bday-step-card {
         opacity: 0;
-        background: linear-gradient(155deg, rgba(24, 12, 48, 0.86), rgba(10, 6, 24, 0.94));
-        border: 1px solid rgba(255, 198, 165, 0.24);
-        backdrop-filter: blur(16px);
+        background: linear-gradient(155deg, rgba(20, 10, 42, 0.82), rgba(8, 5, 22, 0.9));
+        border: 1px solid rgba(255, 198, 165, 0.26);
+        backdrop-filter: blur(14px);
         transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       }
-      #bday-grand-entrance.stage-ready .bday-step-card { animation: bdayCardPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-      #bday-grand-entrance.stage-ready .bday-step-card:nth-child(1) { animation-delay: 0.08s; }
-      #bday-grand-entrance.stage-ready .bday-step-card:nth-child(2) { animation-delay: 0.2s; }
-      #bday-grand-entrance.stage-ready .bday-step-card:nth-child(3) { animation-delay: 0.32s; }
-      #bday-grand-entrance.stage-ready .bday-step-card:nth-child(4) { animation-delay: 0.44s; }
+      #bday-grand-entrance.stage-ready .bday-step-card { animation: bdayCardPop 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+      #bday-grand-entrance.stage-ready .bday-step-card:nth-child(1) { animation-delay: 0.15s; }
+      #bday-grand-entrance.stage-ready .bday-step-card:nth-child(2) { animation-delay: 0.27s; }
+      #bday-grand-entrance.stage-ready .bday-step-card:nth-child(3) { animation-delay: 0.39s; }
+      #bday-grand-entrance.stage-ready .bday-step-card:nth-child(4) { animation-delay: 0.51s; }
       .bday-step-card:hover { transform: translateY(-4px); border-color: rgba(255, 217, 132, 0.62); }
       .bday-step-card.is-next {
         border-color: rgba(255, 217, 132, 0.85);
@@ -4554,108 +4638,153 @@ Rakesh 💕`;
 
     <canvas id="bday-entrance-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center my-auto py-2">
-      <!-- Top Row: Music + Skip -->
-      <div class="w-full flex items-center justify-between gap-2 mb-4">
-        <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-[10px] font-black uppercase tracking-widest">
-          🎂 12 December • Royal Birthday Edition
-        </span>
-        <button type="button" onclick="closeBirthdayGrandEntrance()" class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-rose-100 hover:bg-white/20 transition-all cursor-pointer">
-          Enter Vault Home →
+    <div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center pb-6">
+      <!-- Top Bar -->
+      <div class="w-full flex items-center justify-between gap-2 mb-2 flex-wrap">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openBirthdayGrandEntrance(true)" class="px-3 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/45 text-amber-200 text-[11px] font-bold hover:bg-amber-400/25 transition-all cursor-pointer">
+            ↺ Replay Show
+          </button>
+          <button type="button" id="btn-bday-music-toggle" onclick="toggleBirthdaySongMute()" class="px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/50 text-rose-100 text-[11px] font-bold hover:bg-rose-500/30 transition-all cursor-pointer">
+            🔊 Birthday Song On
+          </button>
+        </div>
+        <button type="button" onclick="closeBirthdayGrandEntrance()" class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/25 text-xs font-bold text-rose-100 hover:bg-white/20 transition-all cursor-pointer">
+          Back →
         </button>
       </div>
 
-      <!-- Stage 1: Animated Crown & Grand Happy Birthday Title -->
-      <div class="bday-crown-seal">
-        <div class="bday-orbit-ring"></div>
-        <div class="bday-crown-emoji">👑</div>
-      </div>
+      <!-- STAGE 0: INTERACTIVE CALENDAR MONTHS ROLL + DECEMBER CAME + 3-2-1 COUNTDOWN -->
+      <div id="bday-prelude-stage" class="w-full max-w-2xl mx-auto my-auto py-8 px-4 flex flex-col items-center justify-center min-h-[58vh]">
+        <div id="bday-cal-badge" class="px-4 py-1 rounded-full bg-rose-500/20 border border-rose-400/45 text-rose-200 text-[11px] font-black uppercase tracking-widest mb-4">
+          🗓️ Counting Every Month To You...
+        </div>
 
-      <p class="font-sacramento text-3xl sm:text-4xl text-rose-300 mb-1 drop-shadow">
-        Happy Birthday My Queen...
-      </p>
-      <h2 class="font-cinzel text-3xl sm:text-5xl md:text-6xl font-black tracking-wide bday-shimmer-headline mb-3">
-        VANSHIKA 💖🎂
-      </h2>
-      <p class="text-xs sm:text-sm text-rose-100/85 max-w-xl leading-relaxed mb-5 px-2">
-        Every year on <strong class="text-amber-300">12th December</strong> the world got a little brighter — because you were born, and from <strong class="text-pink-300">17th September</strong> onward you became my entire universe. Unwrap your 4 birthday surprises one by one below:
-      </p>
+        <div id="bday-month-word" class="font-cinzel font-black text-4xl sm:text-6xl md:text-7xl tracking-wider text-amber-200 drop-shadow-[0_0_25px_rgba(255,217,132,0.55)] mb-3">
+          JANUARY
+        </div>
 
-      <!-- Progress Badge -->
-      <div id="bday-unwrap-progress" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-950/75 border border-rose-400/45 text-xs font-bold text-amber-200 mb-4 shadow-lg">
-        ✨ Gift Progress: <span id="bday-progress-count">0 / 4</span> Unwrapped
-      </div>
+        <p id="bday-month-sub" class="font-serif italic text-base sm:text-xl text-rose-100/90 max-w-lg leading-relaxed mb-5 min-h-[32px]">
+          Waiting for the brightest day of the whole year...
+        </p>
 
-      <!-- Stage 2: Sequential 1-by-1 Surprises Showcase Grid -->
-      <div id="bday-surprises-grid" class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left mb-6">
-        <button type="button" onclick="openBirthdayStep(1, 'birthday.html?embedded=1')" id="bday-card-1" class="bday-step-card is-next rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-black uppercase tracking-wider">Surprise 01</span>
-              <span id="bday-badge-1" class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black uppercase tracking-wider animate-pulse">✨ Start Here</span>
-            </div>
-            <h3 class="font-cinzel font-bold text-base sm:text-lg text-amber-100 mb-1 flex items-center gap-2">
-              <span>🎂</span> <span>3D Birthday Universe</span>
-            </h3>
-            <p class="text-xs text-rose-100/75 leading-relaxed mb-3">
-              5-Chapter 3D Portal, 67 Photo Memories Carousel, Interactive Blow-Candles Cake &amp; Beating 3D Heart.
-            </p>
-          </div>
-          <div class="text-xs font-extrabold text-amber-300 group-hover:translate-x-1 transition-transform">Open Surprise #1 →</div>
-        </button>
+        <div id="bday-sweet-tags" class="hidden flex-wrap items-center justify-center gap-2 mb-5">
+          <span class="px-3 py-1 rounded-full bg-rose-500/25 border border-rose-400/50 text-rose-100 text-xs font-bold">💖 My Favorite Person's Birthday</span>
+          <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-bold">❤️ My Love</span>
+          <span class="px-3 py-1 rounded-full bg-pink-500/25 border border-pink-400/50 text-pink-100 text-xs font-bold">👼 My Angel</span>
+          <span class="px-3 py-1 rounded-full bg-purple-500/25 border border-purple-400/50 text-purple-100 text-xs font-bold">💍 My Sweetheart</span>
+        </div>
 
-        <button type="button" onclick="openBirthdayStep(2, 'ourstory.html?embedded=1')" id="bday-card-2" class="bday-step-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="px-2.5 py-0.5 rounded-full bg-pink-400/20 border border-pink-300/40 text-pink-200 text-[10px] font-black uppercase tracking-wider">Surprise 02</span>
-              <span id="bday-badge-2" class="px-2.5 py-0.5 rounded-full bg-white/10 text-rose-200 text-[10px] font-bold">Chapter 2</span>
-            </div>
-            <h3 class="font-cinzel font-bold text-base sm:text-lg text-pink-100 mb-1 flex items-center gap-2">
-              <span>💑</span> <span>Our Real Story (3 Mar → ∞)</span>
-            </h3>
-            <p class="text-xs text-rose-100/75 leading-relaxed mb-3">
-              From Hospital nervousness &amp; 14 Gym walks to 17 Sept YES &amp; our eternal future promise.
-            </p>
-          </div>
-          <div class="text-xs font-extrabold text-pink-300 group-hover:translate-x-1 transition-transform">Open Surprise #2 →</div>
-        </button>
+        <div id="bday-countdown-digit" class="hidden font-cinzel font-black text-7xl sm:text-9xl text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-rose-300 to-pink-500 drop-shadow-[0_0_38px_rgba(255,107,150,0.85)] my-2">
+          3
+        </div>
 
-        <button type="button" onclick="openBirthdayStep(3, 'mypromise.html?embedded=1')" id="bday-card-3" class="bday-step-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-400/20 border border-rose-300/40 text-rose-200 text-[10px] font-black uppercase tracking-wider">Surprise 03</span>
-              <span id="bday-badge-3" class="px-2.5 py-0.5 rounded-full bg-white/10 text-rose-200 text-[10px] font-bold">Chapter 3</span>
-            </div>
-            <h3 class="font-cinzel font-bold text-base sm:text-lg text-rose-100 mb-1 flex items-center gap-2">
-              <span>🤝</span> <span>My Forever Promise Film</span>
-            </h3>
-            <p class="text-xs text-rose-100/75 leading-relaxed mb-3">
-              An original animated promise showing why you will NEVER be left alone like your past.
-            </p>
-          </div>
-          <div class="text-xs font-extrabold text-rose-300 group-hover:translate-x-1 transition-transform">Open Surprise #3 →</div>
-        </button>
-
-        <button type="button" onclick="openBirthdayStep(4, 'droneshow.html?embedded=1')" id="bday-card-4" class="bday-step-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="px-2.5 py-0.5 rounded-full bg-purple-400/20 border border-purple-300/40 text-purple-200 text-[10px] font-black uppercase tracking-wider">Surprise 04</span>
-              <span id="bday-badge-4" class="px-2.5 py-0.5 rounded-full bg-white/10 text-rose-200 text-[10px] font-bold">Finale</span>
-            </div>
-            <h3 class="font-cinzel font-bold text-base sm:text-lg text-amber-100 mb-1 flex items-center gap-2">
-              <span>✨</span> <span>Midnight Sky Drone Show</span>
-            </h3>
-            <p class="text-xs text-rose-100/75 leading-relaxed mb-3">
-              Look up at thousands of glowing star-drones spelling our love story across the night sky.
-            </p>
-          </div>
-          <div class="text-xs font-extrabold text-amber-200 group-hover:translate-x-1 transition-transform">Open Surprise #4 →</div>
+        <button type="button" onclick="skipPreludeToFireworks()" class="mt-4 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold text-rose-100/80 hover:bg-white/20 transition-all cursor-pointer">
+          ⏭️ Skip To Fireworks →
         </button>
       </div>
 
-      <button type="button" onclick="closeBirthdayGrandEntrance()" class="px-6 py-3 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-xl shadow-rose-500/35 hover:scale-105 active:scale-95 transition-all cursor-pointer">
-        💖 Continue To Our Memory Vault Home
-      </button>
+      <!-- Reserved Sky Spacer so Fireworks spell "HAPPY BIRTHDAY" + "V A N S H I K A" + Heart Fireworks clearly in top sky -->
+      <div id="bday-sky-spacer" class="w-full" style="height: clamp(150px, 23vh, 210px); pointer-events: none; transition: height 0.45s ease;"></div>
+
+      <!-- Launching Indicator during ~5s Aatishbaazi Spelling & Heart Fireworks -->
+      <div id="bday-launching-pill" class="mb-3">
+        <button type="button" onclick="revealBirthdayPortraitAndGifts()" class="px-4 py-2 rounded-full bg-slate-950/75 border border-amber-300/45 text-amber-200 text-xs font-bold shadow-lg backdrop-blur-md hover:scale-105 transition-all cursor-pointer">
+          🎆 Fireworks Spelling Your Name &amp; Heart Sky... (Tap to reveal gifts ↓)
+        </button>
+      </div>
+
+      <!-- Stage 2: Her Royal Photo Portrait + 4 One-by-One Surprises (Blooms right after Fireworks spell VANSHIKA!) -->
+      <div id="bday-reveal-stage" class="w-full flex flex-col items-center">
+        <div class="bday-portrait-ring">
+          <div class="bday-portrait-orbit"></div>
+          <div class="bday-portrait-crown">👑</div>
+          <img id="bday-queen-portrait-img" src="assests/latest/vanshika-royal-lehenga.jpeg" alt="Birthday Queen Vanshika"
+            class="w-full h-full object-cover rounded-full border-2 border-slate-950 shadow-2xl transition-opacity duration-500" />
+        </div>
+
+        <p class="font-sacramento text-3xl sm:text-4xl text-amber-300 leading-tight mb-1 drop-shadow">
+          Happy Birthday My Queen Vanshika
+        </p>
+        <p class="text-xs sm:text-sm text-rose-100/90 max-w-xl leading-relaxed mb-4 px-3 bg-slate-950/45 backdrop-blur-sm rounded-xl py-2 border border-white/10">
+          May every firework tonight remind you how brightly you light up my world. Unwrap the <strong class="text-amber-300">4 Birthday Surprises</strong> I crafted only for you:
+        </p>
+
+        <div id="bday-unwrap-progress" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-950/80 border border-rose-400/50 text-xs font-bold text-amber-200 mb-4 shadow-lg">
+          ✨ Gift Progress: <span id="bday-progress-count">0 / 4</span> Unwrapped
+        </div>
+
+        <!-- Sequential 1-by-1 Surprises Showcase Grid -->
+        <div id="bday-surprises-grid" class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left mb-5">
+          <button type="button" onclick="openBirthdayStep(1, 'birthday.html?embedded=1')" id="bday-card-1" class="bday-step-card is-next rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[10px] font-black uppercase tracking-wider">Surprise 01</span>
+                <span id="bday-badge-1" class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black uppercase tracking-wider animate-pulse">✨ Start Here</span>
+              </div>
+              <h3 class="font-cinzel font-bold text-base sm:text-lg text-amber-100 mb-1 flex items-center gap-2">
+                <span>🎂</span> <span>3D Birthday Universe</span>
+              </h3>
+              <p class="text-xs text-rose-100/75 leading-relaxed mb-3">
+                5-Chapter 3D Portal, 67 Photo Memories Carousel, Interactive Blow-Candles Cake &amp; Beating 3D Heart.
+              </p>
+            </div>
+            <div class="text-xs font-extrabold text-amber-300 group-hover:translate-x-1 transition-transform">Open Surprise #1 →</div>
+          </button>
+
+          <button type="button" onclick="openBirthdayStep(2, 'ourstory.html?embedded=1')" id="bday-card-2" class="bday-step-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-pink-400/20 border border-pink-300/40 text-pink-200 text-[10px] font-black uppercase tracking-wider">Surprise 02</span>
+                <span id="bday-badge-2" class="px-2.5 py-0.5 rounded-full bg-white/10 text-rose-200 text-[10px] font-bold">Chapter 2</span>
+              </div>
+              <h3 class="font-cinzel font-bold text-base sm:text-lg text-pink-100 mb-1 flex items-center gap-2">
+                <span>💑</span> <span>Our God's Plan Chapter Started (3 Mar → ∞)</span>
+              </h3>
+              <p class="text-xs text-rose-100/75 leading-relaxed mb-3">
+                From Hospital nervousness &amp; 14 Gym walks to 17 Sept YES &amp; our eternal future promise.
+              </p>
+            </div>
+            <div class="text-xs font-extrabold text-pink-300 group-hover:translate-x-1 transition-transform">Open Surprise #2 →</div>
+          </button>
+
+          <button type="button" onclick="openBirthdayStep(3, 'mypromise.html?embedded=1')" id="bday-card-3" class="bday-step-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-400/20 border border-rose-300/40 text-rose-200 text-[10px] font-black uppercase tracking-wider">Surprise 03</span>
+                <span id="bday-badge-3" class="px-2.5 py-0.5 rounded-full bg-white/10 text-rose-200 text-[10px] font-bold">Chapter 3</span>
+              </div>
+              <h3 class="font-cinzel font-bold text-base sm:text-lg text-rose-100 mb-1 flex items-center gap-2">
+                <span>🤝</span> <span>My Forever Promise Film</span>
+              </h3>
+              <p class="text-xs text-rose-100/75 leading-relaxed mb-3">
+                An original animated promise showing why you will NEVER be left alone like your past.
+              </p>
+            </div>
+            <div class="text-xs font-extrabold text-rose-300 group-hover:translate-x-1 transition-transform">Open Surprise #3 →</div>
+          </button>
+
+          <button type="button" onclick="openBirthdayStep(4, 'droneshow.html?embedded=1')" id="bday-card-4" class="bday-step-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer group">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-purple-400/20 border border-purple-300/40 text-purple-200 text-[10px] font-black uppercase tracking-wider">Surprise 04</span>
+                <span id="bday-badge-4" class="px-2.5 py-0.5 rounded-full bg-white/10 text-rose-200 text-[10px] font-bold">Finale</span>
+              </div>
+              <h3 class="font-cinzel font-bold text-base sm:text-lg text-amber-100 mb-1 flex items-center gap-2">
+                <span>✨</span> <span>Midnight Sky Drone Show</span>
+              </h3>
+              <p class="text-xs text-rose-100/75 leading-relaxed mb-3">
+                Look up at thousands of glowing star-drones spelling our love story across the night sky.
+              </p>
+            </div>
+            <div class="text-xs font-extrabold text-amber-200 group-hover:translate-x-1 transition-transform">Open Surprise #4 →</div>
+          </button>
+        </div>
+
+        <button type="button" onclick="closeBirthdayGrandEntrance()" class="px-6 py-3 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-xl shadow-rose-500/35 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+          💖 Continue To Our Memory Vault Home
+        </button>
+      </div>
     </div>
   </div>
 
@@ -4738,6 +4867,9 @@ Rakesh 💕`;
     function openVaultExperience(event, targetUrl) {
       if (event) event.preventDefault();
       var url = targetUrl || 'birthday.html?embedded=1';
+      if (window.location.search.indexOf('bday_preview=1') !== -1 && url.indexOf('admin_preview=1') === -1) {
+        url += (url.indexOf('?') !== -1 ? '&' : '?') + 'admin_preview=1';
+      }
 
       // Start featured song immediately inside user's tap/click gesture (Mobile & Desktop autoplay)
       try {
@@ -4768,7 +4900,7 @@ Rakesh 💕`;
 
         if (lTitle && lSub) {
           if (url.indexOf('ourstory') !== -1) {
-            lTitle.textContent = 'Opening Our Real Story 💖';
+            lTitle.textContent = 'Opening Our Gods Plan Destination 💖';
             lSub.textContent = 'Rewinding from 3rd March to Eternity...';
           } else if (url.indexOf('mypromise') !== -1) {
             lTitle.textContent = 'Opening My Forever Promise 🤝';
@@ -4876,28 +5008,300 @@ Rakesh 💕`;
       openVaultExperience(null, url);
     }
 
+    var _bdayRevealTimer = null;
+    var _bdayPhotoTimer = null;
+    var _bdayPreludeTimers = [];
+    var _bdaySongMuted = false;
+
+    function resolveBirthdayPlaylistSong() {
+      var list = [];
+      try {
+        if (typeof customLoveSongs !== 'undefined' && Array.isArray(customLoveSongs)) {
+          list = list.concat(customLoveSongs);
+        }
+      } catch (e) {}
+      try {
+        var ls = JSON.parse(localStorage.getItem('love_vault_playlist') || '[]');
+        if (Array.isArray(ls)) list = list.concat(ls);
+      } catch (e) {}
+      try {
+        if (typeof DEFAULT_PRESET_SONGS !== 'undefined' && Array.isArray(DEFAULT_PRESET_SONGS)) {
+          list = list.concat(DEFAULT_PRESET_SONGS);
+        }
+      } catch (e) {}
+
+      for (var i = 0; i < list.length; i++) {
+        var s = list[i];
+        if (!s) continue;
+        var hay = ((s.title || '') + ' ' + (s.artist || '')).toLowerCase();
+        if (hay.indexOf('birthday') !== -1 || hay.indexOf('bday') !== -1 || hay.indexOf('janam') !== -1) {
+          return s;
+        }
+      }
+
+      if (typeof getFeaturedLoveSong === 'function') {
+        var feat = getFeaturedLoveSong();
+        if (feat) return feat;
+      }
+      return list[0] || null;
+    }
+
+    function updateBdayMusicToggleBtn(song) {
+      var btn = document.getElementById('btn-bday-music-toggle');
+      if (!btn) return;
+      if (_bdaySongMuted) {
+        btn.textContent = '🔇 Music Off';
+        return;
+      }
+      var t = (song && song.title) ? song.title : 'Playlist Song';
+      btn.textContent = '🔊 ' + (t.length > 22 ? t.slice(0, 20) + '…' : t);
+    }
+
+    function stopBirthdaySongAudio() {
+      // Nothing synthetic to stop; Vault Jukebox handles playback cleanly
+    }
+
+    function toggleBirthdaySongMute() {
+      _bdaySongMuted = !_bdaySongMuted;
+      if (typeof toggleRomanticMusic === 'function') {
+        toggleRomanticMusic();
+      }
+      var cur = (typeof currentPlayingSong !== 'undefined' && currentPlayingSong) ? currentPlayingSong : resolveBirthdayPlaylistSong();
+      updateBdayMusicToggleBtn(cur);
+    }
+
+    function startBirthdaySongAudio() {
+      var bSong = resolveBirthdayPlaylistSong();
+      updateBdayMusicToggleBtn(bSong);
+      if (_bdaySongMuted) return;
+      try {
+        if (bSong && typeof playLoveSong === 'function') {
+          var alreadySame = typeof isPlayingMusic !== 'undefined' && isPlayingMusic &&
+            typeof currentPlayingSong !== 'undefined' && currentPlayingSong &&
+            currentPlayingSong.id === bSong.id;
+          if (!alreadySame) {
+            playLoveSong(bSong);
+          }
+        } else if (typeof toggleRomanticMusic === 'function' && (typeof isPlayingMusic === 'undefined' || !isPlayingMusic)) {
+          toggleRomanticMusic();
+        }
+      } catch (e) {}
+    }
+
+    function clearPreludeTimers() {
+      for (var i = 0; i < _bdayPreludeTimers.length; i++) clearTimeout(_bdayPreludeTimers[i]);
+      _bdayPreludeTimers = [];
+    }
+
+    function revealBirthdayPortraitAndGifts() {
+      var ent = document.getElementById('bday-grand-entrance');
+      if (ent) ent.classList.add('stage-ready');
+      if (_bdayRevealTimer) { clearTimeout(_bdayRevealTimer); _bdayRevealTimer = null; }
+    }
+
+    var _launchFireworksCallback = null;
+    function skipPreludeToFireworks() {
+      clearPreludeTimers();
+      var ent = document.getElementById('bday-grand-entrance');
+      var pre = document.getElementById('bday-prelude-stage');
+      if (ent) ent.classList.remove('in-prelude');
+      if (pre) pre.classList.add('done');
+      if (typeof _launchFireworksCallback === 'function') _launchFireworksCallback();
+    }
+
     function startBirthdayEntranceCanvas() {
       var canvas = document.getElementById('bday-entrance-canvas');
       if (!canvas) return;
       var ctx = canvas.getContext('2d');
       var cw = canvas.width = window.innerWidth;
       var ch = canvas.height = window.innerHeight;
-      var sparks = [];
-      var hearts = [];
-      var lastBurst = 0;
 
-      function burstFirework(bx, by) {
-        var palette = ['#ffd984', '#ff6b96', '#f472b6', '#c084fc', '#fff5ec'];
-        var col = palette[Math.floor(Math.random() * palette.length)];
-        for (var i = 0; i < 38; i++) {
-          var ang = (Math.PI * 2 * i) / 38 + Math.random() * 0.2;
-          var spd = 70 + Math.random() * 170;
-          sparks.push({ x: bx, y: by, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, col: col, size: 1.8 + Math.random() * 2.2 });
+      var rockets = [];
+      var streakShells = [];
+      var wordParticles = [];
+      var ambientStars = [];
+      var queue = [];
+      var fireworksStarted = false;
+      var fireworksStartTs = 0;
+      var lastAmbientBurst = 0;
+      var lastHeartBurst = 0;
+
+      for (var s = 0; s < 75; s++) {
+        ambientStars.push({ x: Math.random() * cw, y: Math.random() * ch * 0.78, r: 0.6 + Math.random() * 1.5, phase: Math.random() * 6.28 });
+      }
+
+      var off = document.createElement('canvas');
+      var octx = off.getContext('2d');
+      function sampleTextSparks(text, fontPx, targetCx, targetCy, color) {
+        var padW = Math.max(120, Math.ceil(text.length * fontPx * 0.95));
+        var padH = Math.ceil(fontPx * 1.6);
+        off.width = padW;
+        off.height = padH;
+        octx.clearRect(0, 0, padW, padH);
+        octx.font = '900 ' + fontPx + 'px Cinzel, Georgia, serif';
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.fillStyle = '#ffffff';
+        octx.fillText(text, padW * 0.5, padH * 0.5);
+        var img = octx.getImageData(0, 0, padW, padH).data;
+        var pts = [];
+        var step = cw < 560 ? 2 : 3;
+        for (var py = 0; py < padH; py += step) {
+          for (var px = 0; px < padW; px += step) {
+            if (img[(py * padW + px) * 4 + 3] > 140) {
+              pts.push({
+                bx: targetCx + (px - padW * 0.5),
+                by: targetCy + (py - padH * 0.5),
+                x: targetCx,
+                y: targetCy,
+                col: color,
+                size: cw < 560 ? (1.2 + Math.random() * 1.1) : (1.5 + Math.random() * 1.3),
+                twinkle: Math.random() * 6.28
+              });
+            }
+          }
+        }
+        return pts;
+      }
+
+      function spawnChrysanthemum(cx, cy, paletteChoice) {
+        var palettes = [
+          ['#ffd984', '#fb7185', '#ffffff'],
+          ['#4ade80', '#7dd3fc', '#ffffff'],
+          ['#f472b6', '#c084fc', '#ffd984'],
+          ['#ff6b96', '#fde047', '#ffffff']
+        ];
+        var pal = paletteChoice || palettes[Math.floor(Math.random() * palettes.length)];
+        var count = 54;
+        for (var i = 0; i < count; i++) {
+          var ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.08;
+          var spd = 92 + Math.random() * 168;
+          streakShells.push({
+            x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+            trail: [[cx, cy]], life: 1, decay: 0.65 + Math.random() * 0.3,
+            col: pal[i % pal.length], w: 1.5 + Math.random() * 1.4
+          });
         }
       }
 
-      burstFirework(cw * 0.28, ch * 0.26);
-      burstFirework(cw * 0.72, ch * 0.24);
+      // Authentic Heart-Shaped Firework Burst!
+      function spawnHeartFirework(cx, cy, heartScale, paletteChoice) {
+        var palettes = [
+          ['#ff4d88', '#ffd984', '#ffffff'],
+          ['#fb7185', '#f472b6', '#fde047'],
+          ['#ff6b96', '#c084fc', '#fff5ec']
+        ];
+        var pal = paletteChoice || palettes[Math.floor(Math.random() * palettes.length)];
+        var ptsCount = 72;
+        var sc = heartScale || (cw < 560 ? 5.6 : 7.8);
+        for (var i = 0; i < ptsCount; i++) {
+          var theta = (i / ptsCount) * Math.PI * 2;
+          var hx = 16 * Math.pow(Math.sin(theta), 3);
+          var hy = -(13 * Math.cos(theta) - 5 * Math.cos(2 * theta) - 2 * Math.cos(3 * theta) - Math.cos(4 * theta));
+          streakShells.push({
+            x: cx,
+            y: cy,
+            vx: hx * sc + (Math.random() - 0.5) * 14,
+            vy: hy * sc + (Math.random() - 0.5) * 14,
+            trail: [[cx, cy]],
+            life: 1.15,
+            decay: 0.52 + Math.random() * 0.2,
+            col: pal[i % pal.length],
+            w: 2.0 + Math.random() * 1.3
+          });
+        }
+      }
+
+      function launchRocketForText(delayMs, text, fontPx, tx, ty, col, palette, isHeart) {
+        queue.push({
+          fireAt: delayMs, fired: false,
+          sx: tx + (Math.random() - 0.5) * 75, sy: ch + 18,
+          tx: tx, ty: ty, text: text, fontPx: fontPx, col: col, palette: palette, isHeart: Boolean(isHeart)
+        });
+      }
+
+      function buildFireworkShowSchedule() {
+        queue = [];
+        rockets = [];
+        wordParticles = [];
+        streakShells = [];
+        var hbFont = Math.max(18, Math.min(42, Math.floor(cw * 0.052)));
+        octx.font = '900 ' + hbFont + 'px Cinzel, Georgia, serif';
+        var wHappy = octx.measureText('HAPPY').width;
+        var wBday = octx.measureText('BIRTHDAY').width;
+        var hbGap = hbFont * 0.55;
+        if (wHappy + wBday + hbGap > cw * 0.9) {
+          var scaleDown = (cw * 0.9) / (wHappy + wBday + hbGap);
+          hbFont = Math.max(15, Math.floor(hbFont * scaleDown));
+          octx.font = '900 ' + hbFont + 'px Cinzel, Georgia, serif';
+          wHappy = octx.measureText('HAPPY').width;
+          wBday = octx.measureText('BIRTHDAY').width;
+          hbGap = hbFont * 0.5;
+        }
+        var hbTotalW = wHappy + hbGap + wBday;
+        var happyCx = cw * 0.5 - hbTotalW * 0.5 + wHappy * 0.5;
+        var bdayCx = cw * 0.5 + hbTotalW * 0.5 - wBday * 0.5;
+
+        var nameFont = Math.max(26, Math.min(58, Math.floor(cw * 0.078)));
+        var hbY = Math.max(76, ch * 0.125);
+        var nameY = hbY + nameFont * 1.16;
+
+        // 1. Twin opening bursts for HAPPY BIRTHDAY (relaxed, easy-to-follow pace)
+        launchRocketForText(150, 'HAPPY', hbFont, happyCx, hbY, '#ffd984', ['#ffd984', '#ffffff', '#fb7185'], false);
+        launchRocketForText(1100, 'BIRTHDAY', hbFont, bdayCx, hbY, '#ff8cb2', ['#f472b6', '#4ade80', '#ffd984'], false);
+
+        // 2. Letter-by-letter V - A - N - S - H - I - K - A rockets (gentle 650ms cadence)
+        var letters = ['V', 'A', 'N', 'S', 'H', 'I', 'K', 'A'];
+        var totalNameW = Math.min(cw * 0.88, letters.length * nameFont * 0.88);
+        var stepX = totalNameW / letters.length;
+        var startX = cw * 0.5 - totalNameW * 0.5 + stepX * 0.5;
+        var letterPalettes = [
+          ['#4ade80', '#7dd3fc', '#ffffff'],
+          ['#ff6b96', '#ffd984', '#ffffff'],
+          ['#c084fc', '#f472b6', '#ffffff'],
+          ['#ffd984', '#fb7185', '#ffffff']
+        ];
+        for (var idx = 0; idx < letters.length; idx++) {
+          var lx = startX + idx * stepX;
+          var pal = letterPalettes[idx % letterPalettes.length];
+          launchRocketForText(2300 + idx * 650, letters[idx], nameFont, lx, nameY, pal[0], pal, false);
+        }
+
+        // 3. RIGHT AFTER "A" finishes VANSHIKA (~7.6s): Burst multiple GIANT HEART FIREWORKS!
+        var heartTargets = [
+          [7950, cw * 0.2, ch * 0.36],
+          [8450, cw * 0.8, ch * 0.36],
+          [8950, cw * 0.5, ch * 0.42],
+          [9450, cw * 0.16, ch * 0.56],
+          [9950, cw * 0.84, ch * 0.56]
+        ];
+        for (var h = 0; h < heartTargets.length; h++) {
+          launchRocketForText(heartTargets[h][0], null, 0, heartTargets[h][1], heartTargets[h][2], '#ff5e90', null, true);
+        }
+      }
+
+      _launchFireworksCallback = function() {
+        if (fireworksStarted) return;
+        fireworksStarted = true;
+        fireworksStartTs = performance.now();
+        buildFireworkShowSchedule();
+        _bdayRevealTimer = setTimeout(revealBirthdayPortraitAndGifts, 9300);
+      };
+
+      // Tap anywhere on the night sky to burst a Heart-Shaped Firework
+      var entEl = document.getElementById('bday-grand-entrance');
+      if (entEl && !entEl._heartTapBound) {
+        entEl._heartTapBound = true;
+        entEl.addEventListener('pointerdown', function(ev) {
+          if (ev.target && ev.target.closest && ev.target.closest('button')) return;
+          if ((typeof isPlayingMusic === 'undefined' || !isPlayingMusic) && !_bdaySongMuted) {
+            startBirthdaySongAudio();
+          }
+          if (fireworksStarted) {
+            spawnHeartFirework(ev.clientX, ev.clientY, cw < 560 ? 5.2 : 7.2, null);
+          }
+        });
+      }
 
       var prevTs = 0;
       function tick(ts) {
@@ -4912,77 +5316,283 @@ Rakesh 💕`;
           ch = canvas.height = window.innerHeight;
         }
 
-        ctx.fillStyle = 'rgba(5, 3, 17, 0.22)';
+        ctx.fillStyle = 'rgba(3, 2, 10, 0.24)';
         ctx.fillRect(0, 0, cw, ch);
 
-        if (ts - lastBurst > 1350) {
-          lastBurst = ts;
-          burstFirework(cw * (0.15 + Math.random() * 0.7), ch * (0.14 + Math.random() * 0.36));
-          hearts.push({ x: cw * (0.1 + Math.random() * 0.8), y: ch + 20, vy: -45 - Math.random() * 45, size: 12 + Math.random() * 10, life: 1 });
+        for (var st = 0; st < ambientStars.length; st++) {
+          var star = ambientStars[st];
+          var sa = 0.22 + 0.42 * (0.5 + 0.5 * Math.sin(ts * 0.002 + star.phase));
+          ctx.fillStyle = 'rgba(255, 245, 232, ' + sa + ')';
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        for (var i = sparks.length - 1; i >= 0; i--) {
-          var p = sparks[i];
+        if (fireworksStarted) {
+          var elapsed = ts - fireworksStartTs;
+          for (var q = 0; q < queue.length; q++) {
+            var item = queue[q];
+            if (!item.fired && elapsed >= item.fireAt) {
+              item.fired = true;
+              rockets.push({
+                x: item.sx, y: item.sy, sx: item.sx, sy: item.sy,
+                tx: item.tx, ty: item.ty, prog: 0, dur: 0.72,
+                trail: [[item.sx, item.sy]], meta: item
+              });
+            }
+          }
+
+          // Continuous Heart Fireworks + Chrysanthemums in background sky!
+          if (elapsed > 9800 && ts - lastHeartBurst > 1750) {
+            lastHeartBurst = ts;
+            var hrx = Math.random() > 0.5 ? cw * (0.1 + Math.random() * 0.2) : cw * (0.7 + Math.random() * 0.2);
+            var hry = ch * (0.18 + Math.random() * 0.35);
+            rockets.push({
+              x: hrx, y: ch + 14, sx: hrx, sy: ch + 14, tx: hrx, ty: hry,
+              prog: 0, dur: 0.68, trail: [], meta: { isHeart: true }
+            });
+          }
+          if (elapsed > 9800 && ts - lastAmbientBurst > 1500) {
+            lastAmbientBurst = ts;
+            var rx = cw * (0.12 + Math.random() * 0.76);
+            var ry = ch * (0.14 + Math.random() * 0.38);
+            rockets.push({
+              x: rx + (Math.random() - 0.5) * 60, y: ch + 14,
+              sx: rx + (Math.random() - 0.5) * 60, sy: ch + 14,
+              tx: rx, ty: ry, prog: 0, dur: 0.5, trail: [], meta: null
+            });
+          }
+        }
+
+        for (var r = rockets.length - 1; r >= 0; r--) {
+          var rk = rockets[r];
+          rk.prog += dt / rk.dur;
+          var ease = 1 - Math.pow(1 - Math.min(1, rk.prog), 2.4);
+          rk.x = rk.sx + (rk.tx - rk.sx) * ease;
+          rk.y = rk.sy + (rk.ty - rk.sy) * ease;
+          rk.trail.push([rk.x, rk.y]);
+          if (rk.trail.length > 10) rk.trail.shift();
+
+          ctx.strokeStyle = 'rgba(255, 224, 150, 0.9)';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          for (var tIdx = 0; tIdx < rk.trail.length; tIdx++) {
+            var pt = rk.trail[tIdx];
+            if (tIdx === 0) ctx.moveTo(pt[0], pt[1]);
+            else ctx.lineTo(pt[0], pt[1]);
+          }
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(rk.x, rk.y, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (rk.prog >= 1) {
+            if (rk.meta && rk.meta.isHeart) {
+              spawnHeartFirework(rk.tx, rk.ty, cw < 560 ? 5.2 : 7.4, rk.meta.palette);
+            } else if (rk.meta && rk.meta.text) {
+              spawnChrysanthemum(rk.tx, rk.ty, rk.meta.palette);
+              var newSparks = sampleTextSparks(rk.meta.text, rk.meta.fontPx, rk.tx, rk.meta.ty || rk.ty, rk.meta.col);
+              for (var n = 0; n < newSparks.length; n++) wordParticles.push(newSparks[n]);
+            } else {
+              spawnChrysanthemum(rk.tx, rk.ty, null);
+            }
+            rockets.splice(r, 1);
+          }
+        }
+
+        for (var i = streakShells.length - 1; i >= 0; i--) {
+          var p = streakShells[i];
           p.x += p.vx * dt;
           p.y += p.vy * dt;
-          p.vy += 85 * dt;
-          p.life -= dt * 0.72;
-          if (p.life <= 0) { sparks.splice(i, 1); continue; }
-          ctx.globalAlpha = p.life;
-          ctx.fillStyle = p.col;
+          p.vx *= 0.965;
+          p.vy = p.vy * 0.965 + 58 * dt;
+          p.trail.push([p.x, p.y]);
+          if (p.trail.length > 7) p.trail.shift();
+          p.life -= p.decay * dt;
+          if (p.life <= 0) { streakShells.splice(i, 1); continue; }
+
+          ctx.globalAlpha = Math.min(1, p.life);
+          ctx.strokeStyle = p.col;
+          ctx.lineWidth = p.w;
+          ctx.lineCap = 'round';
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
+          for (var tr = 0; tr < p.trail.length; tr++) {
+            if (tr === 0) ctx.moveTo(p.trail[tr][0], p.trail[tr][1]);
+            else ctx.lineTo(p.trail[tr][0], p.trail[tr][1]);
+          }
+          ctx.stroke();
         }
 
-        ctx.globalAlpha = 1;
-        for (var j = hearts.length - 1; j >= 0; j--) {
-          var h = hearts[j];
-          h.y += h.vy * dt;
-          h.life -= dt * 0.18;
-          if (h.life <= 0 || h.y < -30) { hearts.splice(j, 1); continue; }
-          ctx.save();
-          ctx.translate(h.x, h.y);
-          ctx.globalAlpha = h.life * 0.55;
-          ctx.fillStyle = '#ff6b96';
+        for (var w = 0; w < wordParticles.length; w++) {
+          var wp = wordParticles[w];
+          wp.x += (wp.bx - wp.x) * Math.min(1, dt * 8.5);
+          wp.y += (wp.by - wp.y) * Math.min(1, dt * 8.5);
+          var tw = 0.65 + 0.35 * Math.sin(ts * 0.008 + wp.twinkle);
+          ctx.globalAlpha = tw;
+          ctx.fillStyle = wp.col;
           ctx.beginPath();
-          ctx.moveTo(0, h.size * 0.3);
-          ctx.bezierCurveTo(-h.size * 0.5, -h.size * 0.1, -h.size * 0.7, -h.size * 0.6, -h.size * 0.3, -h.size * 0.75);
-          ctx.bezierCurveTo(-h.size * 0.05, -h.size * 0.85, 0, -h.size * 0.55, 0, -h.size * 0.5);
-          ctx.bezierCurveTo(0, -h.size * 0.55, h.size * 0.05, -h.size * 0.85, h.size * 0.3, -h.size * 0.75);
-          ctx.bezierCurveTo(h.size * 0.7, -h.size * 0.6, h.size * 0.5, -h.size * 0.1, 0, h.size * 0.3);
+          ctx.arc(wp.x, wp.y, wp.size, 0, Math.PI * 2);
           ctx.fill();
-          ctx.restore();
         }
+        ctx.globalAlpha = 1;
 
         _bdayEntranceAnimId = requestAnimationFrame(tick);
       }
       if (_bdayEntranceAnimId) cancelAnimationFrame(_bdayEntranceAnimId);
       _bdayEntranceAnimId = requestAnimationFrame(tick);
+
+      // Expose gentle burst helper for prelude 3-2-1 shockwaves
+      window._spawnCountdownBurst = function() {
+        spawnHeartFirework(cw * 0.5, ch * 0.44, cw < 560 ? 4.4 : 6.4, ['#ffd984', '#ff6b96', '#ffffff']);
+      };
+    }
+
+    function runBirthdayPreludeCountdown() {
+      clearPreludeTimers();
+      var ent = document.getElementById('bday-grand-entrance');
+      var pre = document.getElementById('bday-prelude-stage');
+      var badge = document.getElementById('bday-cal-badge');
+      var mWord = document.getElementById('bday-month-word');
+      var mSub = document.getElementById('bday-month-sub');
+      var tags = document.getElementById('bday-sweet-tags');
+      var digit = document.getElementById('bday-countdown-digit');
+
+      if (ent) ent.classList.add('in-prelude');
+      if (pre) pre.classList.remove('done');
+      if (badge) badge.textContent = '🗓️ Counting Every Month To You...';
+      if (tags) { tags.classList.add('hidden'); tags.classList.remove('flex'); }
+      if (digit) digit.classList.add('hidden');
+
+      var months = [
+        ['JANUARY', 'New Year began... still waiting for destiny'],
+        ['FEBRUARY', 'One quiet month closer to you...'],
+        ['MARCH ❤️', '3rd March — The day my eyes first found you'],
+        ['APRIL', 'First shy messages & endless smiles'],
+        ['MAY', 'Falling a little harder every single day'],
+        ['JUNE', 'Waiting just to see you pass by'],
+        ['JULY', 'Every song started sounding like your name'],
+        ['AUGUST', 'Holding my breath before confessing my heart'],
+        ['SEPTEMBER 💍', '17th September — Your YES changed my whole life!'],
+        ['OCTOBER', 'Loving you deeper every morning'],
+        ['NOVEMBER', 'Counting down the last days till December...']
+      ];
+
+      months.forEach(function(item, i) {
+        var tm = setTimeout(function() {
+          if (mWord) {
+            mWord.textContent = item[0];
+            mWord.classList.remove('bday-month-anim');
+            void mWord.offsetWidth;
+            mWord.classList.add('bday-month-anim');
+          }
+          if (mSub) mSub.textContent = item[1];
+        }, i * 850);
+        _bdayPreludeTimers.push(tm);
+      });
+
+      var decAt = months.length * 850 + 250;
+      _bdayPreludeTimers.push(setTimeout(function() {
+        if (badge) badge.textContent = '🎂 12 DECEMBER FINALLY CAME!';
+        if (mWord) {
+          mWord.textContent = 'DECEMBER ✨';
+          mWord.classList.remove('bday-month-anim');
+          void mWord.offsetWidth;
+          mWord.classList.add('bday-month-anim');
+        }
+        if (mSub) mSub.innerHTML = 'Finally <strong style="color:#ffd984;">December Came</strong> — My Favorite Person\'s Birthday! 💖';
+        if (tags) { tags.classList.remove('hidden'); tags.classList.add('flex', 'bday-month-anim'); }
+        if (typeof window._spawnCountdownBurst === 'function') window._spawnCountdownBurst();
+      }, decAt));
+
+      var c3At = decAt + 3400;
+      [
+        ['3', 'Hold Your Breath, My Queen...'],
+        ['2', 'Make Your Birthday Wish...'],
+        ['1', 'Look At The Night Sky! 🎆']
+      ].forEach(function(step, idx) {
+        _bdayPreludeTimers.push(setTimeout(function() {
+          if (badge) badge.textContent = '🎇 BIRTHDAY COUNTDOWN';
+          if (mWord) mWord.textContent = '';
+          if (tags) { tags.classList.add('hidden'); tags.classList.remove('flex'); }
+          if (mSub) mSub.textContent = step[1];
+          if (digit) {
+            digit.textContent = step[0];
+            digit.classList.remove('hidden', 'bday-count-anim');
+            void digit.offsetWidth;
+            digit.classList.add('bday-count-anim');
+          }
+          if (typeof window._spawnCountdownBurst === 'function') window._spawnCountdownBurst();
+        }, c3At + idx * 1350));
+      });
+
+      _bdayPreludeTimers.push(setTimeout(skipPreludeToFireworks, c3At + 3 * 1350 + 250));
+    }
+
+    function startQueenPortraitCycle() {
+      if (_bdayPhotoTimer) { clearInterval(_bdayPhotoTimer); _bdayPhotoTimer = null; }
+      var photos = [
+        'assests/latest/vanshika-royal-lehenga.jpeg',
+        'assests/queen.jpeg',
+        'assests/magical-smile.jpeg',
+        'assests/latest/vanshika-red-elegance.jpeg'
+      ];
+      var idx = 0;
+      var img = document.getElementById('bday-queen-portrait-img');
+      if (img) img.src = photos[0];
+      _bdayPhotoTimer = setInterval(function() {
+        var ent = document.getElementById('bday-grand-entrance');
+        var el = document.getElementById('bday-queen-portrait-img');
+        if (!ent || ent.classList.contains('hidden') || !el) return;
+        idx = (idx + 1) % photos.length;
+        el.style.opacity = '0.2';
+        setTimeout(function() {
+          el.src = photos[idx];
+          el.style.opacity = '1';
+        }, 250);
+      }, 3600);
+    }
+
+    function onBirthdayPlaylistSynced() {
+      var ent = document.getElementById('bday-grand-entrance');
+      if (!ent || ent.classList.contains('hidden') || _bdaySongMuted) return;
+      var bSong = resolveBirthdayPlaylistSong();
+      if (bSong && typeof playLoveSong === 'function') {
+        var curId = (typeof currentPlayingSong !== 'undefined' && currentPlayingSong) ? currentPlayingSong.id : null;
+        if (curId !== bSong.id) playLoveSong(bSong);
+        updateBdayMusicToggleBtn(bSong);
+      }
     }
 
     function openBirthdayGrandEntrance(isReplay) {
       var ent = document.getElementById('bday-grand-entrance');
       if (!ent) return;
       try { sessionStorage.setItem('bday_entrance_seen', '1'); } catch (e) {}
-      if (isReplay) {
-        ent.classList.remove('stage-ready');
-      }
+      clearPreludeTimers();
+      if (_bdayRevealTimer) { clearTimeout(_bdayRevealTimer); _bdayRevealTimer = null; }
+      ent.classList.remove('stage-ready');
       refreshBirthdayStepsUI();
       ent.classList.remove('hidden');
       ent.classList.add('flex');
       document.body.style.overflow = 'hidden';
       window._pauseBgHearts = true;
-      setTimeout(function() { ent.classList.add('stage-ready'); }, 350);
+      startBirthdaySongAudio();
+      startQueenPortraitCycle();
       startBirthdayEntranceCanvas();
+      runBirthdayPreludeCountdown();
     }
 
     function closeBirthdayGrandEntrance() {
+      stopBirthdaySongAudio();
+      clearPreludeTimers();
       var ent = document.getElementById('bday-grand-entrance');
       if (ent) {
         ent.classList.add('hidden');
-        ent.classList.remove('flex', 'stage-ready');
+        ent.classList.remove('flex', 'stage-ready', 'in-prelude');
       }
+      if (_bdayRevealTimer) { clearTimeout(_bdayRevealTimer); _bdayRevealTimer = null; }
+      if (_bdayPhotoTimer) { clearInterval(_bdayPhotoTimer); _bdayPhotoTimer = null; }
       if (_bdayEntranceAnimId) {
         cancelAnimationFrame(_bdayEntranceAnimId);
         _bdayEntranceAnimId = null;
@@ -5022,24 +5632,33 @@ Rakesh 💕`;
       }
     }
 
+    function isDec12ISTOrLater() {
+      // Strictly locked through 11 Dec 2026 11:59:59 PM IST; unlocks automatically at 12 Dec 2026 00:00:00 AM IST
+      return Date.now() >= Date.UTC(2026, 11, 11, 18, 30, 0);
+    }
+
     async function syncBirthdayFeatureVisibility() {
       var preview = window.location.search.indexOf('bday_preview=1') !== -1;
-      var isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-      var now = new Date();
-      var isDec12 = (now.getMonth() === 11 && now.getDate() >= 12) || now.getFullYear() > 2026;
-      if (preview || isDec12 || isLocalHost) {
+      if (preview || isDec12ISTOrLater()) {
         applyBirthdayVisibility(true);
         return;
       }
       try {
         var r = await fetch('/api/presence/birthday-status');
         var d = await r.json();
-        applyBirthdayVisibility(Boolean(d && d.released));
+        applyBirthdayVisibility(Boolean(d && d.released && d.lockV === 2));
       } catch (e) {
         applyBirthdayVisibility(false);
       }
     }
     syncBirthdayFeatureVisibility();
+
+    // Auto-unlock smoothly the exact moment clock crosses 11 Dec 11:59:59 PM IST into 12 Dec 12:00 AM IST
+    setInterval(function() {
+      if (!window._isBirthdayUnlocked && isDec12ISTOrLater()) {
+        applyBirthdayVisibility(true);
+      }
+    }, 10000);
   </script>
   <!-- Preloader Controller: Instant, Responsive Dismiss -->
   <script>
@@ -5056,9 +5675,9 @@ Rakesh 💕`;
             if (p && p.parentNode) p.parentNode.removeChild(p);
           }, 260);
         }
-        // Instant focus on passcode input
+        // Instant focus on passcode input only if login modal is actually visible
         var pin = document.getElementById('login-pin-input');
-        if (pin) {
+        if (pin && pin.offsetParent !== null) {
           try { pin.focus(); } catch(e) {}
         }
       }

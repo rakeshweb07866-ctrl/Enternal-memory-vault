@@ -41,12 +41,27 @@ window.initializeVaultDashboard = function() {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 5. Strict User Security Login Gate:
-  // ZERO background overhead before login - login modal and input are 100% instant & responsive!
-  currentChatSender = null;
-  currentChatPin = null;
-  if (typeof openNameLoginModal === 'function') {
-    openNameLoginModal();
+  // 5. Refresh-Only Session Restore:
+  // Stay logged in on browser refresh (F5/Reload) in the same tab,
+  // but ALWAYS require login when opening the website fresh in a new tab/window or direct URL!
+  const isRefresh = typeof isVaultPageRefresh === 'function' && isVaultPageRefresh();
+  const savedPin = sessionStorage.getItem('chat_user_pin') || sessionStorage.getItem(SESSION_PIN_KEY);
+  const savedName = sessionStorage.getItem('chat_user_name') || sessionStorage.getItem(SESSION_NAME_KEY);
+
+  if (isRefresh && savedPin && savedName && typeof applySuccessfulLogin === 'function' && (typeof isKnownSecurityPin !== 'function' || isKnownSecurityPin(savedPin) || savedPin === sessionStorage.getItem(SESSION_PIN_KEY))) {
+    const resolvedName = (typeof getIdentityFromPin === 'function' && getIdentityFromPin(savedPin)) || savedName;
+    applySuccessfulLogin(resolvedName, savedPin, sessionStorage.getItem('chat_session_id'), { isRestore: true });
+  } else {
+    try {
+      sessionStorage.removeItem('chat_user_pin');
+      sessionStorage.removeItem(SESSION_PIN_KEY);
+      sessionStorage.removeItem('chat_session_id');
+    } catch (e) {}
+    currentChatSender = null;
+    currentChatPin = null;
+    if (typeof openNameLoginModal === 'function') {
+      openNameLoginModal();
+    }
   }
 
   // 6. Chat Input Keypress Listeners

@@ -22,15 +22,34 @@ const VOLUME_KEY = 'love_music_volume';
 const SESSION_PIN_KEY = 'vault_session_pin';
 const SESSION_NAME_KEY = 'vault_session_name';
 
+function isVaultPageRefresh() {
+  try {
+    const entries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+    if (entries && entries.length > 0 && entries[0].type) {
+      return entries[0].type === 'reload' || entries[0].type === 'back_forward';
+    }
+    if (performance && performance.navigation) {
+      return performance.navigation.type === 1 || performance.navigation.type === 2;
+    }
+  } catch (e) {}
+  return false;
+}
+
+// Clear legacy localStorage auth PIN keys; only restore from same-tab sessionStorage on page refresh
+try {
+  localStorage.removeItem(SESSION_PIN_KEY);
+  localStorage.removeItem('vault_verified_pin');
+  localStorage.removeItem('chat_user_pin');
+  localStorage.removeItem('_mv_auth_key');
+} catch (e) {}
+
 // Global Engine State Variables
 let socket = null;
 let fbApp = null;
 let fbDb = null;
 let isFirebaseActive = false;
-let currentChatSender = localStorage.getItem(SESSION_NAME_KEY) || localStorage.getItem('chat_user_name') || '';
-// --- LOGIN PERSISTENCE FIX ---
-// Restore PIN from localStorage so refresh doesn't log the user out
-let currentChatPin = localStorage.getItem(SESSION_PIN_KEY) || '';
+let currentChatSender = isVaultPageRefresh() ? (sessionStorage.getItem('chat_user_name') || sessionStorage.getItem(SESSION_NAME_KEY) || '') : '';
+let currentChatPin = isVaultPageRefresh() ? (sessionStorage.getItem('chat_user_pin') || sessionStorage.getItem(SESSION_PIN_KEY) || '') : '';
 let previousMsgCount = 0;
 let isPlayingMusic = false;
 let typingTimeout = null;
@@ -41,12 +60,18 @@ let latestPresenceState = { vanshika: { isOnline: false }, rakesh: { isOnline: f
 let renderedMsgIds = new Set();
 let renderedDatesSet = new Set();
 
-// On page load: if we have a saved valid session, hide login modal immediately (no flicker)
+// On page refresh ONLY: if active session exists in this tab's sessionStorage, hide login modal immediately (no flicker)
 (function restoreSessionOnLoad() {
-  const savedPin = localStorage.getItem(SESSION_PIN_KEY);
-  const savedName = localStorage.getItem(SESSION_NAME_KEY);
-  if (savedPin && savedName) {
-    // Valid session exists - inject fast-gate style instantly to prevent modal flash
+  if (!isVaultPageRefresh()) {
+    try {
+      sessionStorage.removeItem('chat_user_pin');
+      sessionStorage.removeItem(SESSION_PIN_KEY);
+    } catch (e) {}
+    return;
+  }
+  const savedPin = sessionStorage.getItem('chat_user_pin') || sessionStorage.getItem(SESSION_PIN_KEY);
+  const savedName = sessionStorage.getItem('chat_user_name') || sessionStorage.getItem(SESSION_NAME_KEY);
+  if (savedPin && savedName && !document.getElementById('auth-fast-gate')) {
     const style = document.createElement('style');
     style.id = 'auth-fast-gate';
     style.innerHTML = '#name-login-modal { display: none !important; }';
@@ -178,22 +203,28 @@ function getIdentityFromPin(p) {
   return null;
 }
 
-function applySuccessfulLogin(name, pin, authSessionId) {
+function applySuccessfulLogin(name, pin, authSessionId, opts) {
+  const fromFreshLogin = !(opts && opts.isRestore);
   if (typeof window.initializeVaultDashboard === 'function') {
     window.initializeVaultDashboard();
   }
   currentChatSender = name;
   currentChatPin = pin;
 
-  // --- LOGIN PERSISTENCE FIX ---
-  // Save to localStorage so session survives refresh/reload
-  localStorage.setItem(SESSION_PIN_KEY, pin);
-  localStorage.setItem(SESSION_NAME_KEY, name);
-  localStorage.setItem('chat_user_name', name);
+  // Store PIN strictly in per-tab sessionStorage so refresh stays logged in,
+  // while opening a new tab / closing & reopening URL ALWAYS prompts for login!
+  try {
+    localStorage.setItem('chat_user_name', name);
+    localStorage.removeItem(SESSION_PIN_KEY);
+    localStorage.removeItem('vault_verified_pin');
+    localStorage.removeItem('chat_user_pin');
+    localStorage.removeItem('_mv_auth_key');
+  } catch (e) {}
 
-  // Also keep sessionStorage for backward compatibility
   sessionStorage.setItem('chat_user_name', name);
   sessionStorage.setItem('chat_user_pin', pin);
+  sessionStorage.setItem(SESSION_NAME_KEY, name);
+  sessionStorage.setItem(SESSION_PIN_KEY, pin);
 
   if (authSessionId) {
     sessionStorage.setItem('chat_session_id', authSessionId);
@@ -236,7 +267,7 @@ function applySuccessfulLogin(name, pin, authSessionId) {
   }
   // Show Grand 12 Dec Happy Birthday Animation & 1-by-1 Surprises after login (when unlocked)
   if (typeof maybeAutoLaunchBirthdayEntrance === 'function') {
-    maybeAutoLaunchBirthdayEntrance(true);
+    maybeAutoLaunchBirthdayEntrance(fromFreshLogin);
   }
 }
 

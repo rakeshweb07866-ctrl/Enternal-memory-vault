@@ -190,6 +190,9 @@ function syncRemoteLovePlaylist(remoteSongs) {
     localStorage.setItem(PLAYLIST_STORAGE_KEY, JSON.stringify(customLoveSongs));
   } catch (e) {}
   renderLoveJukeboxPlaylist();
+  if (typeof onBirthdayPlaylistSynced === 'function') {
+    onBirthdayPlaylistSynced();
+  }
 }
 
 function initJukeboxFirebaseSync() {

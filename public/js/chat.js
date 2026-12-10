@@ -1492,7 +1492,11 @@ function initSocketConnection() {
 
     socket.on('force_logout', (data) => {
       sessionStorage.clear();
+      localStorage.removeItem('vault_session_pin');
+      localStorage.removeItem('vault_session_name');
+      localStorage.removeItem('vault_verified_pin');
       localStorage.removeItem('chat_user_pin');
+      localStorage.removeItem('_mv_auth_key');
       currentChatSender = null;
       currentChatPin = null;
       if (typeof openNameLoginModal === 'function') openNameLoginModal();

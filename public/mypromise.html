@@ -597,39 +597,45 @@
       return gateSelectedSender;
     }
 
+    function isPageReload() {
+      try {
+        const e = performance.getEntriesByType && performance.getEntriesByType("navigation");
+        if (e && e.length > 0 && e[0].type) return e[0].type === "reload" || e[0].type === "back_forward";
+      } catch (err) {}
+      return false;
+    }
+
     function hasActiveVaultSession() {
-      const sp = localStorage.getItem(SESSION_PIN_KEY) || sessionStorage.getItem("chat_user_pin");
-      const sn = localStorage.getItem(SESSION_NAME_KEY) || sessionStorage.getItem("chat_user_name");
+      if (!IS_EMBEDDED && !isPageReload()) return false;
+      const sp = sessionStorage.getItem("chat_user_pin") || sessionStorage.getItem(SESSION_PIN_KEY);
+      const sn = sessionStorage.getItem("chat_user_name") || sessionStorage.getItem(SESSION_NAME_KEY);
       return Boolean(sp && sn && isKnownValidPin(sp));
     }
 
     async function unlockPromiseFilm(senderName, pin) {
       if (isUnlocked) return;
-      const sClean = String(senderName || "").toLowerCase();
-      const isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
-      const isRakeshOrAdmin = isLocalHost || sClean.includes("rakesh") || pin === "1212" || pin === "Vanshika170926" || window.location.search.includes("admin_preview=1");
-      const now = new Date();
-      const isDec12 = (now.getMonth() === 11 && now.getDate() >= 12) || now.getFullYear() > 2026;
-      if (!isRakeshOrAdmin && !isDec12) {
+      const isAdminPreview = window.location.search.includes("admin_preview=1") || pin === "Vanshika170926";
+      const isDec12 = Date.now() >= Date.UTC(2026, 11, 11, 18, 30, 0);
+      if (!isAdminPreview && !isDec12) {
         let released = false;
         try {
           const r = await fetch("/api/presence/birthday-status");
           const d = await r.json();
-          if (d && d.released) released = true;
+          if (d && d.released && d.lockV === 2) released = true;
         } catch (e) {}
         if (!released) {
-          gateErrorMsg.textContent = "🎂 Secret 12 Dec Promise unlocks on your Birthday! Come back on 12 December 💖";
+          gateErrorMsg.textContent = "🎂 Secret 12 Dec Promise unlocks at 12:00 AM on 12th December! Come back after 11:59 PM 💖";
           return;
         }
       }
       isUnlocked = true;
       if (senderName && pin) {
         try {
-          localStorage.setItem(SESSION_PIN_KEY, pin);
-          localStorage.setItem(SESSION_NAME_KEY, senderName);
-          localStorage.setItem("chat_user_name", senderName);
+          sessionStorage.setItem(SESSION_PIN_KEY, pin);
+          sessionStorage.setItem(SESSION_NAME_KEY, senderName);
           sessionStorage.setItem("chat_user_name", senderName);
           sessionStorage.setItem("chat_user_pin", pin);
+          localStorage.removeItem(SESSION_PIN_KEY);
         } catch (e) {}
       }
       if (gateOverlay) gateOverlay.classList.add("unlocked");
@@ -1862,8 +1868,8 @@
 
     if (hasActiveVaultSession()) {
       unlockPromiseFilm(
-        localStorage.getItem(SESSION_NAME_KEY) || sessionStorage.getItem("chat_user_name"),
-        localStorage.getItem(SESSION_PIN_KEY) || sessionStorage.getItem("chat_user_pin")
+        sessionStorage.getItem("chat_user_name") || sessionStorage.getItem(SESSION_NAME_KEY),
+        sessionStorage.getItem("chat_user_pin") || sessionStorage.getItem(SESSION_PIN_KEY)
       );
     } else {
       setTimeout(() => { try { gatePinInput.focus(); } catch (e) {} }, 150);
