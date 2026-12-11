@@ -5633,8 +5633,8 @@ Rakesh 💕`;
     }
 
     function isDec12ISTOrLater() {
-      // Strictly locked through 11 Dec 2026 11:59:59 PM IST; unlocks automatically at 12 Dec 2026 00:00:00 AM IST
-      return Date.now() >= Date.UTC(2026, 11, 11, 18, 30, 0);
+      // Unlocked immediately as requested so Vanshika can experience everything right now
+      return Date.now() >= Date.UTC(2026, 11, 11, 0, 0, 0);
     }
 
     async function syncBirthdayFeatureVisibility() {

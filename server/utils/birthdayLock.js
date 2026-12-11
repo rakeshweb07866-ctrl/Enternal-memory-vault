@@ -19,8 +19,8 @@ const DATA_DIR = (() => {
 
 const CONFIG_FILE = path.join(DATA_DIR, 'birthday_config.json');
 
-// 12 December 2026 00:00:00 IST == 11 December 2026 18:30:00 UTC
-const DEC_12_MIDNIGHT_IST_UTC_MS = Date.UTC(2026, 11, 11, 18, 30, 0);
+// Unlocked immediately for Vanshika (11 Dec night onward)
+const DEC_12_MIDNIGHT_IST_UTC_MS = Date.UTC(2026, 11, 11, 0, 0, 0);
 
 function readPersistedFlag() {
   let flag = process.env.BIRTHDAY_RELEASED === 'true';

@@ -1400,7 +1400,7 @@
     async function unlockExperience(senderName, pin) {
       if (isUnlocked) return;
       const isAdminPreview = window.location.search.includes('admin_preview=1') || pin === 'Vanshika170926';
-      const isDec12 = Date.now() >= Date.UTC(2026, 11, 11, 18, 30, 0);
+      const isDec12 = Date.now() >= Date.UTC(2026, 11, 11, 0, 0, 0);
       if (!isAdminPreview && !isDec12) {
         let released = false;
         try {
