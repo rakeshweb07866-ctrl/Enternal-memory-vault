@@ -1,5 +1,22 @@
 [
   {
+    "id": "sess_1797227878724_8w4d9",
+    "sender": "Rakesh 🤵",
+    "pinMasked": "1***2",
+    "status": "active",
+    "success": true,
+    "deviceType": "desktop",
+    "deviceName": "Windows PC / Laptop",
+    "os": "Windows 10/11",
+    "browser": "Chrome 158",
+    "screen": "1920x1080",
+    "ip": "::1",
+    "loginTime": "2026-12-14T05:57:58.536Z",
+    "loginTimeIST": "Dec 14, 11:27 AM",
+    "lastActiveIST": "Dec 14, 11:27 AM",
+    "lastActiveMs": 1797227878726
+  },
+  {
     "id": "sess_1797005677081_et69i",
     "sender": "Rakesh 🤵",
     "pinMasked": "1***2",
@@ -2531,22 +2548,5 @@
     "loginTimeIST": "Oct 20, 02:25 PM",
     "lastActiveIST": "Oct 20, 02:25 PM",
     "lastActiveMs": 1792486500179
-  },
-  {
-    "id": "sess_1792321279403_3ab1h",
-    "sender": "Rakesh 🤵",
-    "pinMasked": "1***2",
-    "status": "active",
-    "success": true,
-    "deviceType": "desktop",
-    "deviceName": "Windows PC / Laptop",
-    "os": "Windows 10/11",
-    "browser": "Chrome 155",
-    "screen": "1920x1080",
-    "ip": "::1",
-    "loginTime": "2026-10-18T11:01:19.402Z",
-    "loginTimeIST": "Oct 18, 04:31 PM",
-    "lastActiveIST": "Oct 18, 04:31 PM",
-    "lastActiveMs": 1792321279403
   }
 ]

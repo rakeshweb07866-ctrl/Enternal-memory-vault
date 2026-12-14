@@ -19,8 +19,10 @@ const DATA_DIR = (() => {
 
 const CONFIG_FILE = path.join(DATA_DIR, 'birthday_config.json');
 
-// Unlocked immediately for Vanshika (11 Dec night onward)
-const DEC_12_MIDNIGHT_IST_UTC_MS = Date.UTC(2026, 11, 11, 0, 0, 0);
+function isDec12OrLaterIST() {
+  // 12 Dec Birthday campaign archived cleanly after celebration; only unlocks if manually toggled in Admin
+  return false;
+}
 
 function readPersistedFlag() {
   let flag = process.env.BIRTHDAY_RELEASED === 'true';
@@ -35,10 +37,7 @@ function readPersistedFlag() {
   return flag;
 }
 
-function isDec12OrLaterIST(nowMs) {
-  const t = typeof nowMs === 'number' ? nowMs : Date.now();
-  return t >= DEC_12_MIDNIGHT_IST_UTC_MS;
-}
+const DEC_12_MIDNIGHT_IST_UTC_MS = Date.UTC(2026, 11, 11, 18, 30, 0);
 
 function getBirthdayStatus() {
   const autoDate = isDec12OrLaterIST();

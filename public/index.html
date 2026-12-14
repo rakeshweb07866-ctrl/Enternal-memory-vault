@@ -15,6 +15,7 @@
   <link rel="prefetch" href="birthday.html">
   <link rel="prefetch" href="ourstory.html">
   <link rel="prefetch" href="mypromise.html">
+  <link rel="prefetch" href="dec17.html">
   <link rel="prefetch" href="droneshow.html">
 
   <!-- Critical Fonts: Only load weights we actually use -->
@@ -414,6 +415,11 @@
           <span>🤝</span> <span>My Promise</span>
         </a>
 
+        <!-- 17 December 3rd Month Anniversary (Locked until 17 Dec 12:00 AM IST or Admin Preview) -->
+        <a id="nav-dec17-link" href="dec17.html" onclick="return openVaultExperience(event, 'dec17.html?embedded=1')" class="hidden btn-glass px-3.5 py-2 rounded-full text-xs font-bold text-rose-200 hover:text-white border-rose-400/60 hover:border-amber-300 bg-gradient-to-r from-rose-600/35 to-amber-500/25 items-center gap-1 shadow-md shadow-rose-950/50 cursor-pointer">
+          <span>🌹</span> <span>17 Dec • 3rd Month</span>
+        </a>
+
         <!-- Sky Drone Show (Protected Private Surprise) -->
         <a id="nav-droneshow-link" href="droneshow.html" onclick="return openVaultExperience(event, 'droneshow.html?embedded=1')" class="btn-glass px-3.5 py-2 rounded-full text-xs font-bold text-amber-200 hover:text-white border-amber-400/50 hover:border-amber-300 flex items-center gap-1 shadow-md shadow-amber-950/40 cursor-pointer">
           <span>✨</span> <span>Sky Drone Show</span>
@@ -452,7 +458,32 @@
       </div>
     </div>
 
-    <!-- 12 DECEMBER SPECIAL 3D BIRTHDAY BANNER (Hidden until 12 Dec or Admin Release) -->
+    <!-- 17 DECEMBER • 3RD MONTH ANNIVERSARY BANNER (Locked until 17 Dec 12:00 AM IST or Admin Preview) -->
+    <div id="anniv-dec17-banner" class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-rose-950/90 via-purple-950/85 to-amber-950/85 border border-rose-400/55 shadow-2xl hidden flex-wrap items-center justify-between gap-3 px-5 text-center sm:text-left">
+      <div class="flex items-center gap-3 mx-auto sm:mx-0">
+        <span class="text-3xl animate-bounce">🌹</span>
+        <div>
+          <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+            <span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-rose-500/25 text-rose-200 border border-rose-300/45">17 Sept → 17 Dec</span>
+            <span class="text-[10px] font-bold text-amber-300">91 Days • 3rd Month Anniversary</span>
+          </div>
+          <h3 class="font-cinzel text-sm md:text-base font-bold text-amber-100 mt-0.5">
+            Happy 3rd Month Anniversary, My Queen Vanshika 💍💖
+          </h3>
+          <p class="text-xs text-rose-200/85">
+            Live 91-Day Love Counter, 3-Month Constellation Orbs, Polaroid Album, Golden Scratch-Off Note &amp; 3 Floating Lanterns ✨
+          </p>
+        </div>
+      </div>
+      <div class="mx-auto sm:mx-0 flex flex-wrap items-center justify-center gap-2">
+        <button type="button" onclick="openVaultExperience(event, 'dec17.html?embedded=1')" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-rose-500/40 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
+          <span>🌹 Open 3rd Month Special</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 12 DECEMBER SPECIAL 3D BIRTHDAY BANNER (Archived / Admin Preview Only) -->
     <div id="birthday-dec12-banner" class="mb-6 p-4 rounded-2xl bg-gradient-to-r from-rose-950/90 via-fuchsia-950/85 to-amber-950/85 border border-amber-300/55 shadow-2xl hidden flex-wrap items-center justify-between gap-3 px-5 text-center sm:text-left">
       <div class="flex items-center gap-3 mx-auto sm:mx-0">
         <span class="text-3xl animate-bounce">🎂</span>
@@ -4867,7 +4898,7 @@ Rakesh 💕`;
     function openVaultExperience(event, targetUrl) {
       if (event) event.preventDefault();
       var url = targetUrl || 'birthday.html?embedded=1';
-      if (window.location.search.indexOf('bday_preview=1') !== -1 && url.indexOf('admin_preview=1') === -1) {
+      if ((window.location.search.indexOf('bday_preview=1') !== -1 || window.location.search.indexOf('dec17_preview=1') !== -1) && url.indexOf('admin_preview=1') === -1) {
         url += (url.indexOf('?') !== -1 ? '&' : '?') + 'admin_preview=1';
       }
 
@@ -4899,7 +4930,10 @@ Rakesh 💕`;
         document.body.style.overflow = 'hidden';
 
         if (lTitle && lSub) {
-          if (url.indexOf('ourstory') !== -1) {
+          if (url.indexOf('dec17') !== -1) {
+            lTitle.textContent = 'Celebrating Our 3rd Month 🌹';
+            lSub.textContent = '91 Days, Polaroids & Secret Love Notes (17 Sept → 17 Dec)...';
+          } else if (url.indexOf('ourstory') !== -1) {
             lTitle.textContent = 'Opening Our Gods Plan Destination 💖';
             lSub.textContent = 'Rewinding from 3rd March to Eternity...';
           } else if (url.indexOf('mypromise') !== -1) {
@@ -5602,13 +5636,9 @@ Rakesh 💕`;
     }
 
     function maybeAutoLaunchBirthdayEntrance(fromLogin) {
+      // Birthday celebration has passed: NEVER auto-launch on login anymore (only via explicit ?bday_preview=1 or replay button)
+      if (window.location.search.indexOf('bday_preview=1') === -1) return;
       if (!window._isBirthdayUnlocked) return;
-      var loginModal = document.getElementById('name-login-modal');
-      var isLoginVisible = loginModal && loginModal.style.display !== 'none' && !loginModal.classList.contains('hidden');
-      if (isLoginVisible && !fromLogin) return;
-      try {
-        if (!fromLogin && sessionStorage.getItem('bday_entrance_seen') === '1') return;
-      } catch (e) {}
       openBirthdayGrandEntrance(false);
     }
 
@@ -5633,13 +5663,13 @@ Rakesh 💕`;
     }
 
     function isDec12ISTOrLater() {
-      // Unlocked immediately as requested so Vanshika can experience everything right now
-      return Date.now() >= Date.UTC(2026, 11, 11, 0, 0, 0);
+      // 12 Dec Birthday celebration closed cleanly so it no longer auto-triggers on site load
+      return false;
     }
 
     async function syncBirthdayFeatureVisibility() {
       var preview = window.location.search.indexOf('bday_preview=1') !== -1;
-      if (preview || isDec12ISTOrLater()) {
+      if (preview) {
         applyBirthdayVisibility(true);
         return;
       }
@@ -5653,11 +5683,31 @@ Rakesh 💕`;
     }
     syncBirthdayFeatureVisibility();
 
-    // Auto-unlock smoothly the exact moment clock crosses 11 Dec 11:59:59 PM IST into 12 Dec 12:00 AM IST
-    setInterval(function() {
-      if (!window._isBirthdayUnlocked && isDec12ISTOrLater()) {
-        applyBirthdayVisibility(true);
+    // 17 December 3rd Month Anniversary Visibility: Strictly locked until 17 Dec 2026 00:00:00 AM IST (after 16 Dec 11:59:59 PM)
+    function isDec17ISTOrLater() {
+      return Date.now() >= Date.UTC(2026, 11, 16, 18, 30, 0);
+    }
+
+    function applyDec17Visibility(show) {
+      var nav17 = document.getElementById('nav-dec17-link');
+      var ban17 = document.getElementById('anniv-dec17-banner');
+      if (show) {
+        if (nav17) { nav17.classList.remove('hidden'); nav17.classList.add('flex'); }
+        if (ban17) { ban17.classList.remove('hidden'); ban17.classList.add('flex'); }
+      } else {
+        if (nav17) { nav17.classList.add('hidden'); nav17.classList.remove('flex'); }
+        if (ban17) { ban17.classList.add('hidden'); ban17.classList.remove('flex'); }
       }
+    }
+
+    function syncDec17FeatureVisibility() {
+      var preview17 = window.location.search.indexOf('dec17_preview=1') !== -1;
+      applyDec17Visibility(Boolean(preview17 || isDec17ISTOrLater()));
+    }
+    syncDec17FeatureVisibility();
+
+    setInterval(function() {
+      if (isDec17ISTOrLater()) applyDec17Visibility(true);
     }, 10000);
   </script>
   <!-- Preloader Controller: Instant, Responsive Dismiss -->

@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>17.12 ✦ Happy 3rd Month Anniversary, My Queen Vanshika</title>
+  <meta name="theme-color" content="#070314" />
+  <meta property="og:title" content="3rd Month Anniversary (17 Sept → 17 Dec) — Rakesh & Vanshika 💍" />
+  <meta property="og:description" content="91 Days, 3 Magical Months, and a Lifetime Still Waiting For Us." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    :root {
+      --bg-void: #060211;
+      --rose-gold: #ffbe9d;
+      --rose-pink: #ff5e90;
+      --gold-pure: #ffd984;
+      --champagne: #fff5ec;
+      --font-display: 'Cinzel', serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Sacramento', cursive;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, #240c3c 0%, #090318 56%, #04010a 100%);
+      color: var(--champagne);
+      font-family: var(--font-sans);
+      user-select: none;
+    }
+
+    #dec17-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      display: block;
+    }
+
+    .anniv-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+    }
+
+    .top-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: max(12px, env(safe-area-inset-top)) 14px 8px;
+      z-index: 10;
+    }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(16, 9, 36, 0.72);
+      border: 1px solid rgba(255, 198, 165, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--champagne);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glass-pill:hover { border-color: rgba(255, 217, 132, 0.58); transform: translateY(-1px); }
+    .glass-pill.music-on { border-color: rgba(255, 94, 144, 0.55); box-shadow: 0 0 18px rgba(255, 94, 144, 0.24); }
+
+    .center-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(18, 10, 38, 0.7);
+      border: 1px solid rgba(255, 217, 132, 0.3);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-pure);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Progress Dots */
+    .chapter-nav {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 2px 14px 8px;
+      flex-wrap: wrap;
+      z-index: 10;
+    }
+
+    .ch-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(14, 8, 32, 0.6);
+      color: rgba(255, 240, 232, 0.65);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .ch-chip.active {
+      border-color: rgba(255, 217, 132, 0.7);
+      background: linear-gradient(135deg, rgba(255, 94, 144, 0.3), rgba(245, 158, 11, 0.24));
+      color: #fff;
+      box-shadow: 0 0 16px rgba(255, 94, 144, 0.28);
+    }
+
+    /* Main Stage */
+    .stage-wrap {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px 20px;
+    }
+
+    .glass-card {
+      width: min(680px, 100%);
+      border-radius: 26px;
+      background: linear-gradient(165deg, rgba(24, 11, 48, 0.84), rgba(10, 6, 26, 0.92));
+      border: 1px solid rgba(255, 198, 165, 0.3);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 24px 68px rgba(0, 0, 0, 0.65), 0 0 42px rgba(255, 94, 144, 0.14);
+      animation: cardFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardFade {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .chapter-panel { display: none; }
+    .chapter-panel.active { display: block; }
+
+    .kicker-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 190, 157, 0.14);
+      border: 1px solid rgba(255, 190, 157, 0.36);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 10px;
+    }
+
+    .display-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 4.6vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff5ec 0%, #ffd984 45%, #ff6b96 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .script-sub {
+      font-family: var(--font-script);
+      font-size: clamp(25px, 4.8vw, 33px);
+      color: var(--rose-gold);
+      margin-bottom: 10px;
+    }
+
+    .lead-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(15px, 2.7vw, 19px);
+      line-height: 1.5;
+      color: rgba(255, 244, 238, 0.92);
+      max-width: 560px;
+      margin: 0 auto 16px;
+    }
+
+    /* Live Counter Grid */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .count-box {
+      padding: 10px 6px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 217, 132, 0.26);
+    }
+
+    .count-num {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 4vw, 28px);
+      font-weight: 800;
+      color: var(--gold-pure);
+    }
+
+    .count-lbl {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 224, 214, 0.72);
+    }
+
+    /* 3-Month Constellation Orbs */
+    .month-orbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .orb-btn {
+      padding: 12px 8px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 190, 157, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--champagne);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .orb-btn.active {
+      border-color: var(--gold-pure);
+      background: linear-gradient(145deg, rgba(255, 94, 144, 0.26), rgba(255, 217, 132, 0.16));
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 94, 144, 0.26);
+    }
+
+    .orb-note-box {
+      min-height: 58px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(8, 4, 20, 0.62);
+      border: 1px dashed rgba(255, 217, 132, 0.36);
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.45;
+      color: #ffe6d5;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Chapter 2 Flip Cards */
+    .vow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .vow-item {
+      padding: 13px 15px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 198, 165, 0.26);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .vow-item.opened {
+      border-color: rgba(255, 217, 132, 0.62);
+      background: linear-gradient(135deg, rgba(255, 94, 144, 0.16), rgba(245, 158, 11, 0.12));
+    }
+
+    /* Chapter 3 Polaroid Viewer */
+    .polaroid-frame {
+      width: min(290px, 78vw);
+      margin: 0 auto 14px;
+      padding: 10px 10px 16px;
+      border-radius: 16px;
+      background: #fff9f4;
+      color: #1c1028;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      transform: rotate(-1.2deg);
+      transition: transform 0.35s ease;
+    }
+
+    .polaroid-frame:hover { transform: rotate(0deg) scale(1.02); }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 9px;
+      background: #1a0d2b;
+    }
+
+    .polaroid-cap {
+      font-family: var(--font-script);
+      font-size: 24px;
+      line-height: 1.1;
+      color: #9f1239;
+    }
+
+    /* Chapter 4 Scratch-Off Card */
+    .scratch-wrap {
+      position: relative;
+      width: min(440px, 100%);
+      height: 165px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 217, 132, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: linear-gradient(145deg, #2b0f3f, #120622);
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.48;
+      color: #ffe8d6;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Chapter 5 Lanterns & Seal */
+    .lantern-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .lantern-btn {
+      padding: 14px 8px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 217, 132, 0.35);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--champagne);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lantern-btn.lit {
+      border-color: #ffd984;
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.32), rgba(255, 94, 144, 0.26));
+      box-shadow: 0 0 26px rgba(255, 217, 132, 0.35);
+      transform: translateY(-3px);
+    }
+
+    .primary-cta {
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff5e90, #f59e0b);
+      color: #16081a;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(255, 94, 144, 0.38);
+      transition: transform 0.2s ease;
+    }
+
+    .primary-cta:hover { transform: scale(1.03); }
+    .primary-cta.sealed { background: linear-gradient(135deg, #10b981, #fbbf24); color: #052219; }
+
+    .secondary-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--champagne);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Security Gate */
+    #vault-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 25%, #240c3c 0%, #060211 72%);
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    #vault-gate.unlocked { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .gate-card {
+      width: min(390px, 100%);
+      padding: 26px 20px;
+      border-radius: 26px;
+      background: rgba(18, 10, 38, 0.9);
+      border: 1px solid rgba(255, 198, 165, 0.34);
+      backdrop-filter: blur(20px);
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    }
+
+    .gate-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 12px; }
+    .role-btn {
+      padding: 10px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05); color: var(--champagne); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .role-btn.active { border-color: var(--rose-pink); background: rgba(255, 94, 144, 0.22); }
+
+    .gate-input {
+      width: 100%; padding: 12px; border-radius: 14px; border: 1px solid rgba(255, 198, 165, 0.3);
+      background: rgba(5, 2, 12, 0.85); color: #fff; font-size: 15px; text-align: center; letter-spacing: 0.2em; outline: none; margin-bottom: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .center-pill { display: none; }
+      .glass-card { padding: 18px 14px; }
+      .counter-grid { gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="vault-gate">
+    <div class="gate-card">
+      <div style="font-size: 36px; margin-bottom: 6px;">🌹💍</div>
+      <h2 style="font-family: var(--font-display); font-size: 20px; color: var(--gold-pure); margin-bottom: 6px;">3rd Month Anniversary</h2>
+      <p style="font-size: 12px; color: rgba(255,240,232,0.78); line-height: 1.5;">17 Sept → 17 Dec • Enter our secret passcode to unwrap 3 months of love.</p>
+      <div class="gate-roles">
+        <button type="button" class="role-btn active" id="gate-role-vanshika">👸 Vanshika</button>
+        <button type="button" class="role-btn" id="gate-role-rakesh">🤵 Rakesh</button>
+      </div>
+      <input type="password" id="gate-pin-input" class="gate-input" placeholder="••••" autocomplete="off" />
+      <button type="button" id="gate-submit-btn" class="primary-cta" style="width:100%;">Unlock 17 Dec Special 💖</button>
+      <div id="gate-error-msg" style="margin-top:10px; min-height:18px; font-size:12px; color:#fda4af;"></div>
+    </div>
+  </div>
+
+  <canvas id="dec17-canvas"></canvas>
+
+  <div class="anniv-shell">
+    <div class="top-hud">
+      <button type="button" class="glass-pill" onclick="goBackToVault()">
+        <span>←</span> <span>Back</span>
+      </button>
+      <div class="center-pill">17.09 → 17.12 • MONTH 03</div>
+      <button type="button" class="glass-pill music-on" id="btn-music">
+        <span id="music-icon">♫</span>
+        <span id="music-label">Love Song</span>
+      </button>
+    </div>
+
+    <div class="chapter-nav" id="chapter-nav">
+      <button type="button" class="ch-chip active" onclick="showChapter(0)">1. 91 Days</button>
+      <button type="button" class="ch-chip" onclick="showChapter(1)">2. Since You</button>
+      <button type="button" class="ch-chip" onclick="showChapter(2)">3. Polaroids</button>
+      <button type="button" class="ch-chip" onclick="showChapter(3)">4. Scratch Note</button>
+      <button type="button" class="ch-chip" onclick="showChapter(4)">5. Seal Forever</button>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="glass-card">
+        <!-- CHAPTER 1: 91 DAYS LIVE COUNTER & 3 MONTHS -->
+        <div class="chapter-panel active" id="chap-0">
+          <div class="kicker-pill">HAPPY 3RD MONTH ANNIVERSARY 🌹</div>
+          <h1 class="display-title">Three Months Of Choosing You</h1>
+          <div class="script-sub">17th September → 17th December</div>
+          <p class="lead-text">
+            Ninety-one days ago you said one simple "YES" — and turned my quiet hopes into the happiest three months of my life.
+          </p>
+
+          <div class="counter-grid">
+            <div class="count-box"><div class="count-num" id="cnt-months">3</div><div class="count-lbl">Months</div></div>
+            <div class="count-box"><div class="count-num" id="cnt-days">91</div><div class="count-lbl">Days</div></div>
+            <div class="count-box"><div class="count-num" id="cnt-hours">00</div><div class="count-lbl">Hours</div></div>
+            <div class="count-box"><div class="count-num" id="cnt-secs">00</div><div class="count-lbl">Seconds</div></div>
+          </div>
+
+          <div class="month-orbs">
+            <button type="button" class="orb-btn active" onclick="selectMonthOrb(0, this)">
+              <div style="font-size:18px;">🌱</div>
+              <div style="font-size:11px;font-weight:800;color:var(--gold-pure);">Month 1</div>
+              <div style="font-size:10px;opacity:0.75;">17 Sept – Oct</div>
+            </button>
+            <button type="button" class="orb-btn" onclick="selectMonthOrb(1, this)">
+              <div style="font-size:18px;">🌙</div>
+              <div style="font-size:11px;font-weight:800;color:var(--gold-pure);">Month 2</div>
+              <div style="font-size:10px;opacity:0.75;">17 Oct – Nov</div>
+            </button>
+            <button type="button" class="orb-btn" onclick="selectMonthOrb(2, this)">
+              <div style="font-size:18px;">👑</div>
+              <div style="font-size:11px;font-weight:800;color:var(--gold-pure);">Month 3</div>
+              <div style="font-size:10px;opacity:0.75;">17 Nov – 17 Dec</div>
+            </button>
+          </div>
+
+          <div class="orb-note-box" id="orb-note-box">
+            "Month 1: From nervous late-night texts to realizing your name became my favorite notification on earth."
+          </div>
+
+          <button type="button" class="primary-cta" onclick="showChapter(1)">Next: What Changed In Me →</button>
+        </div>
+
+        <!-- CHAPTER 2: 3 FLIP PROMISE CARDS -->
+        <div class="chapter-panel" id="chap-1">
+          <div class="kicker-pill">CHAPTER II • REAL FEELINGS</div>
+          <h2 class="display-title">How Three Months Changed Everything</h2>
+          <p class="lead-text" style="margin-bottom:12px;">Tap each card below to read what changed inside my heart since 17th September:</p>
+
+          <div class="vow-grid">
+            <div class="vow-item" onclick="toggleVowCard(this, 0)">
+              <div style="font-size:12px;font-weight:800;color:var(--gold-pure);margin-bottom:3px;">📱 Card 1 — My Mornings &amp; Nights (Tap to read)</div>
+              <div class="vow-body" style="font-size:13px;color:rgba(255,240,234,0.86);display:none;">
+                Before you, days just passed by. Now my first thought waking up and my last prayer before sleeping is keeping Vanshika smiling and safe.
+              </div>
+            </div>
+            <div class="vow-item" onclick="toggleVowCard(this, 1)">
+              <div style="font-size:12px;font-weight:800;color:var(--rose-gold);margin-bottom:3px;">💚 Card 2 — Your Rare Light-Green Eyes (Tap to read)</div>
+              <div class="vow-body" style="font-size:13px;color:rgba(255,240,234,0.86);display:none;">
+                Three months later, I still get butterflies looking at your photos. One glance from you melts every stress I carried all day.
+              </div>
+            </div>
+            <div class="vow-item" onclick="toggleVowCard(this, 2)">
+              <div style="font-size:12px;font-weight:800;color:#fda4af;margin-bottom:3px;">💍 Card 3 — Zero Expiry Date (Tap to read)</div>
+              <div class="vow-body" style="font-size:13px;color:rgba(255,240,234,0.86);display:none;">
+                Three months is just page one. Whether we're laughing or arguing, I am building a lifetime with you — until we celebrate 60 years together.
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="secondary-btn" onclick="showChapter(0)">‹ Back</button>
+            <button type="button" class="primary-cta" onclick="showChapter(2)">Next: Our Memory Polaroids →</button>
+          </div>
+        </div>
+
+        <!-- CHAPTER 3: POLAROID MEMORY ALBUM -->
+        <div class="chapter-panel" id="chap-2">
+          <div class="kicker-pill">CHAPTER III • US IN POLAROIDS</div>
+          <h2 class="display-title">My Favorite Views For 3 Months</h2>
+
+          <div class="polaroid-frame" onclick="nextPolaroid()">
+            <img id="polaroid-img" src="assests/latest/couple-night.jpeg" alt="Us Together" />
+            <div class="polaroid-cap" id="polaroid-cap">My safest place on earth ❤️</div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:12px;">
+            <button type="button" class="secondary-btn" onclick="prevPolaroid()">‹ Prev Photo</button>
+            <span id="polaroid-counter" style="font-size:12px;font-weight:700;color:var(--gold-pure);">1 / 7</span>
+            <button type="button" class="secondary-btn" onclick="nextPolaroid()">Next Photo ›</button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="secondary-btn" onclick="showChapter(1)">‹ Back</button>
+            <button type="button" class="primary-cta" onclick="showChapter(3)">Next: Scratch Secret Card →</button>
+          </div>
+        </div>
+
+        <!-- CHAPTER 4: INTERACTIVE GOLDEN SCRATCH CARD -->
+        <div class="chapter-panel" id="chap-3">
+          <div class="kicker-pill">CHAPTER IV • SECRET CONFESSION</div>
+          <h2 class="display-title">Scratch To Reveal My 3rd Month Note</h2>
+          <p class="lead-text" style="margin-bottom:12px;">Rub across the golden foil with your finger or mouse to uncover my secret message ✨</p>
+
+          <div class="scratch-wrap">
+            <div class="scratch-secret">
+              <div style="font-weight:800;color:var(--gold-pure);font-family:var(--font-sans);font-size:11px;letter-spacing:0.12em;margin-bottom:6px;">FOR MY VANSHIKA 💖</div>
+              "Every 17th, I fall for you like Day 1 — only deeper, prouder, and 100% certain you are the woman I want for my entire life. — Rakesh 💍"
+            </div>
+            <canvas id="scratch-canvas"></canvas>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="secondary-btn" onclick="resetScratchCard()">↺ Reset Foil</button>
+            <button type="button" class="primary-cta" onclick="showChapter(4)">Final Chapter: Light 3 Lanterns →</button>
+          </div>
+        </div>
+
+        <!-- CHAPTER 5: LIGHT 3 LANTERNS & SEAL MONTH 4 -->
+        <div class="chapter-panel" id="chap-4">
+          <div class="kicker-pill">FINALE • 17 DEC → FOREVER</div>
+          <h2 class="display-title">Light All 3 Anniversary Lanterns</h2>
+          <p class="lead-text" style="margin-bottom:12px;">Tap each lantern to send it floating into our sky, then seal Month 3 forever:</p>
+
+          <div class="lantern-row">
+            <button type="button" class="lantern-btn" id="lant-0" onclick="lightLantern(0)">
+              <div style="font-size:24px;margin-bottom:4px;">🏮</div>
+              <div>Pure Love</div>
+            </button>
+            <button type="button" class="lantern-btn" id="lant-1" onclick="lightLantern(1)">
+              <div style="font-size:24px;margin-bottom:4px;">🏮</div>
+              <div>Unbroken Trust</div>
+            </button>
+            <button type="button" class="lantern-btn" id="lant-2" onclick="lightLantern(2)">
+              <div style="font-size:24px;margin-bottom:4px;">🏮</div>
+              <div>Forever Us</div>
+            </button>
+          </div>
+
+          <div id="finale-seal-note" style="min-height:24px;font-size:12px;color:var(--gold-pure);font-weight:700;margin-bottom:12px;"></div>
+
+          <div class="btn-row">
+            <button type="button" class="secondary-btn" onclick="showChapter(3)">‹ Back</button>
+            <button type="button" class="primary-cta" id="btn-seal-month3" onclick="sealMonthThree()">💍 Seal 3rd Month Anniversary ❤️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bg-audio" preload="none" loop style="display:none"></audio>
+  <div id="yt-dec17-player" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"></div>
+
+  <script>
+    const IS_EMBEDDED = new URLSearchParams(window.location.search).get("embedded") === "1" || window.self !== window.top;
+    const SESSION_PIN_KEY = "vault_session_pin";
+    const SESSION_NAME_KEY = "vault_session_name";
+
+    function goBackToVault() {
+      if (IS_EMBEDDED) {
+        try { window.parent.postMessage({ type: "CLOSE_EXPERIENCE_OVERLAY" }, window.location.origin); return; } catch (e) {}
+      }
+      window.location.href = "/";
+    }
+
+    let isUnlocked = false;
+    let bootStarted = false;
+    let gateSelectedSender = "Vanshika 👸";
+
+    const gateOverlay = document.getElementById("vault-gate");
+    const gatePinInput = document.getElementById("gate-pin-input");
+    const gateSubmitBtn = document.getElementById("gate-submit-btn");
+    const gateErrorMsg = document.getElementById("gate-error-msg");
+    const gateRoleVanshika = document.getElementById("gate-role-vanshika");
+    const gateRoleRakesh = document.getElementById("gate-role-rakesh");
+
+    function getCachedPins() {
+      try {
+        const s = JSON.parse(localStorage.getItem("cached_security_pins") || "{}");
+        return { vanshika: s.vanshika || "1709", rakesh: s.rakesh || "1212", admin: s.admin || "Vanshika170926" };
+      } catch (e) {
+        return { vanshika: "1709", rakesh: "1212", admin: "Vanshika170926" };
+      }
+    }
+
+    function isKnownValidPin(raw) {
+      const pin = String(raw || "").trim();
+      if (!pin) return false;
+      const p = getCachedPins();
+      return pin === "1709" || pin === "1212" || pin === "Vanshika170926" || pin === p.vanshika || pin === p.rakesh || pin === p.admin;
+    }
+
+    function resolveSenderFromPin(raw) {
+      const pin = String(raw || "").trim();
+      const p = getCachedPins();
+      if (pin === "1212" || pin === "Vanshika170926" || pin === p.rakesh || pin === p.admin) return "Rakesh 🤵";
+      if (pin === "1709" || pin === p.vanshika) return "Vanshika 👸";
+      return gateSelectedSender;
+    }
+
+    function isPageReload() {
+      try {
+        const e = performance.getEntriesByType && performance.getEntriesByType("navigation");
+        if (e && e.length > 0 && e[0].type) return e[0].type === "reload" || e[0].type === "back_forward";
+      } catch (err) {}
+      return false;
+    }
+
+    function hasActiveVaultSession() {
+      if (!IS_EMBEDDED && !isPageReload()) return false;
+      const sp = sessionStorage.getItem("chat_user_pin") || sessionStorage.getItem(SESSION_PIN_KEY);
+      const sn = sessionStorage.getItem("chat_user_name") || sessionStorage.getItem(SESSION_NAME_KEY);
+      return Boolean(sp && sn && isKnownValidPin(sp));
+    }
+
+    async function unlockAnniversary(senderName, pin) {
+      if (isUnlocked) return;
+      const isAdminPreview = window.location.search.includes("admin_preview=1") || window.location.search.includes("dec17_preview=1") || pin === "Vanshika170926";
+      const isDec17 = Date.now() >= Date.UTC(2026, 11, 16, 18, 30, 0);
+      if (!isAdminPreview && !isDec17) {
+        gateErrorMsg.textContent = "🌹 Secret 3rd Month Anniversary unlocks at 12:00 AM on 17th December! Come back on 17 Dec 💖";
+        return;
+      }
+      isUnlocked = true;
+      if (senderName && pin) {
+        try {
+          sessionStorage.setItem(SESSION_PIN_KEY, pin);
+          sessionStorage.setItem(SESSION_NAME_KEY, senderName);
+          sessionStorage.setItem("chat_user_name", senderName);
+          sessionStorage.setItem("chat_user_pin", pin);
+          localStorage.removeItem(SESSION_PIN_KEY);
+        } catch (e) {}
+      }
+      if (gateOverlay) gateOverlay.classList.add("unlocked");
+      bootAnniversary();
+    }
+
+    gateRoleVanshika.addEventListener("click", () => {
+      gateSelectedSender = "Vanshika 👸";
+      gateRoleVanshika.classList.add("active");
+      gateRoleRakesh.classList.remove("active");
+    });
+
+    gateRoleRakesh.addEventListener("click", () => {
+      gateSelectedSender = "Rakesh 🤵";
+      gateRoleRakesh.classList.add("active");
+      gateRoleVanshika.classList.remove("active");
+    });
+
+    async function handleGateSubmit() {
+      const pin = gatePinInput.value.trim();
+      if (!pin) { gateErrorMsg.textContent = "Please enter our secret passcode."; gatePinInput.focus(); return; }
+      if (isKnownValidPin(pin)) {
+        const sender = resolveSenderFromPin(pin);
+        gateErrorMsg.textContent = "";
+        unlockAnniversary(sender, pin);
+        fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sender, pin, failed: false }) }).catch(() => {});
+        return;
+      }
+      try {
+        const r = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sender: gateSelectedSender, pin, failed: false }) });
+        const d = await r.json();
+        if (r.ok && d && d.success) { unlockAnniversary(d.sender || gateSelectedSender, pin); return; }
+      } catch (e) {}
+      gateErrorMsg.textContent = "Wrong passcode. Only You & Me allowed ❤️";
+    }
+
+    gateSubmitBtn.addEventListener("click", handleGateSubmit);
+    gatePinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") handleGateSubmit(); });
+
+    /* =========================================================================
+       MUSIC ENGINE (EMBEDDED + STANDALONE)
+       ========================================================================= */
+    const btnMusic = document.getElementById("btn-music");
+    const musicIcon = document.getElementById("music-icon");
+    const musicLabel = document.getElementById("music-label");
+    const bgAudio = document.getElementById("bg-audio");
+    let musicOn = true;
+    let activeSong = null;
+    let ytPlayer = null;
+    let ytReady = false;
+    let needsGesture = false;
+
+    function resolveSong() {
+      try { const s = JSON.parse(localStorage.getItem("love_vault_featured_song") || "null"); if (s && (s.videoId || s.url)) return s; } catch (e) {}
+      try { const l = JSON.parse(localStorage.getItem("love_vault_playlist") || "null"); if (Array.isArray(l) && l[0] && (l[0].videoId || l[0].url)) return l[0]; } catch (e) {}
+      return { title: "Romantic Love Melody", type: "audio_url", url: "music/keshariyaa.mp3" };
+    }
+
+    function updateMusicUI() {
+      const t = (activeSong && activeSong.title) ? activeSong.title : "Love Song";
+      const short = t.length > 20 ? t.slice(0, 18) + "…" : t;
+      btnMusic.classList.toggle("music-on", musicOn);
+      musicIcon.textContent = musicOn ? "♫" : "♪";
+      musicLabel.textContent = musicOn ? short : "Music Off";
+    }
+
+    function preloadYT() {
+      if (IS_EMBEDDED || window._ytDec17Req) return;
+      window._ytDec17Req = true;
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    }
+    if (!IS_EMBEDDED) preloadYT();
+
+    function mountYT(vid) {
+      if (IS_EMBEDDED || !vid) return;
+      if (ytPlayer && ytReady) { try { ytPlayer.loadVideoById(vid); ytPlayer.unMute(); ytPlayer.setVolume(70); ytPlayer.playVideo(); } catch (e) {} return; }
+      if (!window.YT || !window.YT.Player) { preloadYT(); return; }
+      try {
+        ytPlayer = new YT.Player("yt-dec17-player", {
+          height: "140", width: "240", videoId: vid,
+          playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: vid, playsinline: 1, origin: window.location.origin },
+          events: {
+            onReady: () => { ytReady = true; try { ytPlayer.unMute(); ytPlayer.setVolume(70); if (musicOn) ytPlayer.playVideo(); } catch (e) {} },
+            onStateChange: (ev) => { if (ev.data === YT.PlayerState.PLAYING) needsGesture = false; else if (ev.data === YT.PlayerState.ENDED && musicOn) try { ytPlayer.playVideo(); } catch (e) {} },
+            onError: () => { if (musicOn) playNativeAudio(); }
+          }
+        });
+      } catch (e) {}
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      if (!IS_EMBEDDED && musicOn && activeSong && activeSong.type === "youtube" && activeSong.videoId) mountYT(activeSong.videoId);
+    };
+
+    function playNativeAudio() {
+      if (IS_EMBEDDED || !musicOn) return;
+      const url = (activeSong && activeSong.type !== "youtube" && activeSong.url) ? activeSong.url : "music/keshariyaa.mp3";
+      if (!bgAudio.getAttribute("src") || !bgAudio.getAttribute("src").endsWith(url)) bgAudio.src = url;
+      bgAudio.volume = 0.5;
+      bgAudio.play().then(() => { needsGesture = false; }).catch(() => { needsGesture = true; });
+    }
+
+    function startMusic() {
+      activeSong = resolveSong();
+      musicOn = true;
+      updateMusicUI();
+      if (IS_EMBEDDED) {
+        try { window.parent.postMessage({ type: "EXPERIENCE_READY" }, window.location.origin); } catch (e) {}
+        return;
+      }
+      if (activeSong && activeSong.type === "youtube" && activeSong.videoId) { preloadYT(); mountYT(activeSong.videoId); }
+      else playNativeAudio();
+    }
+
+    btnMusic.addEventListener("click", () => {
+      if (!isUnlocked) return;
+      if (IS_EMBEDDED) {
+        try { window.parent.postMessage({ type: "TOGGLE_EXPERIENCE_MUSIC" }, window.location.origin); } catch (e) {}
+        return;
+      }
+      musicOn = !musicOn;
+      updateMusicUI();
+      if (!musicOn) {
+        if (ytPlayer && ytPlayer.pauseVideo) try { ytPlayer.pauseVideo(); } catch (e) {}
+        try { bgAudio.pause(); } catch (e) {}
+      } else if (activeSong && activeSong.type === "youtube" && activeSong.videoId) {
+        mountYT(activeSong.videoId);
+      } else {
+        playNativeAudio();
+      }
+    });
+
+    window.addEventListener("message", (ev) => {
+      if (ev.origin !== window.location.origin || !ev.data) return;
+      if (ev.data.type === "EXPERIENCE_MUSIC_STATE") {
+        musicOn = Boolean(ev.data.playing);
+        if (ev.data.title) activeSong = Object.assign({}, activeSong || {}, { title: ev.data.title });
+        updateMusicUI();
+      }
+    });
+
+    /* =========================================================================
+       INTERACTIVE CHAPTERS LOGIC
+       ========================================================================= */
+    const MONTH_NOTES = [
+      '"Month 1: From nervous late-night texts to realizing your name became my favorite notification on earth."',
+      '"Month 2: Even through tired nights and tough moods, I fell even deeper for your genuine, soft heart."',
+      '"Month 3: Celebrating your 12 Dec Birthday and holding onto 17 Dec — three months down, forever still ahead!"'
+    ];
+
+    function selectMonthOrb(idx, btn) {
+      document.querySelectorAll(".orb-btn").forEach((el) => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      document.getElementById("orb-note-box").textContent = MONTH_NOTES[idx] || MONTH_NOTES[0];
+      launchBurst(cw * 0.5, ch * 0.45);
+    }
+
+    function showChapter(idx) {
+      document.querySelectorAll(".chapter-panel").forEach((el, i) => el.classList.toggle("active", i === idx));
+      document.querySelectorAll(".ch-chip").forEach((el, i) => el.classList.toggle("active", i === idx));
+      if (idx === 3) setTimeout(initScratchCanvas, 60);
+    }
+
+    function toggleVowCard(card) {
+      card.classList.toggle("opened");
+      const body = card.querySelector(".vow-body");
+      if (body) body.style.display = card.classList.contains("opened") ? "block" : "none";
+      launchBurst(cw * 0.5, ch * 0.5);
+    }
+
+    const POLAROIDS = [
+      { src: "assests/latest/couple-night.jpeg", cap: "My safest place on earth ❤️" },
+      { src: "assests/latest/couple-night-2.jpeg", cap: "Every night feels lighter with you ✨" },
+      { src: "assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/together_forever.jpeg", cap: "Together forever, zero looking back 💍" },
+      { src: "assests/future-wife.jpeg", cap: "My future wife & forever home 👑" },
+      { src: "assests/forever.jpeg", cap: "Three months & counting to eternity 💖" },
+      { src: "assests/latest/vanshika-soft-portrait.jpeg", cap: "The smile I pray to protect forever 🌸" },
+      { src: "assests/eyes.jpeg", cap: "Those rare light-green eyes I live for 💚" }
+    ];
+    let polIdx = 0;
+
+    function renderPolaroid() {
+      const item = POLAROIDS[polIdx];
+      document.getElementById("polaroid-img").src = item.src;
+      document.getElementById("polaroid-cap").textContent = item.cap;
+      document.getElementById("polaroid-counter").textContent = (polIdx + 1) + " / " + POLAROIDS.length;
+    }
+
+    function nextPolaroid() { polIdx = (polIdx + 1) % POLAROIDS.length; renderPolaroid(); }
+    function prevPolaroid() { polIdx = (polIdx - 1 + POLAROIDS.length) % POLAROIDS.length; renderPolaroid(); }
+
+    /* Chapter 4 Scratch-Off Foil */
+    let scratchInitDone = false;
+    function initScratchCanvas() {
+      const sc = document.getElementById("scratch-canvas");
+      if (!sc) return;
+      const box = sc.parentElement.getBoundingClientRect();
+      if (box.width < 10) return;
+      if (scratchInitDone && sc.width > 0) return;
+      scratchInitDone = true;
+      sc.width = Math.floor(box.width);
+      sc.height = Math.floor(box.height);
+      const sctx = sc.getContext("2d");
+      const g = sctx.createLinearGradient(0, 0, sc.width, sc.height);
+      g.addColorStop(0, "#fbbf24");
+      g.addColorStop(0.5, "#f472b6");
+      g.addColorStop(1, "#f59e0b");
+      sctx.fillStyle = g;
+      sctx.fillRect(0, 0, sc.width, sc.height);
+      sctx.fillStyle = "rgba(22, 8, 30, 0.85)";
+      sctx.font = "800 14px 'Plus Jakarta Sans', sans-serif";
+      sctx.textAlign = "center";
+      sctx.fillText("✨ SCRATCH HERE WITH FINGER / MOUSE ✨", sc.width * 0.5, sc.height * 0.52);
+
+      let drawing = false;
+      const scratchAt = (cx, cy) => {
+        const r = sc.getBoundingClientRect();
+        const x = cx - r.left;
+        const y = cy - r.top;
+        sctx.globalCompositeOperation = "destination-out";
+        sctx.beginPath();
+        sctx.arc(x, y, 22, 0, Math.PI * 2);
+        sctx.fill();
+      };
+      sc.onpointerdown = (e) => { drawing = true; scratchAt(e.clientX, e.clientY); };
+      sc.onpointermove = (e) => { if (drawing) scratchAt(e.clientX, e.clientY); };
+      window.addEventListener("pointerup", () => { drawing = false; });
+    }
+
+    function resetScratchCard() {
+      scratchInitDone = false;
+      initScratchCanvas();
+    }
+
+    /* Chapter 5 Lanterns & Seal */
+    const litLanterns = [false, false, false];
+    function lightLantern(idx) {
+      litLanterns[idx] = true;
+      document.getElementById("lant-" + idx).classList.add("lit");
+      risingLanterns.push({ x: cw * (0.25 + idx * 0.25), y: ch * 0.72, vy: -48 - Math.random() * 20, size: 16, life: 1 });
+      launchBurst(cw * (0.25 + idx * 0.25), ch * 0.45);
+      const count = litLanterns.filter(Boolean).length;
+      document.getElementById("finale-seal-note").textContent =
+        count === 3 ? "✨ All 3 lanterns lit! Tap Seal below to lock Month 4!" : `🏮 ${count} / 3 lanterns glowing in our sky...`;
+    }
+
+    function sealMonthThree() {
+      [0, 1, 2].forEach((i) => { if (!litLanterns[i]) lightLantern(i); });
+      const btn = document.getElementById("btn-seal-month3");
+      btn.classList.add("sealed");
+      btn.textContent = "💖 3rd Month Sealed • 17 Sept → 17 Dec → Forever";
+      document.getElementById("finale-seal-note").textContent = "🔒 Happy 3rd Month Anniversary, Vanshika! Month 4 & Forever starts now ❤️🎉";
+      for (let i = 0; i < 6; i++) setTimeout(() => launchBurst(cw * (0.2 + Math.random() * 0.6), ch * (0.2 + Math.random() * 0.4)), i * 180);
+    }
+
+    /* Live Love Counter since 17 Sept 2026 00:00:00 IST */
+    const START_DATE_MS = Date.UTC(2026, 8, 16, 18, 30, 0);
+    function updateLoveCounter() {
+      const diff = Math.max(0, Date.now() - START_DATE_MS);
+      const totalSec = Math.floor(diff / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hrs = Math.floor((totalSec % 86400) / 3600);
+      const secs = totalSec % 60;
+      document.getElementById("cnt-months").textContent = "3";
+      document.getElementById("cnt-days").textContent = String(days);
+      document.getElementById("cnt-hours").textContent = String(hrs).padStart(2, "0");
+      document.getElementById("cnt-secs").textContent = String(secs).padStart(2, "0");
+    }
+
+    /* =========================================================================
+       60FPS CONSTELLATION + FLOATING LANTERNS + SPARK BURST CANVAS
+       ========================================================================= */
+    const canvas = document.getElementById("dec17-canvas");
+    const ctx = canvas.getContext("2d", { alpha: false });
+    let cw = 0, ch = 0, dpr = 1;
+    const stars = [];
+    const bursts = [];
+    const risingLanterns = [];
+    let lastTs = 0;
+
+    function initCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      canvas.width = Math.floor(cw * dpr);
+      canvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars.length = 0;
+      for (let i = 0; i < 85; i++) {
+        stars.push({ x: Math.random() * cw, y: Math.random() * ch, r: 0.7 + Math.random() * 1.8, p: Math.random() * 6.28 });
+      }
+    }
+
+    function launchBurst(bx, by) {
+      const cols = ["#ffd984", "#ff6b96", "#f472b6", "#c084fc"];
+      for (let i = 0; i < 28; i++) {
+        const a = (Math.PI * 2 * i) / 28;
+        const s = 55 + Math.random() * 145;
+        bursts.push({ x: bx, y: by, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col: cols[i % cols.length] });
+      }
+    }
+
+    function renderLoop(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      const bg = ctx.createLinearGradient(0, 0, 0, ch);
+      bg.addColorStop(0, "#0b041c");
+      bg.addColorStop(0.6, "#17072b");
+      bg.addColorStop(1, "#05020e");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, cw, ch);
+
+      for (let i = 0; i < stars.length; i++) {
+        const st = stars[i];
+        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(ts * 0.0025 + st.p));
+        ctx.fillStyle = `rgba(255,245,234,${a})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3 Soft Glowing Orbit Rings symbolizing 3 Months Together
+      ctx.save();
+      ctx.translate(cw * 0.5, ch * 0.5);
+      for (let r = 1; r <= 3; r++) {
+        ctx.strokeStyle = `rgba(255, 190, 157, ${0.14 - r * 0.03})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * Math.min(cw, ch) * 0.16, r * Math.min(cw, ch) * 0.11, ts * 0.00018 * (r % 2 ? 1 : -1), 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      for (let i = risingLanterns.length - 1; i >= 0; i--) {
+        const l = risingLanterns[i];
+        l.y += l.vy * dt;
+        l.x += Math.sin(ts * 0.002 + i) * 14 * dt;
+        l.life -= dt * 0.14;
+        if (l.life <= 0 || l.y < -30) { risingLanterns.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = l.life;
+        const g = ctx.createRadialGradient(l.x, l.y, 2, l.x, l.y, 26);
+        g.addColorStop(0, "rgba(255, 224, 140, 0.95)");
+        g.addColorStop(1, "rgba(255, 94, 144, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(l.x, l.y, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fde68a";
+        ctx.beginPath();
+        ctx.roundRect(l.x - 8, l.y - 11, 16, 22, 5);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.vy += 95 * dt;
+        b.life -= dt * 0.9;
+        if (b.life <= 0) { bursts.splice(i, 1); continue; }
+        ctx.globalAlpha = b.life;
+        ctx.fillStyle = b.col;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(renderLoop);
+    }
+
+    function bootAnniversary() {
+      if (bootStarted) return;
+      bootStarted = true;
+      initCanvas();
+      updateLoveCounter();
+      setInterval(updateLoveCounter, 1000);
+      renderPolaroid();
+      startMusic();
+      window.addEventListener("resize", initCanvas);
+      requestAnimationFrame(renderLoop);
+    }
+
+    if (hasActiveVaultSession()) {
+      unlockAnniversary(
+        sessionStorage.getItem("chat_user_name") || sessionStorage.getItem(SESSION_NAME_KEY),
+        sessionStorage.getItem("chat_user_pin") || sessionStorage.getItem(SESSION_PIN_KEY)
+      );
+    } else {
+      setTimeout(() => { try { gatePinInput.focus(); } catch (e) {} }, 150);
+    }
+  </script>
+</body>
+</html>
