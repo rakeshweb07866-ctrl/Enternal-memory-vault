@@ -269,6 +269,10 @@ function applySuccessfulLogin(name, pin, authSessionId, opts) {
   if (typeof maybeAutoLaunchBirthdayEntrance === 'function') {
     maybeAutoLaunchBirthdayEntrance(fromFreshLogin);
   }
+  // Show 17 Dec 3rd Month Anniversary True-Love Entrance on fresh login
+  if (typeof maybeAutoLaunchDec17Entrance === 'function') {
+    maybeAutoLaunchDec17Entrance(fromFreshLogin);
+  }
 }
 
 async function confirmNameLogin() {
@@ -288,6 +292,17 @@ async function confirmNameLogin() {
     if (pinInput) pinInput.focus();
     return;
   }
+
+  // Start the active featured playlist song (never folder tracks) immediately on login tap
+  try {
+    if (typeof window.loadYouTubeAPI === 'function') window.loadYouTubeAPI();
+    if (typeof resolveRomanticNonBirthdaySong === 'function' && typeof playLoveSong === 'function') {
+      const playlistSong = resolveRomanticNonBirthdaySong();
+      if (playlistSong && (!isPlayingMusic || (typeof isBirthdaySongObj === 'function' && isBirthdaySongObj(currentPlayingSong)))) {
+        playLoveSong(playlistSong);
+      }
+    }
+  } catch (e) {}
 
   const clientDevice = {
     userAgent: navigator.userAgent || '',

@@ -469,6 +469,10 @@ function playAudioDirect(audio, songUrl, fallbackUrl) {
 
 function playLoveSong(song) {
   if (!song) return;
+  if (window._ytRetryInterval) {
+    clearInterval(window._ytRetryInterval);
+    window._ytRetryInterval = null;
+  }
   setActiveLoveSong(song, true);
 
   const audio = document.getElementById('bg-music-player');
@@ -476,8 +480,9 @@ function playLoveSong(song) {
   const ytToggleBtn = document.getElementById('dock-video-toggle-btn');
 
   if (song.type === 'youtube') {
+    window._ytPendingSongId = song.id || song.videoId;
     if (audio) {
-      try { audio.pause(); } catch (e) {}
+      try { audio.pause(); audio.currentTime = 0; } catch (e) {}
     }
     if (dock) dock.classList.remove('hidden');
     if (ytToggleBtn) ytToggleBtn.classList.remove('hidden');
@@ -515,25 +520,29 @@ function playLoveSong(song) {
       isPlayingMusic = true;
       updateMusicUI(true);
       let attempts = 0;
-      const retryInterval = setInterval(() => {
+      window._ytRetryInterval = setInterval(() => {
         attempts++;
         if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
-          clearInterval(retryInterval);
+          clearInterval(window._ytRetryInterval);
+          window._ytRetryInterval = null;
           try {
+            const target = currentPlayingSong || song;
             const savedVol = Number(localStorage.getItem(VOLUME_KEY) || 0.8);
             if (typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
             if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(savedVol * 100);
-            ytPlayer.loadVideoById(song.videoId);
+            ytPlayer.loadVideoById(target.videoId);
             ytPlayer.playVideo();
             isPlayingMusic = true;
             updateMusicUI(true);
           } catch (e) {}
-        } else if (attempts > 20) {
-          clearInterval(retryInterval);
+        } else if (attempts > 25) {
+          clearInterval(window._ytRetryInterval);
+          window._ytRetryInterval = null;
         }
       }, 200);
     }
   } else {
+    window._ytPendingSongId = null;
     // Native Audio (MP3 / URL / Local Blob)
     if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
       try { ytPlayer.pauseVideo(); } catch (e) {}

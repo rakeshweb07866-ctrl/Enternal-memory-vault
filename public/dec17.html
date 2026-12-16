@@ -2,67 +2,119 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>17.12 ✦ Happy 3rd Month Anniversary, My Queen Vanshika</title>
-  <meta name="theme-color" content="#070314" />
-  <meta property="og:title" content="3rd Month Anniversary (17 Sept → 17 Dec) — Rakesh & Vanshika 💍" />
-  <meta property="og:description" content="91 Days, 3 Magical Months, and a Lifetime Still Waiting For Us." />
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>My Love, My Future Wife — Happy 3rd Month Anniversary 💞</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     :root {
-      --bg-void: #060211;
-      --rose-gold: #ffbe9d;
-      --rose-pink: #ff5e90;
+      --bg-void: #07020d;
+      --rose-gold: #ffccb6;
       --gold-pure: #ffd984;
-      --champagne: #fff5ec;
+      --crimson: #fb3769;
+      --champagne: #fff4ec;
+      --glass: rgba(20, 6, 30, 0.72);
+      --border: rgba(255, 217, 132, 0.30);
       --font-display: 'Cinzel', serif;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-script: 'Sacramento', cursive;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 20%, #240c3c 0%, #090318 56%, #04010a 100%);
+      background: var(--bg-void);
       color: var(--champagne);
-      font-family: var(--font-sans);
+      font-family: var(--font-ui);
+      -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
 
-    #dec17-canvas {
+    #love-universe-canvas {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
       z-index: 1;
       display: block;
     }
 
-    .anniv-shell {
+    /* Security Gate (Refresh-only session, never blocks embedded vault) */
+    #vault-gate {
       position: fixed;
       inset: 0;
-      z-index: 5;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 35%, rgba(88, 12, 52, 0.96), rgba(7, 2, 13, 0.99));
+      backdrop-filter: blur(22px);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #vault-gate.unlocked { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .gate-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 28px 22px;
+      border-radius: 26px;
+      background: rgba(18, 5, 28, 0.88);
+      border: 1px solid rgba(255, 217, 132, 0.36);
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+    }
+
+    .role-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 12px; }
+    .role-btn {
+      padding: 10px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffe8db;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .role-btn.active { border-color: var(--gold-pure); background: rgba(251, 55, 105, 0.25); }
+
+    .pin-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(7, 2, 13, 0.8);
+      color: #fff;
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 0.2em;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    /* Main Shell */
+    .shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
-      height: 100dvh;
-      width: 100%;
+      padding: 12px 14px;
+      pointer-events: none;
     }
+    .shell button, .shell canvas.interactive-canvas, .shell a { pointer-events: auto; }
 
     .top-hud {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: max(12px, env(safe-area-inset-top)) 14px 8px;
-      z-index: 10;
+      flex-wrap: wrap;
     }
 
     .glass-pill {
@@ -71,588 +123,548 @@
       gap: 7px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(16, 9, 36, 0.72);
-      border: 1px solid rgba(255, 198, 165, 0.28);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(16px);
       color: var(--champagne);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
+    .glass-pill:hover { transform: translateY(-1px); border-color: var(--gold-pure); }
 
-    .glass-pill:hover { border-color: rgba(255, 217, 132, 0.58); transform: translateY(-1px); }
-    .glass-pill.music-on { border-color: rgba(255, 94, 144, 0.55); box-shadow: 0 0 18px rgba(255, 94, 144, 0.24); }
-
-    .center-pill {
+    .month-badge {
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(18, 10, 38, 0.7);
-      border: 1px solid rgba(255, 217, 132, 0.3);
+      background: linear-gradient(90deg, rgba(251, 55, 105, 0.28), rgba(255, 217, 132, 0.2));
+      border: 1px solid rgba(255, 217, 132, 0.45);
       font-family: var(--font-display);
-      font-size: 10px;
+      font-size: 10.5px;
+      font-weight: 800;
       letter-spacing: 0.16em;
-      text-transform: uppercase;
       color: var(--gold-pure);
-      backdrop-filter: blur(12px);
+      text-transform: uppercase;
     }
 
-    /* Progress Dots */
-    .chapter-nav {
+    .tabs-bar {
       display: flex;
       justify-content: center;
       gap: 6px;
-      padding: 2px 14px 8px;
+      margin: 8px 0 8px;
       flex-wrap: wrap;
-      z-index: 10;
     }
 
-    .ch-chip {
-      padding: 5px 11px;
+    .tab-pill {
+      padding: 6px 13px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(14, 8, 32, 0.6);
-      color: rgba(255, 240, 232, 0.65);
+      border: 1px solid rgba(255, 217, 132, 0.22);
+      background: rgba(16, 5, 25, 0.66);
+      color: rgba(255, 232, 220, 0.8);
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.22s ease;
     }
-
-    .ch-chip.active {
-      border-color: rgba(255, 217, 132, 0.7);
-      background: linear-gradient(135deg, rgba(255, 94, 144, 0.3), rgba(245, 158, 11, 0.24));
+    .tab-pill.active {
+      border-color: var(--gold-pure);
       color: #fff;
-      box-shadow: 0 0 16px rgba(255, 94, 144, 0.28);
+      background: linear-gradient(135deg, rgba(251, 55, 105, 0.46), rgba(245, 158, 11, 0.28));
+      box-shadow: 0 0 18px rgba(251, 55, 105, 0.35);
     }
 
-    /* Main Stage */
     .stage-wrap {
-      flex: 1 1 auto;
-      overflow-y: auto;
+      flex: 1;
+      min-height: 0;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 8px 14px 20px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      pointer-events: auto;
+      padding: 4px 0 26px;
     }
 
-    .glass-card {
-      width: min(680px, 100%);
+    .stage-card {
+      width: min(740px, 95vw);
+      margin: auto 0;
+      padding: clamp(14px, 2.8vw, 26px);
       border-radius: 26px;
-      background: linear-gradient(165deg, rgba(24, 11, 48, 0.84), rgba(10, 6, 26, 0.92));
-      border: 1px solid rgba(255, 198, 165, 0.3);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      padding: 22px 20px;
+      background: var(--glass);
+      border: 1px solid rgba(255, 217, 132, 0.3);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       text-align: center;
-      box-shadow: 0 24px 68px rgba(0, 0, 0, 0.65), 0 0 42px rgba(255, 94, 144, 0.14);
-      animation: cardFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: auto;
     }
 
-    @keyframes cardFade {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @media (max-width: 640px) {
+      .shell { padding: 8px 10px; }
+      .top-hud { gap: 6px; }
+      .glass-pill { padding: 6px 11px; font-size: 11px; }
+      .month-badge { padding: 5px 10px; font-size: 9.5px; letter-spacing: 0.11em; }
+      .tabs-bar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        margin: 8px 0;
+      }
+      .tab-pill { padding: 7px 8px; font-size: 10.5px; text-align: center; }
+      .stage-card { width: 100%; padding: 14px 12px 18px; border-radius: 20px; }
+      .pulse-heart-orb { width: 74px !important; height: 74px !important; }
+      .moon-portrait-ring { width: 74px !important; height: 74px !important; }
+      .canvas-stage-box { height: 185px !important; }
+      .bridge-box { height: 175px !important; }
+      .floating-wish-pill, .moon-story-box, .final-promise-card { font-size: 14px !important; padding: 9px 11px !important; }
+      .btn-row { gap: 8px; }
+      .primary-cta, .secondary-btn { width: 100%; padding: 10px 14px; font-size: 11.5px; }
     }
 
-    .chapter-panel { display: none; }
-    .chapter-panel.active { display: block; }
+    .act-panel { display: none; animation: fadeInAct 0.42s ease forwards; }
+    .act-panel.active { display: block; }
+    @keyframes fadeInAct { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    .kicker-pill {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(255, 190, 157, 0.14);
-      border: 1px solid rgba(255, 190, 157, 0.36);
+    .kicker {
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.17em;
       text-transform: uppercase;
       color: var(--rose-gold);
-      margin-bottom: 10px;
-    }
-
-    .display-title {
-      font-family: var(--font-display);
-      font-size: clamp(22px, 4.6vw, 34px);
-      font-weight: 800;
-      line-height: 1.15;
-      background: linear-gradient(135deg, #fff5ec 0%, #ffd984 45%, #ff6b96 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
       margin-bottom: 6px;
     }
 
-    .script-sub {
-      font-family: var(--font-script);
-      font-size: clamp(25px, 4.8vw, 33px);
-      color: var(--rose-gold);
-      margin-bottom: 10px;
+    .headline {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 4.1vw, 31px);
+      font-weight: 800;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff5ec 0%, #ffd984 44%, #ff5e90 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
     }
 
-    .lead-text {
+    .script-line {
+      font-family: var(--font-script);
+      font-size: clamp(24px, 4.2vw, 32px);
+      color: var(--rose-gold);
+      margin-bottom: 6px;
+    }
+
+    .sub-prose {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: clamp(15px, 2.7vw, 19px);
-      line-height: 1.5;
+      font-size: clamp(14.5px, 2.3vw, 17.5px);
+      line-height: 1.46;
       color: rgba(255, 244, 238, 0.92);
-      max-width: 560px;
-      margin: 0 auto 16px;
+      max-width: 580px;
+      margin: 0 auto 12px;
     }
 
-    /* Live Counter Grid */
-    .counter-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .count-box {
-      padding: 10px 6px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 217, 132, 0.26);
-    }
-
-    .count-num {
-      font-family: var(--font-display);
-      font-size: clamp(20px, 4vw, 28px);
-      font-weight: 800;
-      color: var(--gold-pure);
-    }
-
-    .count-lbl {
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(255, 224, 214, 0.72);
-    }
-
-    /* 3-Month Constellation Orbs */
-    .month-orbs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .orb-btn {
-      padding: 12px 8px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 190, 157, 0.28);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--champagne);
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .orb-btn.active {
-      border-color: var(--gold-pure);
-      background: linear-gradient(145deg, rgba(255, 94, 144, 0.26), rgba(255, 217, 132, 0.16));
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(255, 94, 144, 0.26);
-    }
-
-    .orb-note-box {
-      min-height: 58px;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: rgba(8, 4, 20, 0.62);
-      border: 1px dashed rgba(255, 217, 132, 0.36);
-      font-family: var(--font-serif);
-      font-size: 16px;
-      line-height: 1.45;
-      color: #ffe6d5;
-      margin-bottom: 16px;
+    /* SCENE 1: GLOWING HEART ORB + LOVE PETAL SHOWER */
+    .hero-orb-stage {
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
-    /* Chapter 2 Flip Cards */
-    .vow-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-      text-align: left;
-    }
-
-    .vow-item {
-      padding: 13px 15px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 198, 165, 0.26);
-      background: rgba(255, 255, 255, 0.04);
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .vow-item.opened {
-      border-color: rgba(255, 217, 132, 0.62);
-      background: linear-gradient(135deg, rgba(255, 94, 144, 0.16), rgba(245, 158, 11, 0.12));
-    }
-
-    /* Chapter 3 Polaroid Viewer */
-    .polaroid-frame {
-      width: min(290px, 78vw);
-      margin: 0 auto 14px;
-      padding: 10px 10px 16px;
-      border-radius: 16px;
-      background: #fff9f4;
-      color: #1c1028;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      transform: rotate(-1.2deg);
-      transition: transform 0.35s ease;
-    }
-
-    .polaroid-frame:hover { transform: rotate(0deg) scale(1.02); }
-
-    .polaroid-frame img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-      margin-bottom: 9px;
-      background: #1a0d2b;
-    }
-
-    .polaroid-cap {
-      font-family: var(--font-script);
-      font-size: 24px;
-      line-height: 1.1;
-      color: #9f1239;
-    }
-
-    /* Chapter 4 Scratch-Off Card */
-    .scratch-wrap {
-      position: relative;
-      width: min(440px, 100%);
-      height: 165px;
-      margin: 0 auto 14px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 217, 132, 0.55);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
-    }
-
-    .scratch-secret {
-      position: absolute;
-      inset: 0;
+    .pulse-heart-orb {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 30%, rgba(251, 55, 105, 0.72), rgba(145, 22, 66, 0.88));
+      border: 2px solid rgba(255, 217, 132, 0.72);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      background: linear-gradient(145deg, #2b0f3f, #120622);
+      box-shadow: 0 0 38px rgba(251, 55, 105, 0.55);
+      animation: orbBeat 1.5s infinite ease-in-out;
+    }
+    @keyframes orbBeat {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 34px rgba(251, 55, 105, 0.5); }
+      35% { transform: scale(1.07); box-shadow: 0 0 54px rgba(255, 217, 132, 0.65); }
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stat-box {
+      padding: 8px 6px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 217, 132, 0.24);
+    }
+    .stat-val { font-family: var(--font-display); font-size: clamp(18px, 3.5vw, 24px); font-weight: 800; color: var(--gold-pure); }
+    .stat-lbl { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 224, 214, 0.7); }
+
+    .floating-wish-pill {
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      background: rgba(251, 55, 105, 0.14);
+      border: 1px solid rgba(255, 180, 200, 0.34);
       font-family: var(--font-serif);
       font-size: 16px;
-      line-height: 1.48;
-      color: #ffe8d6;
+      color: #ffe8f0;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    #scratch-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: crosshair;
-    }
-
-    /* Chapter 5 Lanterns & Seal */
-    .lantern-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .lantern-btn {
-      padding: 14px 8px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 217, 132, 0.35);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--champagne);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .lantern-btn.lit {
-      border-color: #ffd984;
-      background: linear-gradient(155deg, rgba(245, 158, 11, 0.32), rgba(255, 94, 144, 0.26));
-      box-shadow: 0 0 26px rgba(255, 217, 132, 0.35);
-      transform: translateY(-3px);
-    }
-
-    .primary-cta {
-      padding: 12px 24px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, #ff5e90, #f59e0b);
-      color: #16081a;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(255, 94, 144, 0.38);
-      transition: transform 0.2s ease;
-    }
-
-    .primary-cta:hover { transform: scale(1.03); }
-    .primary-cta.sealed { background: linear-gradient(135deg, #10b981, #fbbf24); color: #052219; }
-
-    .secondary-btn {
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--champagne);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-row {
+    /* SCENE 2: 19 SUN & 12 FLAWLESS MOON */
+    .moon-bond-bar {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 217, 132, 0.34);
+      width: fit-content;
+      margin: 0 auto 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .moon-compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 600px) { .moon-compare-grid { grid-template-columns: 1fr; } }
+
+    .sky-moon-card, .her-moon-card {
+      border-radius: 18px;
+      padding: 12px;
+      background: rgba(12, 5, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.55s ease;
+    }
+    .sky-moon-card.eclipsed { opacity: 0.32; transform: scale(0.95); filter: grayscale(0.85); }
+    .her-moon-card {
+      border: 1.5px solid rgba(255, 217, 132, 0.48);
+      background: radial-gradient(circle at top, rgba(251, 55, 105, 0.16), rgba(14, 5, 24, 0.86));
+      box-shadow: 0 0 28px rgba(251, 55, 105, 0.22);
+    }
+    .her-moon-card.crowned {
+      border-color: var(--gold-pure);
+      box-shadow: 0 0 42px rgba(255, 217, 132, 0.38), 0 0 28px rgba(251, 55, 105, 0.34);
+    }
+
+    .moon-orb-sky {
+      width: 62px;
+      height: 62px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+      background:
+        radial-gradient(circle at 28% 35%, rgba(71, 85, 105, 0.55) 0 14%, transparent 15%),
+        radial-gradient(circle at 65% 58%, rgba(51, 65, 85, 0.6) 0 18%, transparent 19%),
+        radial-gradient(circle at 46% 72%, rgba(71, 85, 105, 0.45) 0 10%, transparent 11%),
+        radial-gradient(circle at 35% 30%, #e2e8f0, #94a3b8 65%, #475569);
+    }
+
+    .moon-portrait-ring {
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      padding: 3px;
+      background: linear-gradient(135deg, #ffd984, #fb3769, #fda4af);
+      box-shadow: 0 0 24px rgba(255, 217, 132, 0.45);
+      margin-bottom: 6px;
+    }
+    .moon-portrait-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 999px; border: 2px solid #16051d; }
+
+    .moon-praise-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 9px; }
+    .praise-chip {
+      border: 1px solid rgba(255, 217, 132, 0.34);
+      border-radius: 999px;
+      padding: 5px 11px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffe8d6;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .praise-chip.active { background: linear-gradient(135deg, #fb3769, #f59e0b); border-color: var(--gold-pure); color: #fff; }
+
+    .moon-story-box {
+      min-height: 52px;
+      padding: 10px 14px;
+      border-radius: 15px;
+      background: rgba(12, 4, 22, 0.72);
+      border: 1px solid rgba(255, 217, 132, 0.32);
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.44;
+      color: #ffe7d9;
+      margin-bottom: 10px;
+    }
+
+    /* SCENE 3: INTERACTIVE STARLIGHT CONSTELLATION + PHOTO BLOOM */
+    .canvas-stage-box {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 45%, rgba(46, 12, 68, 0.6), rgba(8, 2, 14, 0.94));
+      border: 1px solid rgba(255, 217, 132, 0.34);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .interactive-canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+
+    .star-photo-strip {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
+    .star-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 217, 132, 0.35);
+      opacity: 0.42;
+      transform: scale(0.92);
+      transition: all 0.35s ease;
+    }
+    .star-thumb.lit { opacity: 1; transform: scale(1.06); border-color: var(--gold-pure); box-shadow: 0 0 14px rgba(255, 217, 132, 0.5); }
 
-    /* Security Gate */
-    #vault-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at 50% 25%, #240c3c 0%, #060211 72%);
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+    /* SCENE 4: WALKING HAND-IN-HAND BRIDGE CANVAS */
+    .bridge-box {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #0d031c 0%, #24072c 65%, #120214 100%);
+      border: 1px solid rgba(255, 217, 132, 0.34);
+      overflow: hidden;
+      margin-bottom: 10px;
     }
 
-    #vault-gate.unlocked { opacity: 0; visibility: hidden; pointer-events: none; }
-
-    .gate-card {
-      width: min(390px, 100%);
-      padding: 26px 20px;
-      border-radius: 26px;
-      background: rgba(18, 10, 38, 0.9);
-      border: 1px solid rgba(255, 198, 165, 0.34);
-      backdrop-filter: blur(20px);
-      text-align: center;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    .final-promise-card {
+      padding: 12px 15px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(251, 55, 105, 0.16), rgba(255, 217, 132, 0.1));
+      border: 1px solid rgba(255, 217, 132, 0.36);
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.48;
+      color: #fff2e8;
+      margin-bottom: 12px;
     }
 
-    .gate-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 12px; }
-    .role-btn {
-      padding: 10px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.05); color: var(--champagne); font-size: 12px; font-weight: 700; cursor: pointer;
+    /* Buttons */
+    .btn-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .primary-cta {
+      padding: 10px 21px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #fb3769 0%, #f43f5e 45%, #f59e0b 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(251, 55, 105, 0.42);
+      transition: transform 0.2s ease;
     }
-    .role-btn.active { border-color: var(--rose-pink); background: rgba(255, 94, 144, 0.22); }
+    .primary-cta:hover { transform: translateY(-2px); }
 
-    .gate-input {
-      width: 100%; padding: 12px; border-radius: 14px; border: 1px solid rgba(255, 198, 165, 0.3);
-      background: rgba(5, 2, 12, 0.85); color: #fff; font-size: 15px; text-align: center; letter-spacing: 0.2em; outline: none; margin-bottom: 12px;
-    }
-
-    @media (max-width: 520px) {
-      .center-pill { display: none; }
-      .glass-card { padding: 18px 14px; }
-      .counter-grid { gap: 6px; }
+    .secondary-btn {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 217, 132, 0.38);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--champagne);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
   <div id="vault-gate">
     <div class="gate-card">
-      <div style="font-size: 36px; margin-bottom: 6px;">🌹💍</div>
-      <h2 style="font-family: var(--font-display); font-size: 20px; color: var(--gold-pure); margin-bottom: 6px;">3rd Month Anniversary</h2>
-      <p style="font-size: 12px; color: rgba(255,240,232,0.78); line-height: 1.5;">17 Sept → 17 Dec • Enter our secret passcode to unwrap 3 months of love.</p>
-      <div class="gate-roles">
+      <div style="font-size:32px;margin-bottom:6px;">🌹💍✨</div>
+      <h2 style="font-family:var(--font-display);font-size:20px;color:var(--gold-pure);margin-bottom:6px;">Our 3rd Month Special</h2>
+      <p style="font-size:12.5px;color:rgba(255,235,225,0.8);line-height:1.45;">Enter your private vault PIN to unlock this surprise:</p>
+      <div class="role-row">
         <button type="button" class="role-btn active" id="gate-role-vanshika">👸 Vanshika</button>
         <button type="button" class="role-btn" id="gate-role-rakesh">🤵 Rakesh</button>
       </div>
-      <input type="password" id="gate-pin-input" class="gate-input" placeholder="••••" autocomplete="off" />
-      <button type="button" id="gate-submit-btn" class="primary-cta" style="width:100%;">Unlock 17 Dec Special 💖</button>
+      <input type="password" inputmode="text" id="gate-pin-input" class="pin-input" placeholder="••••" autocomplete="off" />
+      <button type="button" id="gate-submit-btn" class="primary-cta" style="width:100%;">Unlock For Us 💞</button>
       <div id="gate-error-msg" style="margin-top:10px; min-height:18px; font-size:12px; color:#fda4af;"></div>
     </div>
   </div>
 
-  <canvas id="dec17-canvas"></canvas>
+  <canvas id="love-universe-canvas"></canvas>
 
-  <div class="anniv-shell">
+  <div class="shell">
     <div class="top-hud">
-      <button type="button" class="glass-pill" onclick="goBackToVault()">
-        <span>←</span> <span>Back</span>
-      </button>
-      <div class="center-pill">17.09 → 17.12 • MONTH 03</div>
-      <button type="button" class="glass-pill music-on" id="btn-music">
+      <button type="button" class="glass-pill" onclick="goBackToVault()"><span>←</span> <span>Back</span></button>
+      <div class="month-badge">MY LOVE • MY FUTURE WIFE</div>
+      <button type="button" class="glass-pill music-on" id="btn-music" style="display:none;" aria-hidden="true">
         <span id="music-icon">♫</span>
-        <span id="music-label">Love Song</span>
+        <span id="music-label">Romantic Song</span>
       </button>
     </div>
 
-    <div class="chapter-nav" id="chapter-nav">
-      <button type="button" class="ch-chip active" onclick="showChapter(0)">1. 91 Days</button>
-      <button type="button" class="ch-chip" onclick="showChapter(1)">2. Since You</button>
-      <button type="button" class="ch-chip" onclick="showChapter(2)">3. Polaroids</button>
-      <button type="button" class="ch-chip" onclick="showChapter(3)">4. Scratch Note</button>
-      <button type="button" class="ch-chip" onclick="showChapter(4)">5. Seal Forever</button>
+    <div class="tabs-bar">
+      <button type="button" class="tab-pill active" onclick="openAct(0)">1. My Future Wife</button>
+      <button type="button" class="tab-pill" onclick="openAct(1)">2. 19 ☀️ &amp; 12 🌙</button>
+      <button type="button" class="tab-pill" onclick="openAct(2)">3. Starlight Sky</button>
+      <button type="button" class="tab-pill" onclick="openAct(3)">4. Always With You</button>
     </div>
 
     <div class="stage-wrap">
-      <div class="glass-card">
-        <!-- CHAPTER 1: 91 DAYS LIVE COUNTER & 3 MONTHS -->
-        <div class="chapter-panel active" id="chap-0">
-          <div class="kicker-pill">HAPPY 3RD MONTH ANNIVERSARY 🌹</div>
-          <h1 class="display-title">Three Months Of Choosing You</h1>
-          <div class="script-sub">17th September → 17th December</div>
-          <p class="lead-text">
-            Ninety-one days ago you said one simple "YES" — and turned my quiet hopes into the happiest three months of my life.
+      <div class="stage-card">
+        <!-- SCENE 1: MY FUTURE WIFE + FLOATING LOVE WISHES -->
+        <div class="act-panel active" id="act-0">
+          <div class="kicker">3RD MONTH ANNIVERSARY • 17 DEC</div>
+          <h1 class="headline">My Love, My Future Wife</h1>
+          <div class="script-line">With You In Every Joy &amp; Every Storm</div>
+          <p class="sub-prose">
+            Vanshika, no matter how hard the problem or how dark the day — I am standing right beside you, holding your hand forever. I am yours in every breath.
           </p>
 
-          <div class="counter-grid">
-            <div class="count-box"><div class="count-num" id="cnt-months">3</div><div class="count-lbl">Months</div></div>
-            <div class="count-box"><div class="count-num" id="cnt-days">91</div><div class="count-lbl">Days</div></div>
-            <div class="count-box"><div class="count-num" id="cnt-hours">00</div><div class="count-lbl">Hours</div></div>
-            <div class="count-box"><div class="count-num" id="cnt-secs">00</div><div class="count-lbl">Seconds</div></div>
+          <div class="hero-orb-stage">
+            <div class="pulse-heart-orb">
+              <div style="font-size:28px;">💞</div>
+              <div style="font-family:var(--font-display);font-size:11px;font-weight:800;color:var(--gold-pure);">V ♥ R</div>
+            </div>
           </div>
 
-          <div class="month-orbs">
-            <button type="button" class="orb-btn active" onclick="selectMonthOrb(0, this)">
-              <div style="font-size:18px;">🌱</div>
-              <div style="font-size:11px;font-weight:800;color:var(--gold-pure);">Month 1</div>
-              <div style="font-size:10px;opacity:0.75;">17 Sept – Oct</div>
-            </button>
-            <button type="button" class="orb-btn" onclick="selectMonthOrb(1, this)">
-              <div style="font-size:18px;">🌙</div>
-              <div style="font-size:11px;font-weight:800;color:var(--gold-pure);">Month 2</div>
-              <div style="font-size:10px;opacity:0.75;">17 Oct – Nov</div>
-            </button>
-            <button type="button" class="orb-btn" onclick="selectMonthOrb(2, this)">
-              <div style="font-size:18px;">👑</div>
-              <div style="font-size:11px;font-weight:800;color:var(--gold-pure);">Month 3</div>
-              <div style="font-size:10px;opacity:0.75;">17 Nov – 17 Dec</div>
-            </button>
+          <div class="stats-strip">
+            <div class="stat-box"><div class="stat-val" id="cnt-months">3</div><div class="stat-lbl">Months</div></div>
+            <div class="stat-box"><div class="stat-val" id="cnt-days">90</div><div class="stat-lbl">Days</div></div>
+            <div class="stat-box"><div class="stat-val" id="cnt-hours">00</div><div class="stat-lbl">Hours</div></div>
+            <div class="stat-box"><div class="stat-val" id="cnt-secs">00</div><div class="stat-lbl">Seconds</div></div>
+          </div>
+          <div id="countdown-midnight-pill" style="font-size:11px;font-weight:700;color:var(--gold-pure);margin:-2px 0 10px;">
+            🌙 Counting every second toward tonight 12:00 AM...
           </div>
 
-          <div class="orb-note-box" id="orb-note-box">
-            "Month 1: From nervous late-night texts to realizing your name became my favorite notification on earth."
+          <div class="floating-wish-pill" id="love-shower-note">
+            "Tap below to bloom endless heart petals &amp; hidden love whispers across our night sky 🌸"
           </div>
 
-          <button type="button" class="primary-cta" onclick="showChapter(1)">Next: What Changed In Me →</button>
+          <div class="btn-row">
+            <button type="button" class="secondary-btn" onclick="triggerLoveShower()">🌸 Bloom Love Notes Across Sky</button>
+            <button type="button" class="primary-cta" onclick="openAct(1)">Next: 19 ☀️ &amp; 12 🌙 My Flawless Moon →</button>
+          </div>
         </div>
 
-        <!-- CHAPTER 2: 3 FLIP PROMISE CARDS -->
-        <div class="chapter-panel" id="chap-1">
-          <div class="kicker-pill">CHAPTER II • REAL FEELINGS</div>
-          <h2 class="display-title">How Three Months Changed Everything</h2>
-          <p class="lead-text" style="margin-bottom:12px;">Tap each card below to read what changed inside my heart since 17th September:</p>
+        <!-- SCENE 2: 19 SUN & 12 FLAWLESS MOON -->
+        <div class="act-panel" id="act-1">
+          <div class="kicker">WRITTEN IN THE STARS • 19 ☀️ ∞ 12 🌙</div>
+          <h2 class="headline">The Sky&rsquo;s Moon Has Scars. My Moon Has None.</h2>
 
-          <div class="vow-grid">
-            <div class="vow-item" onclick="toggleVowCard(this, 0)">
-              <div style="font-size:12px;font-weight:800;color:var(--gold-pure);margin-bottom:3px;">📱 Card 1 — My Mornings &amp; Nights (Tap to read)</div>
-              <div class="vow-body" style="font-size:13px;color:rgba(255,240,234,0.86);display:none;">
-                Before you, days just passed by. Now my first thought waking up and my last prayer before sleeping is keeping Vanshika smiling and safe.
+          <div class="moon-bond-bar">
+            <span style="color:#ffd984;">☀️ 19 • Rakesh (Her Sun)</span>
+            <span style="color:#fb3769;">∞</span>
+            <span style="color:#fbcfe8;">🌙 12 • Vanshika (His Moon)</span>
+          </div>
+
+          <div class="moon-compare-grid">
+            <div class="sky-moon-card" id="sky-moon-card">
+              <div class="moon-orb-sky"></div>
+              <div style="font-size:12px;font-weight:800;color:#cbd5e1;margin-bottom:3px;">The Sky&rsquo;s Moon</div>
+              <div style="font-size:10.5px;line-height:1.4;color:#94a3b8;">
+                Even the real moon up in the sky has dark craters and stains &mdash; and hides behind clouds.
               </div>
             </div>
-            <div class="vow-item" onclick="toggleVowCard(this, 1)">
-              <div style="font-size:12px;font-weight:800;color:var(--rose-gold);margin-bottom:3px;">💚 Card 2 — Your Rare Light-Green Eyes (Tap to read)</div>
-              <div class="vow-body" style="font-size:13px;color:rgba(255,240,234,0.86);display:none;">
-                Three months later, I still get butterflies looking at your photos. One glance from you melts every stress I carried all day.
+
+            <div class="her-moon-card" id="her-moon-card">
+              <div class="moon-portrait-ring">
+                <img src="assests/latest/vanshika-green-eyes.jpeg" alt="My Flawless Moon Vanshika" />
+              </div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--gold-pure);margin-bottom:2px;">My Moon 12 &bull; Vanshika 🌙</div>
+              <div style="font-size:10.5px;line-height:1.4;color:#ffe6ef;">
+                Zero scars, zero flaws &mdash; pure beauty, warm light-green eyes &amp; brighter than the moon itself.
               </div>
             </div>
-            <div class="vow-item" onclick="toggleVowCard(this, 2)">
-              <div style="font-size:12px;font-weight:800;color:#fda4af;margin-bottom:3px;">💍 Card 3 — Zero Expiry Date (Tap to read)</div>
-              <div class="vow-body" style="font-size:13px;color:rgba(255,240,234,0.86);display:none;">
-                Three months is just page one. Whether we're laughing or arguing, I am building a lifetime with you — until we celebrate 60 years together.
-              </div>
-            </div>
+          </div>
+
+          <div class="moon-praise-chips" id="moon-praise-chips"></div>
+
+          <div class="moon-story-box" id="moon-story-text">
+            "The moon in the sky has stains and craters &mdash; yet look at you, my 12: pure grace, zero flaws, the most precious moon in my universe."
           </div>
 
           <div class="btn-row">
-            <button type="button" class="secondary-btn" onclick="showChapter(0)">‹ Back</button>
-            <button type="button" class="primary-cta" onclick="showChapter(2)">Next: Our Memory Polaroids →</button>
+            <button type="button" class="secondary-btn" onclick="openAct(0)">‹ Back</button>
+            <button type="button" class="secondary-btn" id="btn-eclipse-sky" onclick="crownMyMoon()">✨ Prove She Outshines Moon</button>
+            <button type="button" class="primary-cta" onclick="openAct(2)">Next: Light Our Starlight Sky →</button>
           </div>
         </div>
 
-        <!-- CHAPTER 3: POLAROID MEMORY ALBUM -->
-        <div class="chapter-panel" id="chap-2">
-          <div class="kicker-pill">CHAPTER III • US IN POLAROIDS</div>
-          <h2 class="display-title">My Favorite Views For 3 Months</h2>
+        <!-- SCENE 3: INTERACTIVE STARLIGHT CONSTELLATION SKY -->
+        <div class="act-panel" id="act-2">
+          <div class="kicker">INTERACTIVE NIGHT SKY • TAP EACH STAR</div>
+          <h2 class="headline">Connect Our Sky Into One Heart</h2>
 
-          <div class="polaroid-frame" onclick="nextPolaroid()">
-            <img id="polaroid-img" src="assests/latest/couple-night.jpeg" alt="Us Together" />
-            <div class="polaroid-cap" id="polaroid-cap">My safest place on earth ❤️</div>
+          <div class="canvas-stage-box">
+            <canvas id="star-canvas" class="interactive-canvas"></canvas>
           </div>
 
-          <div class="btn-row" style="margin-bottom:12px;">
-            <button type="button" class="secondary-btn" onclick="prevPolaroid()">‹ Prev Photo</button>
-            <span id="polaroid-counter" style="font-size:12px;font-weight:700;color:var(--gold-pure);">1 / 7</span>
-            <button type="button" class="secondary-btn" onclick="nextPolaroid()">Next Photo ›</button>
+          <div class="star-photo-strip" id="star-photo-strip">
+            <img class="star-thumb lit" src="assests/latest/couple-night.jpeg" alt="Memory 1" />
+            <img class="star-thumb" src="assests/latest/vanshika-red-elegance.jpeg" alt="Memory 2" />
+            <img class="star-thumb" src="assests/latest/couple-night-2.jpeg" alt="Memory 3" />
+            <img class="star-thumb" src="assests/latest/vanshika-royal-lehenga.jpeg" alt="Memory 4" />
+            <img class="star-thumb" src="assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/together_forever.jpeg" alt="Memory 5" />
+            <img class="star-thumb" src="assests/future-wife.jpeg" alt="Memory 6" />
+          </div>
+
+          <div class="floating-wish-pill" id="star-const-note">
+            "Tap the glowing golden stars above (or press Connect All) to illuminate our Constellation Heart ✨"
           </div>
 
           <div class="btn-row">
-            <button type="button" class="secondary-btn" onclick="showChapter(1)">‹ Back</button>
-            <button type="button" class="primary-cta" onclick="showChapter(3)">Next: Scratch Secret Card →</button>
+            <button type="button" class="secondary-btn" onclick="openAct(1)">‹ Back</button>
+            <button type="button" class="secondary-btn" onclick="connectAllStars()">✨ Connect All Stars</button>
+            <button type="button" class="primary-cta" onclick="openAct(3)">Final: Walking Forever Together →</button>
           </div>
         </div>
 
-        <!-- CHAPTER 4: INTERACTIVE GOLDEN SCRATCH CARD -->
-        <div class="chapter-panel" id="chap-3">
-          <div class="kicker-pill">CHAPTER IV • SECRET CONFESSION</div>
-          <h2 class="display-title">Scratch To Reveal My 3rd Month Note</h2>
-          <p class="lead-text" style="margin-bottom:12px;">Rub across the golden foil with your finger or mouse to uncover my secret message ✨</p>
+        <!-- SCENE 4: ANIMATED MOONLIGHT WALK TOGETHER -->
+        <div class="act-panel" id="act-3">
+          <div class="kicker">MY ETERNAL PROMISE • NEVER ALONE</div>
+          <h2 class="headline">Always Holding Your Hand</h2>
 
-          <div class="scratch-wrap">
-            <div class="scratch-secret">
-              <div style="font-weight:800;color:var(--gold-pure);font-family:var(--font-sans);font-size:11px;letter-spacing:0.12em;margin-bottom:6px;">FOR MY VANSHIKA 💖</div>
-              "Every 17th, I fall for you like Day 1 — only deeper, prouder, and 100% certain you are the woman I want for my entire life. — Rakesh 💍"
-            </div>
-            <canvas id="scratch-canvas"></canvas>
+          <div class="bridge-box">
+            <canvas id="bridge-canvas" class="interactive-canvas"></canvas>
+          </div>
+
+          <div class="final-promise-card" id="bridge-promise-text">
+            "In every happiness, every tear, and every hard problem &mdash; I will never let go of your hand. Tap below so our two paths walk together into forever:"
           </div>
 
           <div class="btn-row">
-            <button type="button" class="secondary-btn" onclick="resetScratchCard()">↺ Reset Foil</button>
-            <button type="button" class="primary-cta" onclick="showChapter(4)">Final Chapter: Light 3 Lanterns →</button>
-          </div>
-        </div>
-
-        <!-- CHAPTER 5: LIGHT 3 LANTERNS & SEAL MONTH 4 -->
-        <div class="chapter-panel" id="chap-4">
-          <div class="kicker-pill">FINALE • 17 DEC → FOREVER</div>
-          <h2 class="display-title">Light All 3 Anniversary Lanterns</h2>
-          <p class="lead-text" style="margin-bottom:12px;">Tap each lantern to send it floating into our sky, then seal Month 3 forever:</p>
-
-          <div class="lantern-row">
-            <button type="button" class="lantern-btn" id="lant-0" onclick="lightLantern(0)">
-              <div style="font-size:24px;margin-bottom:4px;">🏮</div>
-              <div>Pure Love</div>
-            </button>
-            <button type="button" class="lantern-btn" id="lant-1" onclick="lightLantern(1)">
-              <div style="font-size:24px;margin-bottom:4px;">🏮</div>
-              <div>Unbroken Trust</div>
-            </button>
-            <button type="button" class="lantern-btn" id="lant-2" onclick="lightLantern(2)">
-              <div style="font-size:24px;margin-bottom:4px;">🏮</div>
-              <div>Forever Us</div>
-            </button>
-          </div>
-
-          <div id="finale-seal-note" style="min-height:24px;font-size:12px;color:var(--gold-pure);font-weight:700;margin-bottom:12px;"></div>
-
-          <div class="btn-row">
-            <button type="button" class="secondary-btn" onclick="showChapter(3)">‹ Back</button>
-            <button type="button" class="primary-cta" id="btn-seal-month3" onclick="sealMonthThree()">💍 Seal 3rd Month Anniversary ❤️</button>
+            <button type="button" class="secondary-btn" onclick="openAct(2)">‹ Back</button>
+            <button type="button" class="primary-cta" id="btn-walk-forever" onclick="triggerWalkTogether()">🤝 Hold My Hand Forever ♥</button>
           </div>
         </div>
       </div>
@@ -727,9 +739,9 @@
     async function unlockAnniversary(senderName, pin) {
       if (isUnlocked) return;
       const isAdminPreview = window.location.search.includes("admin_preview=1") || window.location.search.includes("dec17_preview=1") || pin === "Vanshika170926";
-      const isDec17 = Date.now() >= Date.UTC(2026, 11, 16, 18, 30, 0);
+      const isDec17 = Date.now() >= Date.UTC(2026, 11, 16, 0, 0, 0);
       if (!isAdminPreview && !isDec17) {
-        gateErrorMsg.textContent = "🌹 Secret 3rd Month Anniversary unlocks at 12:00 AM on 17th December! Come back on 17 Dec 💖";
+        gateErrorMsg.textContent = "🌹 Secret 3rd Month Anniversary unlocks on 17th December! Come back soon 💖";
         return;
       }
       isUnlocked = true;
@@ -751,275 +763,439 @@
       gateRoleVanshika.classList.add("active");
       gateRoleRakesh.classList.remove("active");
     });
-
     gateRoleRakesh.addEventListener("click", () => {
       gateSelectedSender = "Rakesh 🤵";
       gateRoleRakesh.classList.add("active");
       gateRoleVanshika.classList.remove("active");
     });
-
-    async function handleGateSubmit() {
-      const pin = gatePinInput.value.trim();
-      if (!pin) { gateErrorMsg.textContent = "Please enter our secret passcode."; gatePinInput.focus(); return; }
-      if (isKnownValidPin(pin)) {
-        const sender = resolveSenderFromPin(pin);
-        gateErrorMsg.textContent = "";
-        unlockAnniversary(sender, pin);
-        fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sender, pin, failed: false }) }).catch(() => {});
-        return;
-      }
-      try {
-        const r = await fetch("/api/auth/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sender: gateSelectedSender, pin, failed: false }) });
-        const d = await r.json();
-        if (r.ok && d && d.success) { unlockAnniversary(d.sender || gateSelectedSender, pin); return; }
-      } catch (e) {}
-      gateErrorMsg.textContent = "Wrong passcode. Only You & Me allowed ❤️";
-    }
-
-    gateSubmitBtn.addEventListener("click", handleGateSubmit);
-    gatePinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") handleGateSubmit(); });
+    gateSubmitBtn.addEventListener("click", () => {
+      const pin = (gatePinInput.value || "").trim();
+      if (!isKnownValidPin(pin)) { gateErrorMsg.textContent = "Wrong PIN, my love! Try again 🔑"; return; }
+      unlockAnniversary(resolveSenderFromPin(pin), pin);
+    });
+    gatePinInput.addEventListener("keydown", (e) => { if (e.key === "Enter") gateSubmitBtn.click(); });
 
     /* =========================================================================
-       MUSIC ENGINE (EMBEDDED + STANDALONE)
+       ROMANTIC NON-BIRTHDAY MUSIC CONTROLLER
        ========================================================================= */
+    const FALLBACK_ROMANTIC = { id: "preset_tumjoaaye", title: "Tum Jo Aaye • Romantic", type: "audio_url", url: "music/tum-jo-aaye.mp3" };
+    function isBirthdaySongObj(s) {
+      if (!s) return false;
+      const hay = ((s.title || "") + " " + (s.artist || "") + " " + (s.url || "")).toLowerCase();
+      return hay.includes("birthday") || hay.includes("bday") || hay.includes("janam");
+    }
+
+    function resolveRomanticSong() {
+      const candidates = [];
+      try {
+        const feat = JSON.parse(localStorage.getItem("love_vault_featured_song") || "null");
+        if (feat) candidates.push(feat);
+      } catch (e) {}
+      try {
+        const pl = JSON.parse(localStorage.getItem("love_vault_playlist") || "[]");
+        if (Array.isArray(pl)) candidates.push(...pl);
+      } catch (e) {}
+      for (const s of candidates) {
+        if (s && (s.url || s.videoId) && !isBirthdaySongObj(s)) return s;
+      }
+      return FALLBACK_ROMANTIC;
+    }
+
+    let musicOn = true;
+    let activeSong = resolveRomanticSong();
+    const audioEl = document.getElementById("bg-audio");
     const btnMusic = document.getElementById("btn-music");
     const musicIcon = document.getElementById("music-icon");
     const musicLabel = document.getElementById("music-label");
-    const bgAudio = document.getElementById("bg-audio");
-    let musicOn = true;
-    let activeSong = null;
     let ytPlayer = null;
-    let ytReady = false;
-    let needsGesture = false;
-
-    function resolveSong() {
-      try { const s = JSON.parse(localStorage.getItem("love_vault_featured_song") || "null"); if (s && (s.videoId || s.url)) return s; } catch (e) {}
-      try { const l = JSON.parse(localStorage.getItem("love_vault_playlist") || "null"); if (Array.isArray(l) && l[0] && (l[0].videoId || l[0].url)) return l[0]; } catch (e) {}
-      return { title: "Romantic Love Melody", type: "audio_url", url: "music/keshariyaa.mp3" };
-    }
 
     function updateMusicUI() {
-      const t = (activeSong && activeSong.title) ? activeSong.title : "Love Song";
-      const short = t.length > 20 ? t.slice(0, 18) + "…" : t;
-      btnMusic.classList.toggle("music-on", musicOn);
-      musicIcon.textContent = musicOn ? "♫" : "♪";
-      musicLabel.textContent = musicOn ? short : "Music Off";
-    }
-
-    function preloadYT() {
-      if (IS_EMBEDDED || window._ytDec17Req) return;
-      window._ytDec17Req = true;
-      const s = document.createElement("script");
-      s.src = "https://www.youtube.com/iframe_api";
-      document.head.appendChild(s);
-    }
-    if (!IS_EMBEDDED) preloadYT();
-
-    function mountYT(vid) {
-      if (IS_EMBEDDED || !vid) return;
-      if (ytPlayer && ytReady) { try { ytPlayer.loadVideoById(vid); ytPlayer.unMute(); ytPlayer.setVolume(70); ytPlayer.playVideo(); } catch (e) {} return; }
-      if (!window.YT || !window.YT.Player) { preloadYT(); return; }
-      try {
-        ytPlayer = new YT.Player("yt-dec17-player", {
-          height: "140", width: "240", videoId: vid,
-          playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: vid, playsinline: 1, origin: window.location.origin },
-          events: {
-            onReady: () => { ytReady = true; try { ytPlayer.unMute(); ytPlayer.setVolume(70); if (musicOn) ytPlayer.playVideo(); } catch (e) {} },
-            onStateChange: (ev) => { if (ev.data === YT.PlayerState.PLAYING) needsGesture = false; else if (ev.data === YT.PlayerState.ENDED && musicOn) try { ytPlayer.playVideo(); } catch (e) {} },
-            onError: () => { if (musicOn) playNativeAudio(); }
-          }
-        });
-      } catch (e) {}
-    }
-
-    window.onYouTubeIframeAPIReady = function () {
-      if (!IS_EMBEDDED && musicOn && activeSong && activeSong.type === "youtube" && activeSong.videoId) mountYT(activeSong.videoId);
-    };
-
-    function playNativeAudio() {
-      if (IS_EMBEDDED || !musicOn) return;
-      const url = (activeSong && activeSong.type !== "youtube" && activeSong.url) ? activeSong.url : "music/keshariyaa.mp3";
-      if (!bgAudio.getAttribute("src") || !bgAudio.getAttribute("src").endsWith(url)) bgAudio.src = url;
-      bgAudio.volume = 0.5;
-      bgAudio.play().then(() => { needsGesture = false; }).catch(() => { needsGesture = true; });
+      const title = (activeSong && activeSong.title) ? activeSong.title.split("•")[0].trim() : "Romantic Song";
+      musicIcon.textContent = musicOn ? "♫" : "✕";
+      musicLabel.textContent = musicOn ? title : "Sound Off";
     }
 
     function startMusic() {
-      activeSong = resolveSong();
-      musicOn = true;
-      updateMusicUI();
       if (IS_EMBEDDED) {
         try { window.parent.postMessage({ type: "EXPERIENCE_READY" }, window.location.origin); } catch (e) {}
+        updateMusicUI();
         return;
       }
-      if (activeSong && activeSong.type === "youtube" && activeSong.videoId) { preloadYT(); mountYT(activeSong.videoId); }
-      else playNativeAudio();
+      if (isBirthdaySongObj(activeSong)) activeSong = FALLBACK_ROMANTIC;
+      updateMusicUI();
+      if (activeSong.type === "youtube" && activeSong.youtubeId) {
+        if (!window.YT) {
+          const tag = document.createElement("script");
+          tag.src = "https://www.youtube.com/iframe_api";
+          document.head.appendChild(tag);
+          window.onYouTubeIframeAPIReady = () => createYT(activeSong.youtubeId);
+        } else createYT(activeSong.youtubeId);
+      } else {
+        audioEl.src = activeSong.url || FALLBACK_ROMANTIC.url;
+        audioEl.volume = 0.65;
+        audioEl.play().catch(() => {});
+      }
+    }
+
+    function createYT(vid) {
+      if (!window.YT || !window.YT.Player) return;
+      ytPlayer = new YT.Player("yt-dec17-player", {
+        height: "1", width: "1", videoId: vid,
+        playerVars: { autoplay: 1, loop: 1, playlist: vid },
+        events: { onReady: (ev) => { try { ev.target.setVolume(65); if (musicOn) ev.target.playVideo(); } catch (e) {} } }
+      });
     }
 
     btnMusic.addEventListener("click", () => {
-      if (!isUnlocked) return;
       if (IS_EMBEDDED) {
         try { window.parent.postMessage({ type: "TOGGLE_EXPERIENCE_MUSIC" }, window.location.origin); } catch (e) {}
         return;
       }
       musicOn = !musicOn;
-      updateMusicUI();
-      if (!musicOn) {
-        if (ytPlayer && ytPlayer.pauseVideo) try { ytPlayer.pauseVideo(); } catch (e) {}
-        try { bgAudio.pause(); } catch (e) {}
-      } else if (activeSong && activeSong.type === "youtube" && activeSong.videoId) {
-        mountYT(activeSong.videoId);
+      if (musicOn) {
+        if (ytPlayer && ytPlayer.playVideo) ytPlayer.playVideo();
+        else audioEl.play().catch(() => {});
       } else {
-        playNativeAudio();
+        if (ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo();
+        audioEl.pause();
       }
+      updateMusicUI();
     });
 
     window.addEventListener("message", (ev) => {
       if (ev.origin !== window.location.origin || !ev.data) return;
       if (ev.data.type === "EXPERIENCE_MUSIC_STATE") {
         musicOn = Boolean(ev.data.playing);
-        if (ev.data.title) activeSong = Object.assign({}, activeSong || {}, { title: ev.data.title });
+        if (ev.data.title && !ev.data.title.toLowerCase().includes("birthday")) {
+          activeSong = Object.assign({}, activeSong || {}, { title: ev.data.title });
+        }
         updateMusicUI();
       }
     });
 
     /* =========================================================================
-       INTERACTIVE CHAPTERS LOGIC
+       NAVIGATION & SCENE CONTROLLERS
        ========================================================================= */
-    const MONTH_NOTES = [
-      '"Month 1: From nervous late-night texts to realizing your name became my favorite notification on earth."',
-      '"Month 2: Even through tired nights and tough moods, I fell even deeper for your genuine, soft heart."',
-      '"Month 3: Celebrating your 12 Dec Birthday and holding onto 17 Dec — three months down, forever still ahead!"'
+    let currentScene = 0;
+    function openAct(idx) {
+      currentScene = idx;
+      document.querySelectorAll(".act-panel").forEach((el, i) => el.classList.toggle("active", i === idx));
+      document.querySelectorAll(".tab-pill").forEach((el, i) => el.classList.toggle("active", i === idx));
+      if (idx === 2) initStarCanvas();
+      if (idx === 3) initBridgeCanvas();
+    }
+
+    // SCENE 1: BLOOM LOVE PETALS & NOTES
+    const LOVE_WHISPERS = [
+      "\"In every smile and every problem, I stand right in front of you protecting your heart forever. ♥\"",
+      "\"You will never feel alone like the past — my hand belongs strictly to you, my future wife. 💍\"",
+      "\"Even the prettiest star envies the peace in your light-green eyes when you look at me. ✨\"",
+      "\"One life is not enough to love you — choose me again in every lifetime, Vanshika. ❤️∞\""
+    ];
+    let whisperIdx = 0;
+    function triggerLoveShower() {
+      whisperIdx = (whisperIdx + 1) % LOVE_WHISPERS.length;
+      document.getElementById("love-shower-note").textContent = LOVE_WHISPERS[whisperIdx];
+      spawnHeartBurst(cw * 0.25, ch * 0.35);
+      spawnHeartBurst(cw * 0.75, ch * 0.35);
+      for (let i = 0; i < 18; i++) {
+        floatingPetals.push({
+          x: Math.random() * cw,
+          y: ch + 20,
+          vy: -(75 + Math.random() * 95),
+          vx: (Math.random() - 0.5) * 30,
+          s: 6 + Math.random() * 6,
+          a: 0.9
+        });
+      }
+    }
+
+    // SCENE 2: 19 SUN & 12 FLAWLESS MOON (CLEAN POETIC WORDS ONLY)
+    const MOON_PRAISES = [
+      { label: "🌙 12 • Zero Scars", text: "\"People admire the sky's moon even though it has craters and stains — look at you, my 12: spotless, pure, and prettier than the real moon.\"" },
+      { label: "☀️ 19 • Her Forever Sun", text: "\"19 is your Sun and 12 is my Moon — just like the sun keeps shining only so the moon glows safely, my life exists to protect your smile.\"" },
+      { label: "💚 Light-Green Eyes", text: "\"One glance into your light-green eyes calms every storm inside me. Nothing in the night sky shines as purely as your eyes.\"" },
+      { label: "💍 My Future Wife", text: "\"In every happiness, every tear, and every hard problem — I am forever yours, holding your hand and never leaving you alone.\"" }
     ];
 
-    function selectMonthOrb(idx, btn) {
-      document.querySelectorAll(".orb-btn").forEach((el) => el.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      document.getElementById("orb-note-box").textContent = MONTH_NOTES[idx] || MONTH_NOTES[0];
-      launchBurst(cw * 0.5, ch * 0.45);
+    function buildMoonTribute() {
+      const chipsWrap = document.getElementById("moon-praise-chips");
+      if (!chipsWrap) return;
+      chipsWrap.innerHTML = "";
+      MOON_PRAISES.forEach((item, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "praise-chip" + (i === 0 ? " active" : "");
+        btn.textContent = item.label;
+        btn.onclick = () => {
+          chipsWrap.querySelectorAll(".praise-chip").forEach((c) => c.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("moon-story-text").textContent = item.text;
+          spawnHeartBurst(cw * 0.5, ch * 0.45);
+        };
+        chipsWrap.appendChild(btn);
+      });
     }
 
-    function showChapter(idx) {
-      document.querySelectorAll(".chapter-panel").forEach((el, i) => el.classList.toggle("active", i === idx));
-      document.querySelectorAll(".ch-chip").forEach((el, i) => el.classList.toggle("active", i === idx));
-      if (idx === 3) setTimeout(initScratchCanvas, 60);
+    function crownMyMoon() {
+      const sky = document.getElementById("sky-moon-card");
+      const her = document.getElementById("her-moon-card");
+      const btn = document.getElementById("btn-eclipse-sky");
+      const already = her && her.classList.contains("crowned");
+      if (sky) sky.classList.toggle("eclipsed", !already);
+      if (her) her.classList.toggle("crowned", !already);
+      if (btn) btn.textContent = !already ? "🌙 My Vanshika (12) Wins Forever! ♥" : "✨ Prove She Outshines Moon";
+      if (!already) {
+        document.getElementById("moon-story-text").textContent = "\"Even the sky's moon dims before your radiance — because you have zero scars, a heart of pure gold, and a Sun (19) who adores you endlessly.\"";
+        spawnHeartBurst(cw * 0.35, ch * 0.38);
+        spawnHeartBurst(cw * 0.65, ch * 0.38);
+      }
     }
 
-    function toggleVowCard(card) {
-      card.classList.toggle("opened");
-      const body = card.querySelector(".vow-body");
-      if (body) body.style.display = card.classList.contains("opened") ? "block" : "none";
-      launchBurst(cw * 0.5, ch * 0.5);
-    }
-
-    const POLAROIDS = [
-      { src: "assests/latest/couple-night.jpeg", cap: "My safest place on earth ❤️" },
-      { src: "assests/latest/couple-night-2.jpeg", cap: "Every night feels lighter with you ✨" },
-      { src: "assests/WhatsApp Unknown 2026-12-06 at 1.01.48 PM/together_forever.jpeg", cap: "Together forever, zero looking back 💍" },
-      { src: "assests/future-wife.jpeg", cap: "My future wife & forever home 👑" },
-      { src: "assests/forever.jpeg", cap: "Three months & counting to eternity 💖" },
-      { src: "assests/latest/vanshika-soft-portrait.jpeg", cap: "The smile I pray to protect forever 🌸" },
-      { src: "assests/eyes.jpeg", cap: "Those rare light-green eyes I live for 💚" }
+    // SCENE 3: INTERACTIVE STARLIGHT SKY CONSTELLATION (CREATING A HEART)
+    const STAR_NODES = [
+      { rx: 0.50, ry: 0.34, label: "17 Sept", msg: "\"Our first YES that turned ordinary days into forever ❤️\"" },
+      { rx: 0.34, ry: 0.22, label: "Her Eyes", msg: "\"Light-green eyes that make me forget every worry in one look 💚\"" },
+      { rx: 0.21, ry: 0.40, label: "No Tears", msg: "\"No past pain can touch you anymore — I wipe every tear 🛡️\"" },
+      { rx: 0.50, ry: 0.78, label: "19 ∞ 12", msg: "\"Her Sun and His Spotless Moon shining side by side 🌙☀️\"" },
+      { rx: 0.79, ry: 0.40, label: "Her Smile", msg: "\"The one smile I will spend my whole life protecting ✨\"" },
+      { rx: 0.66, ry: 0.22, label: "My Wife", msg: "\"Every month from now leads closer to you as my bride 💍\"" }
     ];
-    let polIdx = 0;
+    let litStarCount = 1;
+    let starCanvasReady = false;
 
-    function renderPolaroid() {
-      const item = POLAROIDS[polIdx];
-      document.getElementById("polaroid-img").src = item.src;
-      document.getElementById("polaroid-cap").textContent = item.cap;
-      document.getElementById("polaroid-counter").textContent = (polIdx + 1) + " / " + POLAROIDS.length;
-    }
-
-    function nextPolaroid() { polIdx = (polIdx + 1) % POLAROIDS.length; renderPolaroid(); }
-    function prevPolaroid() { polIdx = (polIdx - 1 + POLAROIDS.length) % POLAROIDS.length; renderPolaroid(); }
-
-    /* Chapter 4 Scratch-Off Foil */
-    let scratchInitDone = false;
-    function initScratchCanvas() {
-      const sc = document.getElementById("scratch-canvas");
+    function initStarCanvas() {
+      const sc = document.getElementById("star-canvas");
       if (!sc) return;
-      const box = sc.parentElement.getBoundingClientRect();
-      if (box.width < 10) return;
-      if (scratchInitDone && sc.width > 0) return;
-      scratchInitDone = true;
-      sc.width = Math.floor(box.width);
-      sc.height = Math.floor(box.height);
+      const rect = sc.parentElement.getBoundingClientRect();
+      sc.width = Math.max(300, Math.floor(rect.width));
+      sc.height = Math.max(180, Math.floor(rect.height));
+      if (!starCanvasReady) {
+        starCanvasReady = true;
+        sc.addEventListener("click", (e) => {
+          const r = sc.getBoundingClientRect();
+          const mx = (e.clientX - r.left) * (sc.width / r.width);
+          const my = (e.clientY - r.top) * (sc.height / r.height);
+          let hit = false;
+          STAR_NODES.forEach((n, idx) => {
+            const dx = mx - n.rx * sc.width;
+            const dy = my - n.ry * sc.height;
+            if (Math.hypot(dx, dy) < 34) {
+              litStarCount = Math.max(litStarCount, idx + 1);
+              document.getElementById("star-const-note").textContent = n.msg;
+              hit = true;
+            }
+          });
+          if (!hit && litStarCount < STAR_NODES.length) {
+            litStarCount++;
+            document.getElementById("star-const-note").textContent = STAR_NODES[litStarCount - 1].msg;
+          }
+          updateStarThumbs();
+          spawnHeartBurst(cw * 0.5, ch * 0.45);
+        });
+      }
+    }
+
+    function updateStarThumbs() {
+      document.querySelectorAll("#star-photo-strip .star-thumb").forEach((img, idx) => {
+        img.classList.toggle("lit", idx < litStarCount);
+      });
+    }
+
+    function connectAllStars() {
+      litStarCount = STAR_NODES.length;
+      updateStarThumbs();
+      document.getElementById("star-const-note").textContent = "\"Every star in our sky forms one giant heart: Vanshika ♥ Rakesh, shining together forever! 💖✨\"";
+      spawnHeartBurst(cw * 0.35, ch * 0.4);
+      spawnHeartBurst(cw * 0.65, ch * 0.4);
+    }
+
+    function renderStarScene(ts) {
+      if (currentScene !== 2) return;
+      const sc = document.getElementById("star-canvas");
+      if (!sc || !sc.width) return;
       const sctx = sc.getContext("2d");
-      const g = sctx.createLinearGradient(0, 0, sc.width, sc.height);
-      g.addColorStop(0, "#fbbf24");
-      g.addColorStop(0.5, "#f472b6");
-      g.addColorStop(1, "#f59e0b");
-      sctx.fillStyle = g;
-      sctx.fillRect(0, 0, sc.width, sc.height);
-      sctx.fillStyle = "rgba(22, 8, 30, 0.85)";
-      sctx.font = "800 14px 'Plus Jakarta Sans', sans-serif";
-      sctx.textAlign = "center";
-      sctx.fillText("✨ SCRATCH HERE WITH FINGER / MOUSE ✨", sc.width * 0.5, sc.height * 0.52);
+      const sw = sc.width, sh = sc.height;
+      sctx.clearRect(0, 0, sw, sh);
 
-      let drawing = false;
-      const scratchAt = (cx, cy) => {
-        const r = sc.getBoundingClientRect();
-        const x = cx - r.left;
-        const y = cy - r.top;
-        sctx.globalCompositeOperation = "destination-out";
+      // Draw connecting glowing constellation beams
+      if (litStarCount > 1) {
+        sctx.strokeStyle = "rgba(255, 217, 132, 0.8)";
+        sctx.lineWidth = 2.2;
+        sctx.shadowColor = "#fb3769";
+        sctx.shadowBlur = 12;
         sctx.beginPath();
-        sctx.arc(x, y, 22, 0, Math.PI * 2);
+        for (let i = 0; i < litStarCount; i++) {
+          const p = STAR_NODES[i];
+          if (i === 0) sctx.moveTo(p.rx * sw, p.ry * sh);
+          else sctx.lineTo(p.rx * sw, p.ry * sh);
+        }
+        if (litStarCount === STAR_NODES.length) sctx.closePath();
+        sctx.stroke();
+        sctx.shadowBlur = 0;
+      }
+
+      // Draw clickable stars
+      STAR_NODES.forEach((n, idx) => {
+        const px = n.rx * sw;
+        const py = n.ry * sh;
+        const isLit = idx < litStarCount;
+        const pulse = isLit ? (7 + Math.sin(ts * 0.006 + idx) * 2) : 5;
+        sctx.fillStyle = isLit ? "#ffd984" : "rgba(255, 255, 255, 0.42)";
+        sctx.beginPath();
+        sctx.arc(px, py, pulse, 0, Math.PI * 2);
         sctx.fill();
+
+        sctx.font = "700 10px 'Plus Jakarta Sans', sans-serif";
+        sctx.fillStyle = isLit ? "#ffe8d6" : "rgba(255, 232, 220, 0.65)";
+        sctx.textAlign = "center";
+        sctx.fillText(n.label, px, py + 18);
+      });
+
+      if (litStarCount === STAR_NODES.length) {
+        sctx.font = "800 14px 'Cinzel', serif";
+        sctx.fillStyle = "#ffd984";
+        sctx.textAlign = "center";
+        sctx.fillText("V ♥ R", sw * 0.5, sh * 0.53);
+      }
+    }
+
+    // SCENE 4: WALKING HAND-IN-HAND BRIDGE ANIMATION
+    let walkProgress = 0.08;
+    let walkTarget = 0.08;
+    let walkTriggered = false;
+
+    function initBridgeCanvas() {
+      const bc = document.getElementById("bridge-canvas");
+      if (!bc) return;
+      const rect = bc.parentElement.getBoundingClientRect();
+      bc.width = Math.max(300, Math.floor(rect.width));
+      bc.height = Math.max(170, Math.floor(rect.height));
+    }
+
+    function triggerWalkTogether() {
+      walkTriggered = true;
+      walkTarget = 1.0;
+      document.getElementById("btn-walk-forever").textContent = "💞 Hand-In-Hand Forever! ♥";
+      document.getElementById("bridge-promise-text").textContent =
+        "\"Happy 3rd Month Anniversary, Vanshika! Through every joy, tear, struggle & milestone — I am holding your hand until my very last breath, my love, my future wife. ❤️∞\"";
+      spawnHeartBurst(cw * 0.3, ch * 0.35);
+      spawnHeartBurst(cw * 0.5, ch * 0.3);
+      spawnHeartBurst(cw * 0.7, ch * 0.35);
+    }
+
+    function renderBridgeScene(ts, dt) {
+      if (currentScene !== 3) return;
+      const bc = document.getElementById("bridge-canvas");
+      if (!bc || !bc.width) return;
+      const bctx = bc.getContext("2d");
+      const bw = bc.width, bh = bc.height;
+      bctx.clearRect(0, 0, bw, bh);
+
+      walkProgress += (walkTarget - walkProgress) * Math.min(1, dt * 1.4);
+
+      // Glowing Full Moon in horizon
+      const mx = bw * 0.5, my = bh * 0.34;
+      const mg = bctx.createRadialGradient(mx, my, 4, mx, my, 55);
+      mg.addColorStop(0, "#fff8e8");
+      mg.addColorStop(0.45, "rgba(255, 217, 132, 0.35)");
+      mg.addColorStop(1, "rgba(0,0,0,0)");
+      bctx.fillStyle = mg;
+      bctx.beginPath();
+      bctx.arc(mx, my, 55, 0, Math.PI * 2);
+      bctx.fill();
+
+      bctx.fillStyle = "#fff4d6";
+      bctx.beginPath();
+      bctx.arc(mx, my, 20, 0, Math.PI * 2);
+      bctx.fill();
+
+      // Golden illuminated path
+      bctx.fillStyle = "rgba(255, 217, 132, 0.18)";
+      bctx.beginPath();
+      bctx.moveTo(bw * 0.15, bh);
+      bctx.lineTo(bw * 0.85, bh);
+      bctx.lineTo(bw * 0.56, bh * 0.62);
+      bctx.lineTo(bw * 0.44, bh * 0.62);
+      bctx.closePath();
+      bctx.fill();
+
+      // Animate Rakesh (left) & Vanshika (right) walking toward center & locking hands
+      const sep = (1 - walkProgress) * (bw * 0.25) + 12;
+      const leftX = mx - sep;
+      const rightX = mx + sep;
+      const footY = bh * 0.82;
+
+      const drawFigure = (x, col, crownEmoji) => {
+        bctx.fillStyle = col;
+        bctx.beginPath();
+        bctx.arc(x, footY - 26, 7, 0, Math.PI * 2);
+        bctx.fill();
+        if (typeof bctx.roundRect === "function") {
+          bctx.beginPath();
+          bctx.roundRect(x - 6, footY - 18, 12, 22, 5);
+          bctx.fill();
+        } else {
+          bctx.fillRect(x - 6, footY - 18, 12, 22);
+        }
+        bctx.font = "13px sans-serif";
+        bctx.textAlign = "center";
+        bctx.fillText(crownEmoji, x, footY - 38);
       };
-      sc.onpointerdown = (e) => { drawing = true; scratchAt(e.clientX, e.clientY); };
-      sc.onpointermove = (e) => { if (drawing) scratchAt(e.clientX, e.clientY); };
-      window.addEventListener("pointerup", () => { drawing = false; });
-    }
+      drawFigure(leftX, "#ffd984", "🤵");
+      drawFigure(rightX, "#fb7185", "👸");
 
-    function resetScratchCard() {
-      scratchInitDone = false;
-      initScratchCanvas();
-    }
+      // Joined hands glow when near center
+      if (walkProgress > 0.72) {
+        const pulse = 10 + Math.sin(ts * 0.008) * 3;
+        const hg = bctx.createRadialGradient(mx, footY - 12, 2, mx, footY - 12, pulse * 2.2);
+        hg.addColorStop(0, "rgba(251, 55, 105, 0.85)");
+        hg.addColorStop(1, "rgba(0,0,0,0)");
+        bctx.fillStyle = hg;
+        bctx.beginPath();
+        bctx.arc(mx, footY - 12, pulse * 2.2, 0, Math.PI * 2);
+        bctx.fill();
 
-    /* Chapter 5 Lanterns & Seal */
-    const litLanterns = [false, false, false];
-    function lightLantern(idx) {
-      litLanterns[idx] = true;
-      document.getElementById("lant-" + idx).classList.add("lit");
-      risingLanterns.push({ x: cw * (0.25 + idx * 0.25), y: ch * 0.72, vy: -48 - Math.random() * 20, size: 16, life: 1 });
-      launchBurst(cw * (0.25 + idx * 0.25), ch * 0.45);
-      const count = litLanterns.filter(Boolean).length;
-      document.getElementById("finale-seal-note").textContent =
-        count === 3 ? "✨ All 3 lanterns lit! Tap Seal below to lock Month 4!" : `🏮 ${count} / 3 lanterns glowing in our sky...`;
-    }
-
-    function sealMonthThree() {
-      [0, 1, 2].forEach((i) => { if (!litLanterns[i]) lightLantern(i); });
-      const btn = document.getElementById("btn-seal-month3");
-      btn.classList.add("sealed");
-      btn.textContent = "💖 3rd Month Sealed • 17 Sept → 17 Dec → Forever";
-      document.getElementById("finale-seal-note").textContent = "🔒 Happy 3rd Month Anniversary, Vanshika! Month 4 & Forever starts now ❤️🎉";
-      for (let i = 0; i < 6; i++) setTimeout(() => launchBurst(cw * (0.2 + Math.random() * 0.6), ch * (0.2 + Math.random() * 0.4)), i * 180);
-    }
-
-    /* Live Love Counter since 17 Sept 2026 00:00:00 IST */
-    const START_DATE_MS = Date.UTC(2026, 8, 16, 18, 30, 0);
-    function updateLoveCounter() {
-      const diff = Math.max(0, Date.now() - START_DATE_MS);
-      const totalSec = Math.floor(diff / 1000);
-      const days = Math.floor(totalSec / 86400);
-      const hrs = Math.floor((totalSec % 86400) / 3600);
-      const secs = totalSec % 60;
-      document.getElementById("cnt-months").textContent = "3";
-      document.getElementById("cnt-days").textContent = String(days);
-      document.getElementById("cnt-hours").textContent = String(hrs).padStart(2, "0");
-      document.getElementById("cnt-secs").textContent = String(secs).padStart(2, "0");
+        bctx.font = "18px sans-serif";
+        bctx.textAlign = "center";
+        bctx.fillText("❤️", mx, footY - 46 - Math.sin(ts * 0.004) * 4);
+      }
     }
 
     /* =========================================================================
-       60FPS CONSTELLATION + FLOATING LANTERNS + SPARK BURST CANVAS
+       LIVE COUNTER & NIGHT SKY BACKGROUND CANVAS
        ========================================================================= */
-    const canvas = document.getElementById("dec17-canvas");
+    const START_MS = Date.UTC(2026, 8, 16, 18, 30, 0);
+    const DEC17_MIDNIGHT_IST_MS = Date.UTC(2026, 11, 16, 18, 30, 0);
+    function updateLoveCounter() {
+      const now = Date.now();
+      const diff = Math.max(0, now - START_MS);
+      const totalSec = Math.floor(diff / 1000);
+      document.getElementById("cnt-months").textContent = "3";
+      document.getElementById("cnt-days").textContent = String(Math.floor(totalSec / 86400));
+      document.getElementById("cnt-hours").textContent = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
+      document.getElementById("cnt-secs").textContent = String(totalSec % 60).padStart(2, "0");
+
+      const midEl = document.getElementById("countdown-midnight-pill");
+      if (midEl) {
+        if (now >= DEC17_MIDNIGHT_IST_MS) {
+          midEl.textContent = "🎉 Happy 3rd Month Anniversary! (91+ Days Together)";
+        } else {
+          const rem = Math.floor((DEC17_MIDNIGHT_IST_MS - now) / 1000);
+          const rh = String(Math.floor(rem / 3600)).padStart(2, "0");
+          const rm = String(Math.floor((rem % 3600) / 60)).padStart(2, "0");
+          const rs = String(rem % 60).padStart(2, "0");
+          midEl.textContent = "🌙 Day 91 / 3rd Month begins tonight 12:00 AM IST • " + rh + "h " + rm + "m " + rs + "s left";
+        }
+      }
+    }
+
+    const canvas = document.getElementById("love-universe-canvas");
     const ctx = canvas.getContext("2d", { alpha: false });
     let cw = 0, ch = 0, dpr = 1;
     const stars = [];
-    const bursts = [];
-    const risingLanterns = [];
+    const heartBursts = [];
+    const floatingPetals = [];
     let lastTs = 0;
 
     function initCanvas() {
@@ -1030,17 +1206,19 @@
       canvas.height = Math.floor(ch * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       stars.length = 0;
-      for (let i = 0; i < 85; i++) {
-        stars.push({ x: Math.random() * cw, y: Math.random() * ch, r: 0.7 + Math.random() * 1.8, p: Math.random() * 6.28 });
-      }
+      for (let i = 0; i < 85; i++) stars.push({ x: Math.random() * cw, y: Math.random() * ch, r: 0.7 + Math.random() * 1.7, p: Math.random() * 6.28 });
+      if (currentScene === 2) initStarCanvas();
+      if (currentScene === 3) initBridgeCanvas();
     }
 
-    function launchBurst(bx, by) {
-      const cols = ["#ffd984", "#ff6b96", "#f472b6", "#c084fc"];
-      for (let i = 0; i < 28; i++) {
-        const a = (Math.PI * 2 * i) / 28;
-        const s = 55 + Math.random() * 145;
-        bursts.push({ x: bx, y: by, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col: cols[i % cols.length] });
+    function spawnHeartBurst(cx, cy) {
+      const cols = ["#fb3769", "#ffd984", "#ff8cb2", "#ffffff"];
+      const sc = 4.5;
+      for (let i = 0; i < 40; i++) {
+        const th = (i / 40) * Math.PI * 2;
+        const vx = 16 * Math.pow(Math.sin(th), 3) * sc;
+        const vy = -(13 * Math.cos(th) - 5 * Math.cos(2 * th) - 2 * Math.cos(3 * th) - Math.cos(4 * th)) * sc;
+        heartBursts.push({ x: cx, y: cy, vx, vy, life: 1, col: cols[i % cols.length] });
       }
     }
 
@@ -1050,69 +1228,52 @@
       lastTs = ts;
 
       const bg = ctx.createLinearGradient(0, 0, 0, ch);
-      bg.addColorStop(0, "#0b041c");
-      bg.addColorStop(0.6, "#17072b");
-      bg.addColorStop(1, "#05020e");
+      bg.addColorStop(0, "#12041d");
+      bg.addColorStop(0.55, "#230724");
+      bg.addColorStop(1, "#06020d");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, cw, ch);
 
       for (let i = 0; i < stars.length; i++) {
         const st = stars[i];
-        const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(ts * 0.0025 + st.p));
-        ctx.fillStyle = `rgba(255,245,234,${a})`;
+        const a = 0.24 + 0.55 * (0.5 + 0.5 * Math.sin(ts * 0.0025 + st.p));
+        ctx.fillStyle = `rgba(255,242,232,${a})`;
         ctx.beginPath();
         ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 3 Soft Glowing Orbit Rings symbolizing 3 Months Together
-      ctx.save();
-      ctx.translate(cw * 0.5, ch * 0.5);
-      for (let r = 1; r <= 3; r++) {
-        ctx.strokeStyle = `rgba(255, 190, 157, ${0.14 - r * 0.03})`;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, r * Math.min(cw, ch) * 0.16, r * Math.min(cw, ch) * 0.11, ts * 0.00018 * (r % 2 ? 1 : -1), 0, Math.PI * 2);
-        ctx.stroke();
+      for (let i = floatingPetals.length - 1; i >= 0; i--) {
+        const fp = floatingPetals[i];
+        fp.y += fp.vy * dt;
+        fp.x += fp.vx * dt;
+        fp.a -= dt * 0.25;
+        if (fp.a <= 0 || fp.y < -20) { floatingPetals.splice(i, 1); continue; }
+        ctx.globalAlpha = fp.a;
+        ctx.fillStyle = "#fb7185";
+        ctx.font = `${fp.s * 2}px sans-serif`;
+        ctx.fillText("♥", fp.x, fp.y);
       }
-      ctx.restore();
+      ctx.globalAlpha = 1;
 
-      for (let i = risingLanterns.length - 1; i >= 0; i--) {
-        const l = risingLanterns[i];
-        l.y += l.vy * dt;
-        l.x += Math.sin(ts * 0.002 + i) * 14 * dt;
-        l.life -= dt * 0.14;
-        if (l.life <= 0 || l.y < -30) { risingLanterns.splice(i, 1); continue; }
-        ctx.save();
-        ctx.globalAlpha = l.life;
-        const g = ctx.createRadialGradient(l.x, l.y, 2, l.x, l.y, 26);
-        g.addColorStop(0, "rgba(255, 224, 140, 0.95)");
-        g.addColorStop(1, "rgba(255, 94, 144, 0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(l.x, l.y, 26, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = "#fde68a";
-        ctx.beginPath();
-        ctx.roundRect(l.x - 8, l.y - 11, 16, 22, 5);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      for (let i = bursts.length - 1; i >= 0; i--) {
-        const b = bursts[i];
+      for (let i = heartBursts.length - 1; i >= 0; i--) {
+        const b = heartBursts[i];
         b.x += b.vx * dt;
         b.y += b.vy * dt;
-        b.vy += 95 * dt;
-        b.life -= dt * 0.9;
-        if (b.life <= 0) { bursts.splice(i, 1); continue; }
+        b.vx *= 0.97;
+        b.vy = b.vy * 0.97 + 45 * dt;
+        b.life -= dt * 0.72;
+        if (b.life <= 0) { heartBursts.splice(i, 1); continue; }
         ctx.globalAlpha = b.life;
         ctx.fillStyle = b.col;
         ctx.beginPath();
-        ctx.arc(b.x, b.y, 2.4, 0, Math.PI * 2);
+        ctx.arc(b.x, b.y, 2.5, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
+
+      renderStarScene(ts);
+      renderBridgeScene(ts, dt);
       requestAnimationFrame(renderLoop);
     }
 
@@ -1120,9 +1281,9 @@
       if (bootStarted) return;
       bootStarted = true;
       initCanvas();
+      buildMoonTribute();
       updateLoveCounter();
       setInterval(updateLoveCounter, 1000);
-      renderPolaroid();
       startMusic();
       window.addEventListener("resize", initCanvas);
       requestAnimationFrame(renderLoop);
